@@ -1,0 +1,2776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Moderator Panel</title>
+<style>
+:root{--bg:#f4f4f5;--surface:#fff;--surface2:#fafafa;--ink:#111113;--muted:#6e6e76;--line:#e5e5e8;--line2:#d2d2d8;--btn:#111113;--btn-ink:#fff;--chip:#efeff1;--ok:#15803d;--warn:#b45309;--orange:#ea580c;--bad:#b91c1c;--info:#1d4ed8;--shadow:0 1px 2px rgba(0,0,0,.05)}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0b0d;--surface:#151518;--surface2:#1b1b1f;--ink:#f4f4f5;--muted:#a1a1aa;--line:#26262c;--line2:#36363f;--btn:#f4f4f5;--btn-ink:#111113;--chip:#212127;--ok:#4ade80;--warn:#fbbf24;--orange:#fb923c;--bad:#f87171;--info:#93c5fd;--shadow:none}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:13px;line-height:1.35}
+button{font:inherit;cursor:pointer;color:inherit}
+input,select,textarea{font:inherit;color:var(--ink)}
+a{color:inherit}
+.hidden{display:none!important}
+svg.ic{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--btn);color:var(--btn-ink);border:1px solid var(--btn);border-radius:8px;padding:6px 11px;font-weight:600;font-size:12.5px;min-height:31px;text-decoration:none;white-space:nowrap}
+.btn:active{opacity:.85}.btn:disabled{opacity:.45;cursor:default}
+.btn.block{width:100%}
+.btn.ghost{background:var(--surface);color:var(--ink);border-color:var(--line2)}
+.btn.danger{background:var(--surface);color:var(--bad);border-color:var(--line2)}
+.btn.sm{padding:3px 9px;min-height:28px;font-size:12px;border-radius:7px}
+.btns-row{display:flex;gap:8px;flex-wrap:wrap}
+.field{margin-bottom:8px;min-width:0}
+.field label{display:block;font-size:11px;font-weight:600;margin-bottom:4px;color:var(--muted)}
+.field input,.field select,.field textarea{width:100%;padding:6px 8px;border:1px solid var(--line2);border-radius:8px;background:var(--surface2);outline:none;min-height:33px;font-size:13px}
+.field textarea{min-height:46px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--ink);background:var(--surface)}
+.field .hint{color:var(--muted);font-size:11.5px;margin-top:5px;line-height:1.45}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.form-grid .full{grid-column:1/-1}
+.form-error{display:none;background:color-mix(in srgb,var(--bad) 10%,transparent);color:var(--bad);border:1px solid color-mix(in srgb,var(--bad) 35%,transparent);border-radius:8px;padding:8px 10px;font-size:12.5px;margin-bottom:11px}
+.form-error.show{display:block}
+.form-success{display:none;background:color-mix(in srgb,var(--ok) 10%,transparent);color:var(--ok);border:1px solid color-mix(in srgb,var(--ok) 35%,transparent);border-radius:8px;padding:8px 10px;font-size:12.5px;margin-bottom:11px}
+.form-success.show{display:block}
+.add-admin-box{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.add-admin-box h4{margin:0 0 10px;font-size:13.5px;font-weight:750}
+.admin-row{display:flex;align-items:center;gap:9px;padding:8px 2px;border-top:1px solid var(--line)}
+.admin-row:first-of-type{border-top:none}
+.admin-row .nm{font-weight:700;font-size:13px}
+.admin-row .em{color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.conn{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted)}
+.conn .dot{width:7px;height:7px;border-radius:50%;background:var(--bad);flex:none}
+.conn .dot.on{background:var(--ok)}
+.auth-wrap{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:16px}
+.auth-card{width:100%;max-width:332px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:20px 18px}
+.mark{width:34px;height:34px;border-radius:10px;background:var(--btn);color:var(--btn-ink);display:flex;align-items:center;justify-content:center;flex:none}
+.mark svg{width:20px;height:20px}
+.auth-head{display:flex;align-items:center;gap:11px;margin-bottom:16px;min-height:42px}
+.auth-card .mark{width:42px;height:42px;border-radius:12px}
+.auth-card .mark svg{width:24px;height:24px}
+.auth-card h1{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.15;min-width:0;overflow-wrap:anywhere}
+.auth-switch{margin-top:13px;text-align:center;font-size:12.5px;color:var(--muted)}
+.auth-switch button{background:none;border:none;color:var(--ink);font-weight:700;padding:5px 3px;min-height:32px}
+.loading-wrap{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--muted);font-size:12.5px;padding:16px}
+.loading-bar{width:104px;height:3px;border-radius:99px;background:var(--line);overflow:hidden}
+.loading-bar i{display:block;height:100%;width:40%;border-radius:99px;background:var(--ink);animation:loadslide 1.1s ease-in-out infinite}
+@keyframes loadslide{0%{transform:translateX(-110%)}100%{transform:translateX(310%)}}
+.app{display:flex;min-height:100dvh}
+.sidebar{width:182px;flex:none;background:var(--surface);border-right:1px solid var(--line);padding:11px 8px;display:flex;flex-direction:column;gap:2px;position:sticky;top:0;height:100dvh}
+.brand{display:flex;align-items:center;gap:9px;padding:2px 5px 12px;min-width:0}
+.brand .mark,.mobile-top .mark{width:34px;height:34px;border-radius:10px}
+.brand .mark svg,.mobile-top .mark svg{width:20px;height:20px}
+.brand .bt,.mobile-top .bt{min-width:0}
+.brand b{font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.15;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:22px}
+.nav-btn{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:none;border-radius:8px;padding:6px 8px;font-weight:600;font-size:12.5px;color:var(--muted);min-height:33px}
+.nav-btn.active{background:var(--chip);color:var(--ink)}
+.badge{margin-left:auto;background:var(--bad);color:#fff;font-size:10.5px;font-weight:700;border-radius:99px;padding:0 7px;line-height:17px}
+.side-foot{margin-top:auto;border-top:1px solid var(--line);padding-top:11px;display:flex;flex-direction:column;gap:8px}
+.who{font-size:11px;color:var(--muted);padding:0 6px;word-break:break-all}
+.main{flex:1;min-width:0;padding:14px 16px 36px;max-width:880px}
+.mobile-top{display:none;align-items:center;gap:8px;margin-bottom:10px}
+.mobile-top b{font-size:20px;font-weight:800;letter-spacing:-.02em;display:block;line-height:1.15;min-height:23px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spacer{flex:1}
+.page-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:10px}
+.page-head h2{font-size:16px;font-weight:750;letter-spacing:-.02em}
+.page-head .sub{color:var(--muted);font-size:12px}
+.toolbar{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:9px}
+.search{flex:1;min-width:150px;max-width:300px;padding:6px 9px;border:1px solid var(--line2);border-radius:8px;background:var(--surface);outline:none;min-height:31px;font-size:12.5px}
+.search:focus{border-color:var(--ink)}
+.chip-btn{background:var(--surface);border:1px solid var(--line2);border-radius:99px;padding:3px 10px;font-weight:600;font-size:11.5px;min-height:27px;color:var(--muted)}
+.chip-btn.active{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+.count-note{color:var(--muted);font-size:12px;margin-left:auto}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:9px 11px;box-shadow:var(--shadow);text-align:left;width:100%}
+.stat .n{font-size:19px;font-weight:750;letter-spacing:-.03em;line-height:1.1}
+.stat .l{color:var(--muted);font-size:11.5px;margin-top:2px;font-weight:600}
+.stat .s{font-size:11px;margin-top:3px;color:var(--muted)}
+.stat .s b{color:var(--ink)}
+.stat .s .alert{color:var(--bad);font-weight:700}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:11px;box-shadow:var(--shadow);padding:11px 13px;margin-bottom:10px}
+.panel h3{font-size:13px;font-weight:700;margin-bottom:3px}
+.panel p{color:var(--muted);font-size:12px;margin-bottom:8px}
+.panel-head{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.panel-head h3{margin:0}
+.quick{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.attn-row{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:none;border-top:1px solid var(--line);padding:6px 2px;min-height:34px}
+.attn-row:first-of-type{border-top:none}
+.attn-row .who2{font-weight:650;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.attn-row .what{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+.attn-row .when{color:var(--muted);font-size:11.5px;white-space:nowrap}
+.rows{display:flex;flex-direction:column;gap:7px}
+.row-item{background:var(--surface);border:1px solid var(--line);border-radius:11px;box-shadow:var(--shadow);padding:7px 9px;display:flex;gap:9px;align-items:center}
+.thumb{width:46px;height:46px;border-radius:9px;background:var(--chip);color:var(--muted);overflow:hidden;flex:none;position:relative;display:flex;align-items:center;justify-content:center}
+.thumb svg{width:20px;height:20px}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.row-item .mid{flex:1;min-width:0}
+.row-item .name{font-weight:700;font-size:13px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row-item .meta,.row-item .desc{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row-item .meta{margin-top:1px}
+.row-item .right{text-align:right;flex:none}
+.row-item .price{font-weight:750;font-size:13px;white-space:nowrap}
+.row-item .old{color:var(--muted);text-decoration:line-through;font-size:11.5px;white-space:nowrap}
+.pill{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 8px;border-radius:99px;background:var(--chip);color:var(--muted);white-space:nowrap}
+.pill.vis,.pill.stock-ok{background:color-mix(in srgb,var(--ok) 13%,transparent);color:var(--ok)}
+.pill.hid,.pill.stock-out{background:color-mix(in srgb,var(--bad) 12%,transparent);color:var(--bad)}
+.row-item .actions{display:flex;gap:6px;flex:none;flex-wrap:wrap;justify-content:flex-end}
+.empty{background:var(--surface);border:1px dashed var(--line2);border-radius:11px;padding:20px 14px;text-align:center;color:var(--muted);font-size:12.5px}
+.empty svg{width:32px;height:32px;margin-bottom:8px;stroke-width:1.3}
+.empty b{color:var(--ink);display:block;font-size:13.5px;margin-bottom:3px}
+.empty .btn{margin-top:13px}
+.booking{background:var(--surface);border:1px solid var(--line);border-radius:11px;box-shadow:var(--shadow);padding:9px 11px;margin-bottom:7px}
+.booking .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.booking .cust{font-weight:750;font-size:13.5px}
+.booking .when{margin-left:auto;color:var(--muted);font-size:11.5px;white-space:nowrap}
+.status{font-size:10.5px;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--chip)}
+.status.New{background:color-mix(in srgb,var(--info) 14%,transparent);color:var(--info)}
+.status.Confirmed{background:color-mix(in srgb,var(--orange) 16%,transparent);color:var(--orange)}
+.status.Done,.status.Delivered{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.status.Cancelled{background:color-mix(in srgb,var(--bad) 12%,transparent);color:var(--bad)}
+.booking .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px 12px;margin:7px 0;font-size:12px}
+.booking .grid div{min-width:0;overflow-wrap:anywhere}
+.booking .grid div span{display:block;color:var(--muted);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:1px}
+.booking .grid .wide{grid-column:span 2}
+.booking .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);padding-top:7px}
+.booking .row select{padding:5px 8px;border:1px solid var(--line2);border-radius:7px;background:var(--surface2);min-height:30px;font-weight:600;font-size:12.5px}
+.booking .row select.status-select.Confirmed{color:var(--orange);border-color:color-mix(in srgb,var(--orange) 60%,transparent);background:color-mix(in srgb,var(--orange) 10%,var(--surface))}
+.booking .row select.status-select.Done,.booking .row select.status-select.Delivered{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 55%,transparent);background:color-mix(in srgb,var(--ok) 10%,var(--surface))}
+.view-loc{min-height:28px;padding:3px 9px;margin-top:5px;font-size:11.5px}
+.settings-wrap{max-width:680px}
+.token-row{display:flex;gap:7px}
+.token-row input{flex:1;min-width:0}
+.tg-status{display:none;border-radius:8px;padding:8px 10px;font-size:12.5px;margin:2px 0 11px}
+.tg-status.show{display:block}
+.tg-status.ok{background:color-mix(in srgb,var(--ok) 10%,transparent);color:var(--ok);border:1px solid color-mix(in srgb,var(--ok) 35%,transparent)}
+.tg-status.err{background:color-mix(in srgb,var(--bad) 10%,transparent);color:var(--bad);border:1px solid color-mix(in srgb,var(--bad) 35%,transparent)}
+.tg-onoff{font-size:12.5px;font-weight:600;color:var(--muted);margin:2px 0 11px;display:flex;align-items:center;gap:7px}
+.tg-onoff::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--bad);flex:none}
+.tg-onoff.on{color:var(--ok)}
+.tg-onoff.on::before{background:var(--ok)}
+.photo-box{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.photo-preview{width:64px;height:64px;border-radius:10px;border:1.5px dashed var(--line2);background:var(--chip);display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;color:var(--muted);overflow:hidden;cursor:pointer;flex:none;text-align:center;font-size:11px;padding:6px;position:relative}
+.photo-preview svg{width:22px;height:22px}
+.photo-preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.photo-preview.drag{border-color:var(--ink)}
+.photo-side{flex:1;min-width:180px}
+.photo-side p{color:var(--muted);font-size:12px;margin-bottom:8px}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.overlay.show{display:flex}
+.sheet{background:var(--surface);width:100%;max-width:480px;max-height:94dvh;overflow-y:auto;border-radius:14px 14px 0 0;padding:14px 14px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(min-width:640px){.overlay{align-items:center;padding:18px}.sheet{border-radius:16px}}
+.sheet h3{font-size:15px;font-weight:750;margin-bottom:10px}
+.sheet .foot{display:flex;gap:8px;margin-top:14px}
+.sheet .foot .btn{flex:1;min-height:38px}
+#toast{position:fixed;left:50%;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,14px);background:var(--ink);color:var(--bg);padding:10px 15px;border-radius:10px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.22s;z-index:80;max-width:calc(100vw - 28px);text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#toast.err{background:var(--bad);color:#fff}
+.bottom-nav{display:none}
+@media(max-width:820px){
+.sidebar{display:none}
+.main{padding:10px 10px calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.mobile-top{display:flex}
+.stats{grid-template-columns:1fr 1fr;gap:7px}
+.stat{padding:8px 10px}.stat .n{font-size:17px}
+.form-grid{grid-template-columns:1fr}
+.booking .grid{grid-template-columns:1fr 1fr}
+.row-item{flex-wrap:wrap}
+.thumb{width:42px;height:42px}
+.row-item .actions{width:100%;justify-content:stretch}
+.row-item .actions .btn{flex:1}
+.search{max-width:none}
+.bottom-nav{display:flex;position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);z-index:40;padding:5px 4px calc(5px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.bottom-nav button{flex:1;background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 1px;font-size:9.5px;font-weight:600;color:var(--muted);border-radius:9px;min-height:44px;position:relative}
+.bottom-nav button.active{color:var(--ink);background:var(--chip)}
+.bottom-nav .badge{position:absolute;top:2px;right:calc(50% - 20px);margin:0;padding:0 5px;line-height:15px;font-size:9.5px}
+}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--chip);border-radius:10px;padding:4px;margin-bottom:15px}
+.auth-tabs button{border:none;background:none;border-radius:7px;padding:7px 4px;font-weight:700;font-size:13px;color:var(--muted);min-height:36px}
+.auth-tabs button.active{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.fee-note{background:color-mix(in srgb,var(--warn) 10%,transparent);border:1px solid color-mix(in srgb,var(--warn) 35%,transparent);color:var(--warn);border-radius:8px;padding:8px 10px;font-size:12.5px;font-weight:600;margin-bottom:11px}
+.role-banner{border-radius:11px;padding:10px 12px;margin-bottom:10px;font-size:12.5px;border:1px solid var(--line);background:var(--surface)}
+.role-banner b{display:block;font-size:13px;margin-bottom:2px}
+.role-banner.inactive{border-color:color-mix(in srgb,var(--warn) 45%,transparent);background:color-mix(in srgb,var(--warn) 9%,var(--surface));color:var(--warn)}
+.role-banner.active{border-color:color-mix(in srgb,var(--ok) 40%,transparent);background:color-mix(in srgb,var(--ok) 8%,var(--surface));color:var(--ok)}
+.masked{color:var(--muted);font-weight:600}
+.pill.active-pill{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.pill.expired-pill{background:color-mix(in srgb,var(--orange) 16%,transparent);color:var(--orange)}
+.pill.inactive-pill{background:color-mix(in srgb,var(--bad) 11%,transparent);color:var(--bad)}
+.mod-card{background:var(--surface);border:1px solid var(--line);border-radius:11px;box-shadow:var(--shadow);padding:10px 12px;margin-bottom:8px}
+.mod-card .top{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--btn);color:var(--btn-ink);display:flex;align-items:center;justify-content:center;font-weight:750;font-size:14px;flex:none}
+.mod-card .nm{font-weight:750;font-size:14px}
+.mod-card .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px 12px;margin:9px 0;font-size:12.5px}
+.mod-card .grid div{min-width:0;overflow-wrap:anywhere}
+.mod-card .grid span{display:block;color:var(--muted);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:1px}
+.mod-card .row{display:flex;gap:6px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:8px}
+.profile-card{max-width:560px}
+.profile-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.profile-head .avatar{width:52px;height:52px;font-size:20px}
+.profile-head h3{font-size:17px;margin:0}
+.profile-rows{display:grid;grid-template-columns:1fr 1fr;gap:9px 16px;font-size:13px;margin-bottom:12px}
+.profile-rows div{min-width:0;overflow-wrap:anywhere}
+.profile-rows span{display:block;color:var(--muted);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:1px}
+@media(max-width:820px){.mod-card .grid{grid-template-columns:1fr 1fr}.profile-rows{grid-template-columns:1fr 1fr}}
+.stats.six{grid-template-columns:repeat(3,1fr)}
+@media(max-width:820px){.stats.six{grid-template-columns:1fr 1fr}}
+.confirmed-by{font-size:12px;color:var(--orange);font-weight:600;margin:0 0 7px}
+.confirmed-by b{font-weight:750}
+.locked-note{display:inline-flex;align-items:center;gap:5px;color:var(--muted);font-size:12px;font-weight:600}
+.locked-note svg{width:13px;height:13px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-mon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
+<symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18v3h3l5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5M16 5.2a3.5 3.5 0 0 1 0 6.1M17.8 15.3c2 .6 3.3 2.2 3.8 4.7"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.9-4 4-6 8-6s7.1 2 8 6"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+<symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.8"/><path d="M21 15l-5-5L5 21"/></symbol>
+</defs></svg>
+
+<div id="loadingScreen" class="loading-wrap">
+  <div class="mark"><svg class="ic"><use href="#i-mon"/></svg></div>
+  <div class="loading-bar"><i></i></div>
+  <p>Loading Moderator Panel…</p>
+</div>
+
+<div id="authScreen" class="auth-wrap hidden">
+  <div class="auth-card">
+    <div class="auth-head">
+      <div class="mark"><svg class="ic"><use href="#i-mon"/></svg></div>
+      <h1 id="authTitle"></h1>
+    </div>
+    <div class="auth-tabs" role="tablist" aria-label="Login type">
+      <button type="button" id="authTabAdmin" data-auth-tab="admin" class="active">Admin</button>
+      <button type="button" id="authTabModerator" data-auth-tab="moderator">Moderator</button>
+    </div>
+    <div class="form-error" id="authError" role="alert"></div>
+    <div class="form-success" id="authSuccess" role="status"></div>
+    <form id="authForm">
+      <div class="field hidden" id="authNameField"><label for="authName">Your name</label>
+        <input id="authName" type="text" autocomplete="name" placeholder="Your full name"></div>
+      <div class="field hidden" id="authMobileField"><label for="authMobile">Mobile number</label>
+        <input id="authMobile" type="tel" autocomplete="tel" placeholder="01XXXXXXXXX"></div>
+      <div class="field"><label for="authEmail">Email</label>
+        <input id="authEmail" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+      <div class="field"><label for="authPass">Password</label>
+        <input id="authPass" type="password" autocomplete="current-password" required placeholder="Your password"></div>
+      <button class="btn block" id="authSubmit" type="submit" style="min-height:40px">Sign In</button>
+    </form>
+    <div class="auth-switch hidden" id="authSwitchWrap"><span id="authSwitchText">New moderator?</span>
+      <button type="button" id="authSwitch">Sign Up</button></div>
+    <div class="conn" style="justify-content:center;margin-top:11px"><span class="dot" id="connDot"></span><span id="connText">Connecting…</span></div>
+  </div>
+</div>
+
+<div id="appScreen" class="app hidden">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="mark"><svg class="ic"><use href="#i-mon"/></svg></div>
+      <div class="bt"><b id="brandName"></b></div>
+    </div>
+    <button class="nav-btn mod-only hidden" data-page="moddashboard"><svg class="ic"><use href="#i-home"/></svg>Dashboard</button>
+    <button class="nav-btn active admin-only" data-page="dashboard"><svg class="ic"><use href="#i-home"/></svg>Dashboard</button>
+    <button class="nav-btn admin-only" data-page="services"><svg class="ic"><use href="#i-wrench"/></svg>Services</button>
+    <button class="nav-btn admin-only" data-page="products"><svg class="ic"><use href="#i-box"/></svg>Products</button>
+    <button class="nav-btn" data-page="bookings"><svg class="ic"><use href="#i-cal"/></svg>Bookings<span class="badge hidden" id="newBadge">0</span></button>
+    <button class="nav-btn" data-page="orders"><svg class="ic"><use href="#i-receipt"/></svg>Orders<span class="badge hidden" id="newOrderBadge">0</span></button>
+    <button class="nav-btn admin-only" data-page="moderators"><svg class="ic"><use href="#i-users"/></svg>Moderators<span class="badge hidden" id="modBadge">0</span></button>
+    <button class="nav-btn mod-only hidden" data-page="profile"><svg class="ic"><use href="#i-user"/></svg>My Profile</button>
+    <button class="nav-btn admin-only" data-page="settings"><svg class="ic"><use href="#i-gear"/></svg>Settings</button>
+    <div class="side-foot">
+      <div class="conn" style="padding:0 6px"><span class="dot" id="connDot2"></span><span id="connText2">Connecting…</span></div>
+      <div class="who" id="adminWho"></div>
+      <button class="btn ghost sm" id="logoutBtn"><svg class="ic"><use href="#i-out"/></svg>Logout</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="mobile-top">
+      <div class="mark"><svg class="ic"><use href="#i-mon"/></svg></div>
+      <div class="bt"><b id="brandNameM"></b></div>
+      <div class="spacer"></div>
+      <span class="conn"><span class="dot" id="connDotM"></span></span>
+      <button class="btn ghost sm" id="logoutBtnM">Logout</button>
+    </div>
+
+    <section id="page-dashboard">
+      <div class="page-head"><h2>Dashboard</h2><span class="sub" id="dashSub"></span></div>
+      <div class="stats">
+        <button class="stat" data-goto="services"><div class="n" id="stServices">0</div><div class="l">Services</div><div class="s"><b id="stVisible">0</b> visible on website</div></button>
+        <button class="stat" data-goto="products"><div class="n" id="stProducts">0</div><div class="l">Products</div><div class="s"><b id="stVisibleProducts">0</b> visible in Shop</div></button>
+        <button class="stat" data-goto="bookings"><div class="n" id="stBookings">0</div><div class="l">Bookings</div><div class="s" id="stNewWrap"><b>0</b> new</div></button>
+        <button class="stat" data-goto="orders"><div class="n" id="stOrders">0</div><div class="l">Orders</div><div class="s" id="stNewOrdersWrap"><b>0</b> new</div></button>
+      </div>
+      <div class="quick">
+        <button class="btn sm" id="quickAddService"><svg class="ic"><use href="#i-plus"/></svg>Add service</button>
+        <button class="btn ghost sm" id="quickAddProduct"><svg class="ic"><use href="#i-plus"/></svg>Add product</button>
+        <button class="btn ghost sm" data-goto="moderators">Moderators</button>
+        <button class="btn ghost sm" data-goto="settings">Settings</button>
+      </div>
+      <div class="panel hidden" id="starterPanel">
+        <h3>Quick start</h3>
+        <p>Add the five common services in one click, then set your prices and photos.</p>
+        <button class="btn sm" id="starterBtn"><svg class="ic"><use href="#i-plus"/></svg>Add starter services</button>
+      </div>
+      <div class="panel" id="attnPanel">
+        <div class="panel-head"><h3>Needs attention</h3><span style="color:var(--muted);font-size:12px">New bookings &amp; orders</span></div>
+        <div id="attnList"></div>
+      </div>
+    </section>
+
+    <section id="page-moddashboard" class="hidden">
+      <div class="page-head"><h2>Dashboard</h2><span class="sub" id="mdSub">Your confirmations and pending work.</span></div>
+      <div id="mdBanner"></div>
+      <div class="stats six">
+        <button class="stat" data-goto="orders"><div class="n" id="mdMyOrders">0</div><div class="l">My Confirmed Orders</div></button>
+        <button class="stat" data-goto="bookings"><div class="n" id="mdMyBookings">0</div><div class="l">My Confirmed Bookings</div></button>
+        <div class="stat"><div class="n" id="mdTotal">0</div><div class="l">Total Confirmed by Me</div></div>
+        <button class="stat" data-goto="orders"><div class="n" id="mdPendingOrders">0</div><div class="l">Pending Orders</div><div class="s">Waiting to be confirmed</div></button>
+        <button class="stat" data-goto="bookings"><div class="n" id="mdPendingBookings">0</div><div class="l">Pending Bookings</div><div class="s">Waiting to be confirmed</div></button>
+        <div class="stat"><div class="n" id="mdToday">0</div><div class="l">Confirmed Today by Me</div></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>My recent confirmations</h3></div>
+        <div id="mdRecent"></div>
+      </div>
+    </section>
+
+    <section id="page-services" class="hidden">
+      <div class="page-head"><h2>Services</h2><span class="sub">Hidden services do not show on the customer page.</span>
+        <div class="spacer"></div>
+        <button class="btn sm" id="addServiceBtn"><svg class="ic"><use href="#i-plus"/></svg>Add service</button></div>
+      <div class="toolbar">
+        <input class="search" id="serviceSearch" type="search" placeholder="Search services…" aria-label="Search services">
+        <button class="chip-btn active" data-chip="services:All">All</button>
+        <button class="chip-btn" data-chip="services:Visible">Visible</button>
+        <button class="chip-btn" data-chip="services:Hidden">Hidden</button>
+        <span class="count-note" id="serviceCount"></span>
+      </div>
+      <div id="serviceList"></div>
+    </section>
+
+    <section id="page-products" class="hidden">
+      <div class="page-head"><h2>Products</h2><span class="sub">Hidden products do not show in the Shop.</span>
+        <div class="spacer"></div>
+        <button class="btn sm" id="addProductBtn"><svg class="ic"><use href="#i-plus"/></svg>Add product</button></div>
+      <div class="toolbar">
+        <input class="search" id="productSearch" type="search" placeholder="Search products…" aria-label="Search products">
+        <button class="chip-btn active" data-chip="products:All">All</button>
+        <button class="chip-btn" data-chip="products:Visible">Visible</button>
+        <button class="chip-btn" data-chip="products:Hidden">Hidden</button>
+        <span class="count-note" id="productCount"></span>
+      </div>
+      <div id="productList"></div>
+    </section>
+
+    <section id="page-bookings" class="hidden">
+      <div class="page-head"><h2>Bookings</h2><span class="sub">Newest first.</span></div>
+      <div class="toolbar">
+        <input class="search" id="bookingSearch" type="search" placeholder="Search name, mobile, service…" aria-label="Search bookings">
+        <button class="chip-btn active" data-chip="bookings:All">All</button>
+        <button class="chip-btn" data-chip="bookings:New">New</button>
+        <button class="chip-btn" data-chip="bookings:Confirmed">Confirmed</button>
+        <button class="chip-btn" data-chip="bookings:Done">Done</button>
+        <button class="chip-btn" data-chip="bookings:Cancelled">Cancelled</button>
+        <span class="count-note" id="bookingCount"></span>
+      </div>
+      <div id="bookingList"></div>
+    </section>
+
+    <section id="page-orders" class="hidden">
+      <div class="page-head"><h2>Orders</h2><span class="sub">Newest first.</span></div>
+      <div class="toolbar">
+        <input class="search" id="orderSearch" type="search" placeholder="Search name, mobile, product…" aria-label="Search orders">
+        <button class="chip-btn active" data-chip="orders:All">All</button>
+        <button class="chip-btn" data-chip="orders:New">New</button>
+        <button class="chip-btn" data-chip="orders:Confirmed">Confirmed</button>
+        <button class="chip-btn" data-chip="orders:Delivered">Delivered</button>
+        <button class="chip-btn" data-chip="orders:Cancelled">Cancelled</button>
+        <span class="count-note" id="orderCount"></span>
+      </div>
+      <div id="orderList"></div>
+    </section>
+
+    <section id="page-moderators" class="hidden">
+      <div class="page-head"><h2>Moderators</h2><span class="sub">Monthly fee BDT 100. Moderators can only view and confirm orders &amp; bookings.</span></div>
+      <div class="toolbar">
+        <input class="search" id="moderatorSearch" type="search" placeholder="Search name, mobile, email…" aria-label="Search moderators">
+        <span class="count-note" id="moderatorCount"></span>
+      </div>
+      <div id="moderatorList"></div>
+    </section>
+
+    <section id="page-profile" class="hidden">
+      <div class="page-head"><h2>My Profile</h2><span class="sub">Your moderator account.</span></div>
+      <div id="profileWrap"></div>
+    </section>
+
+    <section id="page-settings" class="hidden">
+      <div class="page-head"><h2>Settings</h2><span class="sub">Shown on the customer page. Delivery charge is added to Shop orders.</span></div>
+      <div class="form-error" id="settingsLoadError" role="alert"></div>
+      <div class="settings-wrap">
+        <form id="settingsForm">
+          <div class="panel">
+            <h3>Shop</h3>
+            <div class="form-grid">
+              <div class="field"><label for="setShopName">Shop name</label>
+                <input id="setShopName" type="text" placeholder="Your shop name"></div>
+              <div class="field"><label for="setDeliveryCharge">Delivery charge (BDT)</label>
+                <input id="setDeliveryCharge" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></div>
+              <div class="field"><label for="setPhone">Phone number</label>
+                <input id="setPhone" type="tel" placeholder="01XXXXXXXXX"></div>
+              <div class="field"><label for="setWhatsapp">WhatsApp number</label>
+                <input id="setWhatsapp" type="tel" placeholder="01XXXXXXXXX"></div>
+              <div class="field full"><label for="setAddress">Shop address</label>
+                <textarea id="setAddress" rows="2" placeholder="Type shop address manually: road, area, city"></textarea></div>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Admins</h3>
+            <p>Admins have full access to this panel.</p>
+            <div id="adminList"></div>
+            <div class="add-admin-box" id="addAdminBox">
+              <h4>Add Admin</h4>
+              <div class="form-error" id="addAdminError" role="alert"></div>
+              <div class="form-success" id="addAdminSuccess" role="status"></div>
+              <div class="form-grid">
+                <div class="field"><label for="newAdminName">New Admin Name</label>
+                  <input id="newAdminName" type="text" autocomplete="off" placeholder="New admin full name"></div>
+                <div class="field"><label for="newAdminEmail">New Admin Email</label>
+                  <input id="newAdminEmail" type="email" autocomplete="off" placeholder="New admin email"></div>
+                <div class="field"><label for="newAdminPass">New Admin Password</label>
+                  <input id="newAdminPass" type="password" autocomplete="new-password" placeholder="At least 6 characters"></div>
+              </div>
+              <button class="btn sm" id="addAdminSubmit" type="button" style="min-height:38px;margin-top:4px">Add Admin</button>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Telegram alerts</h3>
+            <div class="form-grid">
+              <div class="field full"><label for="setTelegramToken">Telegram Bot Token</label>
+                <div class="token-row">
+                  <input id="setTelegramToken" type="password" autocomplete="off" spellcheck="false" placeholder="123456789:AAxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx">
+                  <button type="button" class="btn ghost sm" id="telegramTokenToggle">Show</button>
+                </div>
+                <p class="hint">Create a bot with @BotFather, open your bot and send /start first. The token is saved only in this browser — never in Firebase.</p></div>
+              <div class="field"><label for="setTelegramChatId">Telegram Chat ID</label>
+                <input id="setTelegramChatId" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. 123456789">
+                <p class="hint">Your numeric Telegram chat ID (not your username).</p></div>
+            </div>
+            <p class="tg-onoff" id="telegramOnOff" role="status">Telegram alerts: OFF</p>
+            <div class="tg-status" id="telegramStatus" role="status"></div>
+            <div class="btns-row">
+              <button class="btn ghost sm" type="button" id="telegramTestBtn">Send Test Message</button>
+              <button class="btn danger sm" type="button" id="telegramDeleteAllBtn">Delete All Telegram Chat</button>
+              <button class="btn ghost sm hidden" type="button" id="telegramDeleteStopBtn">Stop deleting</button>
+              <button class="btn danger sm" type="button" id="telegramClearBtn">Remove Telegram from this browser</button>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Products, services &amp; history</h3>
+            <p>Delete every product and service at once, or delete all booking and order history. Shop settings and moderators are not touched.</p>
+            <div class="tg-status" id="clearAllStatus" role="status"></div>
+            <div class="tg-status" id="deleteHistoryStatus" role="status"></div>
+            <div class="btns-row">
+              <button class="btn danger sm" type="button" id="clearAllBtn">Clear All Products and Services</button>
+              <button class="btn danger sm admin-only" type="button" id="deleteHistoryBtn">Delete All Booking and Order History</button>
+            </div>
+          </div>
+          <button class="btn" type="submit" id="settingsSave" style="min-height:38px">Save settings</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" id="bottomNav">
+    <button data-page="moddashboard" class="mod-only hidden"><svg class="ic"><use href="#i-home"/></svg>Home</button>
+    <button data-page="dashboard" class="active admin-only"><svg class="ic"><use href="#i-home"/></svg>Home</button>
+    <button data-page="services" class="admin-only"><svg class="ic"><use href="#i-wrench"/></svg>Services</button>
+    <button data-page="products" class="admin-only"><svg class="ic"><use href="#i-box"/></svg>Products</button>
+    <button data-page="bookings"><svg class="ic"><use href="#i-cal"/></svg>Bookings<span class="badge hidden" id="newBadgeM">0</span></button>
+    <button data-page="orders"><svg class="ic"><use href="#i-receipt"/></svg>Orders<span class="badge hidden" id="newOrderBadgeM">0</span></button>
+    <button data-page="moderators" class="admin-only"><svg class="ic"><use href="#i-users"/></svg>Moderators<span class="badge hidden" id="modBadgeM">0</span></button>
+    <button data-page="profile" class="mod-only hidden"><svg class="ic"><use href="#i-user"/></svg>Profile</button>
+    <button data-page="settings" class="admin-only"><svg class="ic"><use href="#i-gear"/></svg>Settings</button>
+  </nav>
+</div>
+
+<div class="overlay" id="serviceOverlay">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="serviceSheetTitle">
+    <h3 id="serviceSheetTitle">Add service</h3>
+    <form id="serviceForm">
+      <div class="field"><label>Service photo (square)</label>
+        <div class="photo-box">
+          <div class="photo-preview" id="photoPreview" title="Tap to upload photo"></div>
+          <div class="photo-side">
+            <p>Upload your own photo, or leave it empty — a simple icon will show instead. Photos are center-cropped square (1:1) and compressed.</p>
+            <div class="btns-row">
+              <button type="button" class="btn ghost sm" id="photoPickBtn">Upload photo</button>
+              <button type="button" class="btn danger sm hidden" id="photoRemoveBtn">Remove photo</button>
+            </div>
+          </div>
+        </div>
+        <input type="file" id="photoInput" accept="image/*" class="hidden">
+      </div>
+      <div class="form-grid">
+        <div class="field full"><label for="svcName">Service name *</label>
+          <input id="svcName" type="text" required placeholder="e.g. Windows Installation"></div>
+        <div class="field"><label for="svcCategory">Category</label>
+          <input id="svcCategory" type="text" list="catList" placeholder="e.g. Software">
+          <datalist id="catList">
+            <option value="Software"></option><option value="Hardware Upgrade"></option>
+            <option value="Repair"></option><option value="Cleaning &amp; Servicing"></option>
+            <option value="Setup"></option>
+          </datalist></div>
+        <div class="field"><label for="svcPrice">Price (BDT)</label>
+          <input id="svcPrice" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></div>
+        <div class="field"><label for="svcDuration">Duration</label>
+          <input id="svcDuration" type="text" placeholder="e.g. 1 hour"></div>
+        <div class="field"><label for="svcActive">Visibility</label>
+          <select id="svcActive"><option value="true">Visible on website</option><option value="false">Hidden</option></select></div>
+        <div class="field full"><label for="svcDesc">Description</label>
+          <textarea id="svcDesc" placeholder="What is included in this service?"></textarea></div>
+      </div>
+      <div class="foot">
+        <button type="button" class="btn ghost" id="serviceCancel">Cancel</button>
+        <button type="submit" class="btn" id="serviceSave">Save service</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="overlay" id="productOverlay">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="productSheetTitle">
+    <h3 id="productSheetTitle">Add product</h3>
+    <form id="productForm">
+      <div class="field"><label>Product photo (square)</label>
+        <div class="photo-box">
+          <div class="photo-preview" id="prodPhotoPreview" title="Tap to upload photo"></div>
+          <div class="photo-side">
+            <p>Upload your own photo, or leave it empty — a simple icon will show instead. Photos are center-cropped square (1:1) and compressed.</p>
+            <div class="btns-row">
+              <button type="button" class="btn ghost sm" id="prodPhotoPickBtn">Upload photo</button>
+              <button type="button" class="btn danger sm hidden" id="prodPhotoRemoveBtn">Remove photo</button>
+            </div>
+          </div>
+        </div>
+        <input type="file" id="prodPhotoInput" accept="image/*" class="hidden">
+      </div>
+      <div class="form-grid">
+        <div class="field full"><label for="prodName">Product name *</label>
+          <input id="prodName" type="text" required placeholder="e.g. 256GB SSD"></div>
+        <div class="field"><label for="prodCategory">Category</label>
+          <input id="prodCategory" type="text" list="prodCatList" placeholder="e.g. Storage">
+          <datalist id="prodCatList">
+            <option value="Storage"></option><option value="Memory"></option>
+            <option value="Accessories"></option><option value="Peripherals"></option>
+            <option value="Components"></option><option value="Other"></option>
+          </datalist></div>
+        <div class="field"><label for="prodPrice">Price (BDT)</label>
+          <input id="prodPrice" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></div>
+        <div class="field"><label for="prodOldPrice">Old price (BDT, optional)</label>
+          <input id="prodOldPrice" type="number" min="0" step="1" inputmode="numeric" placeholder="Leave empty if none"></div>
+        <div class="field"><label for="prodStock">Stock quantity</label>
+          <input id="prodStock" type="number" min="0" step="1" inputmode="numeric" placeholder="Leave empty if not tracked"></div>
+        <div class="field"><label for="prodActive">Visibility</label>
+          <select id="prodActive"><option value="true">Visible in Shop</option><option value="false">Hidden</option></select></div>
+        <div class="field full"><label for="prodDesc">Description</label>
+          <textarea id="prodDesc" placeholder="Product details, warranty, what is in the box..."></textarea></div>
+      </div>
+      <div class="foot">
+        <button type="button" class="btn ghost" id="productCancel">Cancel</button>
+        <button type="submit" class="btn" id="productSave">Save product</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="overlay" id="confirmOverlay">
+  <div class="sheet" role="alertdialog" aria-modal="true" style="max-width:400px">
+    <h3 id="confirmTitle">Are you sure?</h3>
+    <p id="confirmText" style="color:var(--muted);font-size:13px"></p>
+    <div class="foot">
+      <button class="btn ghost" id="confirmNo">Cancel</button>
+      <button class="btn" id="confirmYes">Yes, continue</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+"use strict";
+/* Moderator Panel — lean rebuild. Same backend contract: Firebase dev-hridoy,
+   data under pcLaptopService/{services,products,bookings,orders,users,settings,
+   moderators,moderatorsRemoved,admins,adminsRemoved}. Admin = full control
+   (original admin, or an added admin in the admins node — added from
+   Settings after an admin logs in, removable there too); moderator = orders/
+   bookings confirm-only, gated by active flag + paidUntil (BDT 100/month).
+   Confirming saves confirmedBy/confirmedByName/confirmedAt (first confirmer
+   wins, transaction) and locks the entry against other moderators, while
+   the confirming moderator can later move it to Done/Delivered/Cancelled;
+   each moderator has a personal dashboard of their own confirmations.
+   The customer page reads legacy alias fields too (desc, cat, title, salePrice,
+   hidden, visible, published, status, stockQty, quantity, inStock...), so every
+   save writes ALL aliases in sync. No bundled category images: items without a
+   photo show a small placeholder icon; photos already saved in Firebase
+   (uploaded or previously auto-added) display and are preserved as-is. */
+const firebaseConfig={apiKey:"AIzaSyAPYQ_4g_8mo7MQ5qRxMLidr-BA9AQiXOw",authDomain:"dev-hridoy.firebaseapp.com",databaseURL:"https://dev-hridoy-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"dev-hridoy",storageBucket:"dev-hridoy.firebasestorage.app",messagingSenderId:"1042965427075",appId:"1:1042965427075:web:6425158562ef08df54fcb6",measurementId:"G-SGCC8NWQMF"};
+const ROOT="pcLaptopService",LOAD_TIMEOUT_MS=15000;
+let auth=null,db=null,user=null,settings={},settingsDirty=false;
+let loginShopName=null,loginSettingsRef=null; /* null = settings not loaded yet */
+let role=null,myModerator=null,myAdmin=null,modProfileRef=null; /* role: "admin" | "moderator" */
+const MOD_FEE=100,MOD_MONTH_MS=30*24*60*60*1000;
+const isAdmin=()=>role==="admin";
+const isModerator=()=>role==="moderator";
+function modStatus(m){ /* "Active" only when switched on AND paid up */
+  if(!m||m.active!==true)return"Inactive";
+  const until=tsVal(m.paidUntil);
+  if(until&&until>Date.now())return"Active";
+  return until?"Expired":"Inactive";}
+const modIsActive=m=>modStatus(m)==="Active";
+const canSeeContact=()=>isAdmin()||(isModerator()&&modIsActive(myModerator));
+const data={services:[],products:[],bookings:[],orders:[],moderators:[],admins:[]};
+const loaded={services:false,products:false,bookings:false,orders:false,settings:false,moderators:false,admins:false};
+const filters={services:"All",products:"All",bookings:"All",orders:"All"};
+let listenerRefs=[],listenerByPath={},loadErrors={},loadTimers={};
+
+const $=id=>document.getElementById(id);
+/* Admin-set custom shop name (pcLaptopService/settings/shopName). Blank
+   until settings load and blank if none is set — never a default name. */
+function customShopName(){
+  if(loaded.settings)return String(settings.shopName||"").trim();
+  return loginShopName||"";}
+function renderLoginShopName(){const el=$("authTitle");
+  if(el)el.textContent=customShopName();}
+/* Load just the shop name before login so it can show on the login
+   screen; stays attached so renames and logout keep it current. */
+function startLoginSettingsListener(){
+  if(!db||loginSettingsRef)return;
+  loginSettingsRef=db.ref(ROOT+"/settings/shopName");
+  loginSettingsRef.on("value",snap=>{
+    const v=snap.val();
+    loginShopName=v==null?"":String(v).trim();
+    renderLoginShopName();
+    if(user)safeRender(renderSettings);
+  },()=>{}); /* on error the name simply stays blank */}
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=v=>{const n=Number(v);return isNaN(n)?0:n;};
+const fmtPrice=p=>"BDT "+num(p).toLocaleString("en-US");
+const errText=e=>(e&&e.message)?e.message:String(e||"Unknown error");
+const icon=n=>`<svg class="ic"><use href="#i-${n}"/></svg>`;
+function tsVal(v){if(v==null||v==="")return 0;const n=Number(v);
+  if(!isNaN(n)&&n>0)return n<1e11?n*1000:n;const d=Date.parse(v);return isNaN(d)?0:d;}
+function fmtWhen(v){const t=tsVal(v);if(!t)return"";const d=new Date(t);
+  return d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})+", "+
+    d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"});}
+function firstStr(){for(const v of arguments)if(v!=null&&String(v).trim()!=="")return String(v);return"";}
+/* Visibility must agree with the customer page exactly. */
+const isVisible=s=>s.active!==false&&s.hidden!==true&&s.visible!==false&&s.published!==false&&
+  !["hidden","inactive","draft"].includes(String(s.status||"").toLowerCase());
+const visibilityFields=n=>({active:n,hidden:!n,visible:n,published:n,status:n?"active":"hidden"});
+const itemName=(s,fb)=>firstStr(s.name,s.title,s.serviceName,s.productName)||fb;
+const itemCategory=s=>firstStr(s.category,s.cat);
+const itemDesc=s=>firstStr(s.description,s.desc,s.details);
+function itemPrice(s){if(s.price!=null&&s.price!=="")return num(s.price);
+  if(s.salePrice!=null&&s.salePrice!=="")return num(s.salePrice);
+  return num(s.servicePrice!=null?s.servicePrice:s.productPrice);}
+const itemOldPrice=s=>(s.oldPrice!=null&&s.oldPrice!=="")?num(s.oldPrice):num(s.regularPrice);
+function itemStock(s){let v=null;
+  if(s.stock!=null&&s.stock!=="")v=Number(s.stock);
+  else if(s.stockQty!=null&&s.stockQty!=="")v=Number(s.stockQty);
+  else if(s.quantity!=null&&s.quantity!=="")v=Number(s.quantity);
+  if(v!=null&&isNaN(v))v=null;
+  if(s.inStock===false||s.available===false)v=0;
+  return v;}
+function itemDuration(s){let d=firstStr(s.duration,s.estimatedTime);
+  if(!d&&typeof s.time==="string"&&isNaN(Number(s.time)))d=s.time;return d;}
+/* Photo saved in Firebase (upload or previously auto-added category image).
+   Old bundled "assets/..." paths no longer exist, so they count as no photo. */
+function rawItemImage(item){for(const v of[item.image,item.img,item.photo,item.imageUrl,item.imageURL])
+  if(typeof v==="string"&&v.trim()!==""&&!/^assets\//.test(v))return v;return"";}
+const matchesQuery=(q,parts)=>!q||parts.join(" ").toLowerCase().includes(q.toLowerCase());
+
+let toastTimer=null;
+function toast(msg,isErr){const t=$("toast");t.textContent=msg;
+  t.className="show"+(isErr?" err":"");clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.className="",3400);}
+
+let confirmCb=null,confirmCancelCb=null;
+function askConfirm(title,text,yesLabel,cb,onCancel){$("confirmTitle").textContent=title;
+  $("confirmText").textContent=text;$("confirmYes").textContent=yesLabel||"Yes, continue";
+  confirmCb=cb;confirmCancelCb=onCancel||null;$("confirmOverlay").classList.add("show");}
+function closeConfirm(cancelled){$("confirmOverlay").classList.remove("show");
+  const onCancel=confirmCancelCb;confirmCb=null;confirmCancelCb=null;
+  if(cancelled&&onCancel)onCancel();}
+$("confirmNo").addEventListener("click",()=>closeConfirm(true));
+$("confirmOverlay").addEventListener("click",function(e){if(e.target===this)closeConfirm(true);});
+$("confirmYes").addEventListener("click",()=>{const cb=confirmCb;closeConfirm(false);if(cb)cb();});
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;closeConfirm(true);
+  if(!ed.saving)closeEditor();});
+
+/* One renderer failing must never block the others: a throw in the
+   Dashboard used to stop every list from replacing its Loading state. */
+function safeRender(fn){try{fn();}catch(e){console.error(e);}}
+const ADMIN_PAGES=["dashboard","services","products","bookings","orders","moderators","settings"];
+const MOD_PAGES=["moddashboard","orders","bookings","profile"];
+function showPage(page){
+  const allowed=isModerator()?MOD_PAGES:ADMIN_PAGES;
+  if(!allowed.includes(page))page=isModerator()?"moddashboard":"dashboard";
+  ["dashboard","moddashboard","services","products","bookings","orders","moderators","profile","settings"]
+  .forEach(p=>$("page-"+p).classList.toggle("hidden",p!==page));
+  document.querySelectorAll(".nav-btn,.bottom-nav button").forEach(b=>
+    b.classList.toggle("active",b.dataset.page===page));
+  /* Always render the tab being opened from current state, so data that
+     arrived while another tab was open shows immediately (default All
+     filter) with no filter tap needed. */
+  safeRender(()=>page==="dashboard"?renderDashboard()
+    :page==="moddashboard"?renderModDashboard()
+    :page==="settings"?renderSettings()
+    :page==="moderators"?renderModerators()
+    :page==="profile"?renderProfile():RENDER[page]());
+  window.scrollTo(0,0);}
+document.querySelectorAll(".nav-btn,.bottom-nav button").forEach(b=>
+  b.addEventListener("click",()=>showPage(b.dataset.page)));
+document.querySelectorAll("[data-goto]").forEach(b=>
+  b.addEventListener("click",()=>showPage(b.dataset.goto)));
+document.querySelectorAll("[data-chip]").forEach(btn=>btn.addEventListener("click",()=>{
+  const[group,value]=btn.dataset.chip.split(":");
+  filters[group]=value;
+  document.querySelectorAll(`[data-chip^="${group}:"]`).forEach(c=>
+    c.classList.toggle("active",c===btn));
+  RENDER[group]();}));
+[["serviceSearch","services"],["productSearch","products"],
+ ["bookingSearch","bookings"],["orderSearch","orders"]].forEach(([id,kind])=>
+  $(id).addEventListener("input",()=>RENDER[kind]()));
+$("moderatorSearch").addEventListener("input",()=>safeRender(renderModerators));
+
+function renderAll(){[renderDashboard,renderModDashboard,()=>renderItems("services"),
+  ()=>renderItems("products"),()=>renderRecords("bookings"),
+  ()=>renderRecords("orders"),renderModerators,renderProfile,
+  renderSettings].forEach(safeRender);}
+function applyRoleUI(){
+  document.querySelectorAll(".admin-only").forEach(el=>
+    el.classList.toggle("hidden",!isAdmin()));
+  document.querySelectorAll(".mod-only").forEach(el=>
+    el.classList.toggle("hidden",!isModerator()));
+  const who=isModerator()
+    ?((myModerator&&myModerator.name)||"Moderator")+" · "+modStatus(myModerator)
+    :"Logged in as "+(((myAdmin&&myAdmin.name)||(user&&user.email))||"admin");
+  $("adminWho").textContent=who;}
+const newCount=list=>list.filter(x=>String(x.status||"New")==="New").length;
+const loadErrorHtml=path=>`<div class="empty"><b>Could not load</b>${esc(loadErrors[path]||"")}<br><button class="btn sm" data-retry="${path}">Retry</button></div>`;
+function wireRetry(wrap){if(wrap)wrap.querySelectorAll("[data-retry]").forEach(b=>
+  b.addEventListener("click",()=>retryLoad(b.dataset.retry)));}
+
+function renderDashboard(){
+  const visS=data.services.filter(isVisible).length,visP=data.products.filter(isVisible).length;
+  const freshB=newCount(data.bookings),freshO=newCount(data.orders);
+  const set=(id,ok,val)=>$(id).textContent=ok?val:"–";
+  set("stServices",loaded.services,data.services.length);
+  set("stVisible",loaded.services,visS);
+  set("stProducts",loaded.products,data.products.length);
+  set("stVisibleProducts",loaded.products,visP);
+  set("stBookings",loaded.bookings,data.bookings.length);
+  set("stOrders",loaded.orders,data.orders.length);
+  /* The "N new" lines below are rendered as innerHTML of their wrap, so
+     they must not contain id'd children referenced on the next render —
+     that destroyed #stNew/#stNewOrders and every later dashboard render
+     threw before the lists could replace their Loading state. */
+  const wrap=(ok,err,fresh)=>!ok?(err?'<span class="alert">could not load</span>':"loading…")
+    :fresh?`<span class="alert">${fresh} new</span>`:"<b>0</b> new";
+  $("stNewWrap").innerHTML=wrap(loaded.bookings,loadErrors.bookings,freshB);
+  $("stNewOrdersWrap").innerHTML=wrap(loaded.orders,loadErrors.orders,freshO);
+  const pendingMods=isAdmin()&&loaded.moderators
+    ?data.moderators.filter(m=>modStatus(m)!=="Active").length:0;
+  [[$("newBadge"),freshB],[$("newBadgeM"),freshB],
+   [$("newOrderBadge"),freshO],[$("newOrderBadgeM"),freshO],
+   [$("modBadge"),pendingMods],[$("modBadgeM"),pendingMods]].forEach(([el,n])=>{
+    el.textContent=n;el.classList.toggle("hidden",n===0);});
+  $("starterPanel").classList.toggle("hidden",!loaded.services||data.services.length>0);
+  $("dashSub").textContent=customShopName();
+
+  const attn=[];
+  data.bookings.forEach(b=>{if(String(b.status||"New")==="New")attn.push({page:"bookings",
+    who:firstStr(b.name,b.customerName)||"Customer",
+    what:"Booking · "+(firstStr(b.service,b.serviceName)||"Service"),
+    ts:tsVal(b.createdAt||b.timestamp)});});
+  data.orders.forEach(o=>{if(String(o.status||"New")==="New")attn.push({page:"orders",
+    who:firstStr(o.name,o.customerName)||"Customer",
+    what:"Order · "+(firstStr(o.product,o.productName,o.title)||"Product"),
+    ts:tsVal(o.createdAt||o.timestamp)});});
+  attn.sort((a,b)=>b.ts-a.ts);
+  const errB=!loaded.bookings&&loadErrors.bookings,errO=!loaded.orders&&loadErrors.orders;
+  const list=$("attnList");
+  if(errB||errO){
+    list.innerHTML=`<p style="margin:0 0 8px">${esc([errB&&loadErrors.bookings,errO&&loadErrors.orders].filter(Boolean).join(" "))}</p>
+      <div class="btns-row">${errB?'<button class="btn sm" data-retry="bookings">Retry bookings</button>':""}
+      ${errO?'<button class="btn sm" data-retry="orders">Retry orders</button>':""}</div>`;
+    wireRetry(list);return;}
+  if(!loaded.bookings||!loaded.orders){list.innerHTML='<p style="margin:0">Loading…</p>';return;}
+  list.innerHTML=attn.length?attn.slice(0,6).map(a=>
+    `<button class="attn-row" data-attn="${a.page}"><span class="status New">New</span>
+     <span class="who2">${esc(a.who)}</span><span class="what">${esc(a.what)}</span>
+     <span class="when">${esc(fmtWhen(a.ts))}</span></button>`).join("")
+    :'<p style="margin:0">No new bookings or orders. You are all caught up.</p>';
+  list.querySelectorAll("[data-attn]").forEach(b=>
+    b.addEventListener("click",()=>showPage(b.dataset.attn)));
+}
+
+
+/* Confirm attribution + lock: the first moderator (or admin) to confirm an
+   entry is saved on it as confirmedBy/confirmedByName/confirmedAt. After
+   that no OTHER moderator can confirm or change it — but the moderator who
+   confirmed it can later change its status (e.g. Confirmed -> Done when
+   the work is finished, never back to New). The admin can always change
+   it, and the confirmed-by history stays on the card. */
+const confirmedByName=r=>firstStr(r&&r.confirmedByName);
+const confirmedByMe=r=>!!(user&&r&&r.confirmedBy&&r.confirmedBy===user.uid);
+function confirmedByHtml(r){const name=confirmedByName(r);if(!name)return"";
+  const when=tsVal(r.confirmedAt);
+  return `<div class="confirmed-by">Confirmed by <b>${esc(name)}</b>${when?" · "+esc(fmtWhen(when)):""}</div>`;}
+const confirmedCountFor=uid=>
+  data.orders.filter(o=>o.confirmedBy===uid).length+
+  data.bookings.filter(b=>b.confirmedBy===uid).length;
+
+/* Personal dashboard for the logged-in moderator: only their own
+   confirmations (confirmedBy == my uid) plus the pending (New) queues.
+   Inactive moderators see the same counts; contact details stay masked
+   in the lists. */
+function renderModDashboard(){
+  if(!isModerator()||!user)return;
+  const mineO=data.orders.filter(confirmedByMe),
+        mineB=data.bookings.filter(confirmedByMe);
+  const dayStart=new Date();dayStart.setHours(0,0,0,0);
+  const today=[...mineO,...mineB]
+    .filter(r=>tsVal(r.confirmedAt)>=dayStart.getTime()).length;
+  const set=(id,ok,val)=>$(id).textContent=ok?val:"–";
+  set("mdMyOrders",loaded.orders,mineO.length);
+  set("mdMyBookings",loaded.bookings,mineB.length);
+  set("mdTotal",loaded.orders&&loaded.bookings,mineO.length+mineB.length);
+  set("mdPendingOrders",loaded.orders,newCount(data.orders));
+  set("mdPendingBookings",loaded.bookings,newCount(data.bookings));
+  set("mdToday",loaded.orders&&loaded.bookings,today);
+  const name=(myModerator&&myModerator.name)||"Moderator";
+  $("mdSub").textContent=name+" · "+modStatus(myModerator);
+  $("mdBanner").innerHTML=modIsActive(myModerator)?""
+    :`<div class="role-banner inactive"><b>Account ${modStatus(myModerator)}</b>Customer numbers and addresses are hidden. Pay BDT ${MOD_FEE}/month and ask the admin to activate your account.</div>`;
+  const recent=[
+    ...mineO.map(r=>({page:"orders",r,
+      what:"Order · "+(firstStr(r.product,r.productName,r.title)||"Product")})),
+    ...mineB.map(r=>({page:"bookings",r,
+      what:"Booking · "+(firstStr(r.service,r.serviceName)||"Service")})) ]
+    .sort((a,b)=>tsVal(b.r.confirmedAt)-tsVal(a.r.confirmedAt)).slice(0,8);
+  const list=$("mdRecent");
+  if(!loaded.orders||!loaded.bookings){
+    list.innerHTML='<p style="margin:0">Loading…</p>';return;}
+  list.innerHTML=recent.length?recent.map(a=>{
+    const st=displayStatus(a.page,a.r.status);
+    return `<button class="attn-row" data-md-goto="${a.page}">
+     <span class="status ${esc(st)}">${esc(statusWithDot(st))}</span>
+     <span class="who2">${esc(firstStr(a.r.name,a.r.customerName)||"Customer")}</span>
+     <span class="what">${esc(a.what)}</span>
+     <span class="when">${esc(fmtWhen(a.r.confirmedAt))}</span></button>`;}).join("")
+    :'<p style="margin:0">You have not confirmed any orders or bookings yet. New ones waiting are counted above as Pending.</p>';
+  list.querySelectorAll("[data-md-goto]").forEach(b=>
+    b.addEventListener("click",()=>showPage(b.dataset.mdGoto)));
+}
+
+function itemRow(item,kind){
+  const isSvc=kind==="services",vis=isVisible(item);
+  const name=itemName(item,isSvc?"Untitled service":"Untitled product");
+  const cat=itemCategory(item),desc=itemDesc(item);
+  const price=itemPrice(item),old=itemOldPrice(item),img=rawItemImage(item);
+  const meta=[cat,isSvc&&itemDuration(item)].filter(Boolean).join(" · ");
+  const stock=isSvc?null:itemStock(item);
+  let pills=`<span class="pill ${vis?"vis":"hid"}">${vis?"Visible":"Hidden"}</span>`;
+  if(!isSvc&&stock!=null)pills+=` <span class="pill ${stock>0?"stock-ok":"stock-out"}">${stock>0?"Stock: "+stock:"Out of stock"}</span>`;
+  return `<article class="row-item">
+    <div class="thumb">${icon(isSvc?"wrench":"box")}${img?`<img src="${esc(img)}" alt="${esc(name)}" loading="lazy" onerror="this.remove()">`:""}</div>
+    <div class="mid"><div class="name">${esc(name)}</div>
+    ${meta?`<div class="meta">${esc(meta)}</div>`:""}${desc?`<div class="desc">${esc(desc)}</div>`:""}
+    <div style="margin-top:4px">${pills}</div></div>
+    <div class="right"><div class="price">${fmtPrice(price)}</div>
+    ${old>price?`<div class="old">${fmtPrice(old)}</div>`:""}</div>
+    <div class="actions">
+    <button class="btn ghost sm" data-act="toggle" data-id="${esc(item.id)}">${vis?"Hide":"Show"}</button>
+    <button class="btn ghost sm" data-act="edit" data-id="${esc(item.id)}">Edit</button>
+    <button class="btn danger sm" data-act="delete" data-id="${esc(item.id)}">Delete</button>
+    </div></article>`;
+}
+function renderItems(kind){if(isModerator())return;
+  const isSvc=kind==="services",wrap=$(isSvc?"serviceList":"productList");
+  const q=$(isSvc?"serviceSearch":"productSearch").value.trim();
+  const list=data[kind].filter(s=>{
+    if(filters[kind]==="Visible"&&!isVisible(s))return false;
+    if(filters[kind]==="Hidden"&&isVisible(s))return false;
+    return matchesQuery(q,[itemName(s,""),itemCategory(s),itemDesc(s)]);});
+  $(isSvc?"serviceCount":"productCount").textContent=
+    data[kind].length?`${list.length} of ${data[kind].length}`:"";
+  if(!loaded[kind]){wrap.innerHTML=loadErrors[kind]?loadErrorHtml(kind)
+    :`<div class="empty"><b>Loading ${kind}…</b></div>`;wireRetry(wrap);return;}
+  if(!data[kind].length){
+    wrap.innerHTML=isSvc
+      ?`<div class="empty">${icon("wrench")}<b>No services yet</b>Add your first service, or start with the five common ones.<br><button class="btn sm" id="emptyStarterBtn">Add starter services</button></div>`
+      :`<div class="empty">${icon("box")}<b>No products yet</b>Add your first product for the Shop on the customer page.<br><button class="btn sm" id="emptyAddProductBtn">Add product</button></div>`;
+    const b=$(isSvc?"emptyStarterBtn":"emptyAddProductBtn");
+    b.addEventListener("click",()=>isSvc?addStarterServices():openEditor("products",null));
+    return;}
+  if(!list.length){wrap.innerHTML=
+    `<div class="empty"><b>No matching ${kind}</b>Try a different search or filter.</div>`;return;}
+  wrap.innerHTML=`<div class="rows">${list.map(s=>itemRow(s,kind)).join("")}</div>`;
+  wrap.querySelectorAll("[data-act]").forEach(btn=>btn.addEventListener("click",()=>{
+    const item=data[kind].find(x=>x.id===btn.dataset.id);if(!item)return;
+    if(btn.dataset.act==="toggle")toggleItem(kind,item,btn);
+    else if(btn.dataset.act==="edit")openEditor(kind,item);
+    else deleteItem(kind,item);}));
+}
+function toggleItem(kind,item,btn){if(!isAdmin())return;
+  const next=!isVisible(item),label=kind==="services"?"Service":"Product";
+  btn.disabled=true;
+  db.ref(`${ROOT}/${kind}/${item.id}`).update({...visibilityFields(next),updatedAt:Date.now()})
+    .then(()=>toast(next?`${label} is now visible ${kind==="services"?"on the website":"in the Shop"}.`
+      :`${label} hidden from ${kind==="services"?"the website":"the Shop"}.`))
+    .catch(e=>{toast(`Could not ${next?"show":"hide"} ${label.toLowerCase()}: ${errText(e)}`,true);
+      btn.disabled=false;});
+}
+function deleteItem(kind,item){if(!isAdmin())return;
+  const label=kind==="services"?"service":"product";
+  askConfirm(`Delete this ${label}?`,
+    `${itemName(item,"This "+label)} will be removed from the Moderator Panel and the customer page.`,
+    "Delete "+label,()=>{
+      db.ref(`${ROOT}/${kind}/${item.id}`).remove()
+        .then(()=>toast((kind==="services"?"Service":"Product")+" deleted."))
+        .catch(e=>toast("Delete failed: "+errText(e),true));});
+}
+
+/* Bookings / orders */
+function waNumber(raw){const d=String(raw||"").replace(/\D/g,"");
+  if(d.startsWith("880"))return d;
+  if(d.startsWith("0"))return"88"+d;
+  if(d.length===10)return"880"+d;
+  return d;}
+function mapsUrlFor(loc){if(!loc||typeof loc!=="object")return"";
+  if(loc.mapsUrl&&/^https:\/\//i.test(String(loc.mapsUrl)))return String(loc.mapsUrl);
+  const lat=Number(loc.lat),lng=Number(loc.lng);
+  return isFinite(lat)&&isFinite(lng)&&(lat!==0||lng!==0)
+    ?`https://www.google.com/maps?q=${lat},${lng}`:"";}
+function addressCell(r){const url=mapsUrlFor(r&&r.location);
+  const addr=firstStr(r.address,r.deliveryAddress);
+  if(!addr&&!url)return"";
+  return `<div class="wide"><span>Address</span>${addr?esc(addr):"Location shared"}${
+    url?`<br><a class="btn ghost sm view-loc" target="_blank" rel="noopener" href="${esc(url)}">${icon("pin")}View Location</a>`:""}</div>`;}
+const cell=(label,val,wide)=>val?`<div${wide?' class="wide"':""}><span>${label}</span>${esc(val)}</div>`:"";
+const maskedCell=(label,val)=>`<div><span>${label}</span><span class="masked">${esc(val)}</span></div>`;
+const maskMobile=m=>{const d=String(m||"").replace(/\D/g,"");
+  return (d.slice(0,2)||"01")+"••• •••";};
+const moneyCell=(label,val)=>val!=null&&!isNaN(val)?`<div><span>${label}</span>${fmtPrice(val)}</div>`:"";
+/* Status colour code, same in the panel and in Telegram (which has no font
+   colour, so a coloured circle carries it): Confirmed = orange,
+   Done/Delivered = green, everything else plain. */
+/* Orders no longer have a Shipped status; an older order still saved as
+   Shipped displays as Confirmed (orange) everywhere — card, dropdown,
+   filters and its Telegram message — until its status is changed, which
+   writes the new value. Booking statuses are untouched. */
+function displayStatus(kind,status){const s=String(status||"New");
+  return kind==="orders"&&s==="Shipped"?"Confirmed":s;}
+function statusWithDot(status){const s=String(status||"").trim();
+  if(s==="Done"||s==="Delivered")return"🟢 "+s;
+  if(s==="Confirmed")return"🟠 "+s;
+  return s;}
+function statusOptions(statuses,current){const all=statuses.slice();
+  if(!all.includes(current))all.unshift(current); /* keep unknown legacy status */
+  return all.map(x=>`<option value="${esc(x)}"${x===current?" selected":""}>${esc(statusWithDot(x))}</option>`).join("");}
+function contactBtns(mobile){if(!mobile)return"";
+  return `<a class="btn ghost sm" href="tel:${esc(mobile.replace(/[^\d+]/g,""))}">Call</a>
+    <a class="btn ghost sm" target="_blank" rel="noopener" href="https://wa.me/${waNumber(mobile)}">WhatsApp</a>`;}
+function orderMoney(o){
+  const qty=num(o.quantity!=null?o.quantity:o.qty)||1;
+  const unit=o.unitPrice!=null?num(o.unitPrice):(o.price!=null?num(o.price):null);
+  const delivery=o.deliveryCharge!=null?num(o.deliveryCharge)
+    :(o.delivery!=null?num(o.delivery):null);
+  const total=o.total!=null?num(o.total):o.totalAmount!=null?num(o.totalAmount)
+    :o.totalPrice!=null?num(o.totalPrice)
+    :(unit!=null?unit*qty+(delivery||0):null);
+  return{qty,unit,delivery,total};}
+const RECORDS={
+  bookings:{statuses:["New","Confirmed","Done","Cancelled"],icon:"cal",label:"Booking",
+    search:(b,see)=>[b.name,b.customerName,see&&b.mobile,see&&b.phone,b.service,b.serviceName,see&&b.address,b.device,b.model,b.confirmedByName,isAdmin()&&b.adminNote],
+    card:(b,see)=>{const mobile=firstStr(b.mobile,b.phone,b.customerPhone);
+      return{when:"Booked",ts:b.createdAt||b.timestamp,mobile,cells:
+        cell("Service",firstStr(b.service,b.serviceName))+
+        moneyCell("Price",b.price!=null&&b.price!==""?num(b.price):null)+
+        (see?cell("Mobile",mobile):maskedCell("Mobile",maskMobile(mobile)))+
+        cell("Device",[b.device,b.model].filter(Boolean).join(" — "))+
+        (see?addressCell(b):maskedCell("Address","Address hidden"))+
+        cell("Problem",firstStr(b.problem,b.note),true)+
+        (isAdmin()?cell("Admin note",b.adminNote,true):"")};}},
+  orders:{statuses:["New","Confirmed","Delivered","Cancelled"],icon:"receipt",label:"Order",
+    search:(o,see)=>[o.name,o.customerName,see&&o.mobile,see&&o.phone,o.product,o.productName,o.title,see&&o.address,o.confirmedByName,isAdmin()&&o.adminNote],
+    card:(o,see)=>{const mobile=firstStr(o.mobile,o.phone,o.customerPhone),m=orderMoney(o);
+      return{when:"Ordered",ts:o.createdAt||o.timestamp,mobile,cells:
+        cell("Product",firstStr(o.product,o.productName,o.title))+
+        cell("Quantity",String(m.qty))+moneyCell("Unit price",m.unit)+
+        moneyCell("Delivery charge",m.delivery)+moneyCell("Total",m.total)+
+        (see?cell("Mobile",mobile):maskedCell("Mobile",maskMobile(mobile)))+
+        (see?addressCell(o):maskedCell("Address","Address hidden"))+
+        cell("Customer note",firstStr(o.note,o.problem),true)+
+        (isAdmin()?cell("Admin note",o.adminNote,true):"")};}}
+};
+function renderRecords(kind){
+  const cfg=RECORDS[kind],wrap=$(kind==="bookings"?"bookingList":"orderList");
+  const q=$(kind==="bookings"?"bookingSearch":"orderSearch").value.trim();
+  const see=canSeeContact();
+  const list=data[kind].filter(r=>
+    (filters[kind]==="All"||displayStatus(kind,r.status)===filters[kind])&&
+    matchesQuery(q,cfg.search(r,see).filter(Boolean)));
+  const banner=(isModerator()&&!see)
+    ?`<div class="role-banner inactive"><b>Account ${modStatus(myModerator)}</b>Customer numbers and addresses are hidden. Pay BDT ${MOD_FEE}/month and ask the admin to activate your account.</div>`
+    :"";
+  $(kind==="bookings"?"bookingCount":"orderCount").textContent=
+    data[kind].length?`${list.length} of ${data[kind].length}`:"";
+  if(!loaded[kind]){wrap.innerHTML=banner+(loadErrors[kind]?loadErrorHtml(kind)
+    :`<div class="empty"><b>Loading ${kind}…</b></div>`);wireRetry(wrap);return;}
+  if(!list.length){wrap.innerHTML=banner+`<div class="empty">${icon(cfg.icon)}
+    <b>No ${kind}${filters[kind]==="All"&&!q?" yet":" found"}</b>
+    ${kind==="bookings"?"Bookings":"Shop orders"} from the customer page will appear here.</div>`;return;}
+  wrap.innerHTML=banner+list.map(r=>{
+    const st=displayStatus(kind,r.status),c=cfg.card(r,see);
+    const actions=isAdmin()
+      ?`<select class="status-select ${esc(st)}" data-status-for="${esc(r.id)}" aria-label="${cfg.label} status">${statusOptions(cfg.statuses,st)}</select>
+      <button class="btn danger sm" data-del-for="${esc(r.id)}">Delete</button>`
+      :(st==="New"&&!r.confirmedBy
+        ?(see?`<button class="btn sm" data-confirm-for="${esc(r.id)}">Confirm ${cfg.label.toLowerCase()}</button>`
+          :`<span style="color:var(--warn);font-size:12px;font-weight:600">Activate your account to confirm ${kind}</span>
+            <button class="btn sm" disabled>Confirm ${cfg.label.toLowerCase()}</button>`)
+        :(see&&confirmedByMe(r)&&st!=="New"
+          /* The moderator who confirmed it can move it on later
+             (Confirmed -> Done/Delivered/Cancelled), never back to New. */
+          ?`<select class="status-select ${esc(st)}" data-status-for="${esc(r.id)}" aria-label="${cfg.label} status">${statusOptions(cfg.statuses.slice(1),st)}</select>`
+          :(confirmedByName(r)
+            ?`<span class="locked-note">${icon("lock")}Confirmed by ${esc(confirmedByName(r))}${confirmedByMe(r)?" (you)":""} — locked</span>`
+            :`<span class="status ${esc(st)}">${esc(statusWithDot(st))}</span>`)));
+    return `<article class="booking"><div class="top">
+      <span class="cust">${esc(firstStr(r.name,r.customerName)||"Customer")}</span>
+      <span class="status ${esc(st)}">${esc(statusWithDot(st))}</span>
+      <span class="when">${tsVal(c.ts)?`${c.when}: ${esc(fmtWhen(c.ts))}`:""}</span></div>
+      <div class="grid">${c.cells}</div>
+      ${confirmedByHtml(r)}
+      <div class="row">${see?contactBtns(c.mobile):""}<div class="spacer"></div>${actions}
+      </div></article>`;}).join("");
+  wrap.querySelectorAll("[data-confirm-for]").forEach(btn=>
+    btn.addEventListener("click",()=>{
+      if(!isModerator()||!modIsActive(myModerator)){
+        toast("Activate your account to confirm "+kind+".",true);
+        renderRecords(kind);return;}
+      btn.disabled=true;
+      const myName=(myModerator&&myModerator.name)||"Moderator";
+      /* Transaction on the whole entry: succeeds only while the entry is
+         still New and nobody has confirmed it yet, so two moderators
+         tapping Confirm at the same time cannot both win — the first
+         confirmer's name is saved and the entry locks to them. */
+      db.ref(`${ROOT}/${kind}/${btn.dataset.confirmFor}`)
+        .transaction(cur=>{
+          if(!cur||typeof cur!=="object")return cur;
+          if(String(cur.status||"New")!=="New"||cur.confirmedBy)return; /* abort: already taken */
+          return{...cur,status:"Confirmed",confirmedBy:user.uid,
+            confirmedByName:myName,confirmedAt:Date.now(),updatedAt:Date.now()};})
+        .then(res=>{
+          if(res.committed){toast(cfg.label+" confirmed by you. It is now locked to your name.");return;}
+          const v=res.snapshot.val()||{};
+          toast(v.confirmedByName
+            ?"Already confirmed by "+v.confirmedByName+" — it is locked to them."
+            :cfg.label+" was already "+(v.status||"updated")+".",true);
+          renderRecords(kind);})
+        .catch(e=>{toast("Could not confirm: "+errText(e),true);btn.disabled=false;});
+    }));
+  wrap.querySelectorAll("[data-status-for]").forEach(sel=>sel.addEventListener("change",()=>{
+    const rec=data[kind].find(x=>x.id===sel.dataset.statusFor);
+    /* Owner moderator: the active moderator who confirmed this entry may
+       change its status later (work finished -> Done/Delivered), but never
+       back to New and never on someone else's entry. A transaction checks
+       ownership again at write time; confirmedBy/name are preserved.
+       The Telegram Status line syncs when the admin panel is open (the
+       admin-side listener picks the change up). */
+    if(isModerator()){
+      if(!modIsActive(myModerator)||!confirmedByMe(rec)||
+         !cfg.statuses.slice(1).includes(sel.value)){
+        toast("Only the moderator who confirmed this "+cfg.label.toLowerCase()+
+          " can change its status.",true);renderRecords(kind);return;}
+      sel.disabled=true;sel.className="status-select "+sel.value;
+      const next=sel.value;
+      db.ref(`${ROOT}/${kind}/${sel.dataset.statusFor}`)
+        .transaction(cur=>{
+          if(!cur||typeof cur!=="object")return cur;
+          if(cur.confirmedBy!==user.uid||String(cur.status||"New")==="New")return;
+          return{...cur,status:next,updatedAt:Date.now()};})
+        .then(res=>{
+          if(res.committed){toast(`${cfg.label} marked ${next}.`);return;}
+          toast("This "+cfg.label.toLowerCase()+
+            " is locked to another moderator.",true);renderRecords(kind);})
+        .catch(e=>{toast("Could not update status: "+errText(e),true);
+          renderRecords(kind);})
+        .then(()=>sel.disabled=false);
+      return;}
+    if(!isAdmin()){renderRecords(kind);return;}
+    sel.disabled=true;sel.className="status-select "+sel.value;
+    const upd={status:sel.value,updatedAt:Date.now()};
+    /* Admin confirming an entry nobody has confirmed yet is attributed to
+       "Admin". An existing moderator attribution is history and is kept
+       even when the admin later changes the status. */
+    if(sel.value==="Confirmed"&&!(rec&&rec.confirmedBy)){
+      upd.confirmedBy=user.uid;upd.confirmedByName="Admin";
+      upd.confirmedAt=Date.now();}
+    db.ref(`${ROOT}/${kind}/${sel.dataset.statusFor}`).update(upd)
+      .then(()=>{toast(`${cfg.label} marked ${sel.value}.`);
+        /* Update the Status line in this entry's Telegram message too
+           (the Firebase listener sync below is the safety net). */
+        if(rec)syncTelegramMessage(kind,{...rec,...upd});})
+      .catch(e=>{toast("Could not update status: "+errText(e),true);renderRecords(kind);})
+      .then(()=>sel.disabled=false);}));
+  wrap.querySelectorAll("[data-del-for]").forEach(btn=>btn.addEventListener("click",()=>{
+    if(!isAdmin())return;
+    const rec=data[kind].find(x=>x.id===btn.dataset.delFor);
+    askConfirm(`Delete this ${cfg.label.toLowerCase()}?`,
+      `The ${cfg.label.toLowerCase()} from ${firstStr(rec&&rec.name,rec&&rec.customerName)||"this customer"} will be removed permanently.`,
+      "Delete "+cfg.label.toLowerCase(),()=>{
+        db.ref(`${ROOT}/${kind}/${btn.dataset.delFor}`).remove()
+          .then(()=>{forgetTelegramMessage(kind,btn.dataset.delFor);
+            toast(cfg.label+" deleted.");})
+          .catch(e=>toast("Delete failed: "+errText(e),true));});}));
+}
+const RENDER={services:()=>renderItems("services"),products:()=>renderItems("products"),
+  bookings:()=>renderRecords("bookings"),orders:()=>renderRecords("orders")};
+const fmtDate=v=>{const t=tsVal(v);return t?new Date(t).toLocaleDateString("en-GB",
+  {day:"numeric",month:"short",year:"numeric"}):"";};
+const modPill=m=>{const st=modStatus(m);
+  return `<span class="pill ${st==="Active"?"active-pill":st==="Expired"?"expired-pill":"inactive-pill"}">${st}</span>`;};
+const initials=n=>String(n||"M").trim().split(/\s+/).slice(0,2)
+  .map(w=>w[0]||"").join("").toUpperCase()||"M";
+function renderModerators(){
+  if(!isAdmin())return;
+  const wrap=$("moderatorList"),q=$("moderatorSearch").value.trim();
+  const list=data.moderators.filter(m=>matchesQuery(q,
+    [m.name,m.phone,m.mobile,m.email]));
+  $("moderatorCount").textContent=data.moderators.length
+    ?`${list.length} of ${data.moderators.length}`:"";
+  if(!loaded.moderators){wrap.innerHTML=loadErrors.moderators
+    ?loadErrorHtml("moderators"):'<div class="empty"><b>Loading moderators…</b></div>';
+    wireRetry(wrap);return;}
+  if(!data.moderators.length){wrap.innerHTML=`<div class="empty">${icon("users")}
+    <b>No moderators yet</b>Moderators sign up from the Moderator tab on the login screen. New accounts start inactive — activate them here after they pay BDT ${MOD_FEE}/month.</div>`;return;}
+  if(!list.length){wrap.innerHTML='<div class="empty"><b>No matching moderators</b>Try a different search.</div>';return;}
+  wrap.innerHTML=list.map(m=>{
+    const phone=firstStr(m.phone,m.mobile),until=tsVal(m.paidUntil);
+    return `<article class="mod-card"><div class="top">
+      <div class="avatar">${esc(initials(m.name))}</div>
+      <div style="min-width:0"><div class="nm">${esc(m.name||"Moderator")}</div>
+      <div style="color:var(--muted);font-size:12px">${esc(m.email||"")}</div></div>
+      <div class="spacer"></div>${modPill(m)}</div>
+      <div class="grid">
+        <div><span>Mobile</span>${phone?`<a href="tel:${esc(phone.replace(/[^\d+]/g,""))}">${esc(phone)}</a>`:"—"}</div>
+        <div><span>Monthly fee</span>BDT ${num(m.feeMonthly)||MOD_FEE}</div>
+        <div><span>Paid until</span>${until?esc(fmtDate(until)):"Not paid yet"}</div>
+        <div><span>Confirmed</span>${confirmedCountFor(m.id)} <span style="color:var(--muted)">(${data.orders.filter(o=>o.confirmedBy===m.id).length} orders · ${data.bookings.filter(b=>b.confirmedBy===m.id).length} bookings)</span></div>
+        <div><span>Joined</span>${esc(fmtDate(m.createdAt)||"—")}</div>
+      </div>
+      <div class="row">
+        ${m.active===true
+          ?`<button class="btn ghost sm" data-mod-act="deactivate" data-id="${esc(m.id)}">Deactivate</button>`
+          :`<button class="btn sm" data-mod-act="activate" data-id="${esc(m.id)}">Activate</button>`}
+        <button class="btn ghost sm" data-mod-act="paid" data-id="${esc(m.id)}">Mark Paid (30 days)</button>
+        <div class="spacer"></div>
+        <button class="btn danger sm" data-mod-act="delete" data-id="${esc(m.id)}">Delete</button>
+      </div></article>`;}).join("");
+  wrap.querySelectorAll("[data-mod-act]").forEach(btn=>
+    btn.addEventListener("click",()=>{
+      if(!isAdmin())return;
+      const m=data.moderators.find(x=>x.id===btn.dataset.id);if(!m)return;
+      const act=btn.dataset.modAct,ref=db.ref(`${ROOT}/moderators/${m.id}`);
+      if(act==="delete"){
+        askConfirm("Delete this moderator?",
+          `${m.name||m.email||"This moderator"} will be removed and blocked from signing in to this panel. Their login account itself is not deleted, but without a moderator record they cannot enter as moderator or admin.`,
+          "Delete moderator",()=>{
+            const upd={};upd[`moderators/${m.id}`]=null;
+            upd[`moderatorsRemoved/${m.id}`]=true;
+            db.ref(ROOT).update(upd)
+              .then(()=>toast("Moderator deleted and blocked."))
+              .catch(e=>toast("Delete failed: "+errText(e),true));});
+        return;}
+      btn.disabled=true;
+      const done=(msg)=>toast(msg);
+      const fail=e=>{toast("Could not update moderator: "+errText(e),true);
+        btn.disabled=false;};
+      if(act==="activate")ref.update({active:true,updatedAt:Date.now()})
+        .then(()=>done(modIsActive({...m,active:true})
+          ?"Moderator activated."
+          :"Moderator switched on — mark paid so they can see numbers and confirm orders."))
+        .catch(fail);
+      else if(act==="deactivate")ref.update({active:false,updatedAt:Date.now()})
+        .then(()=>done("Moderator deactivated. Numbers and addresses are now hidden from them."))
+        .catch(fail);
+      else if(act==="paid"){
+        const base=Math.max(Date.now(),tsVal(m.paidUntil));
+        const until=base+MOD_MONTH_MS;
+        ref.update({active:true,paidUntil:until,feeMonthly:MOD_FEE,
+          lastPaidAt:Date.now(),updatedAt:Date.now()})
+          .then(()=>done("Paid recorded. Active until "+fmtDate(until)+"."))
+          .catch(fail);}
+    }));
+}
+/* Added admins (pcLaptopService/admins), listed in Settings. The original
+   admin has no admins record, so when the signed-in admin is not in the
+   list they are shown as the original admin and cannot be removed; an
+   added admin also cannot remove themselves. Removing writes
+   adminsRemoved/<uid> so the account cannot fall back to being treated
+   as the original admin. */
+function renderAdmins(){
+  const wrap=$("adminList");if(!wrap)return;
+  if(!isAdmin()){wrap.innerHTML="";return;}
+  if(!loaded.admins){wrap.innerHTML=loadErrors.admins
+    ?loadErrorHtml("admins"):'<p style="margin:0">Loading admins…</p>';
+    wireRetry(wrap);return;}
+  const meInList=!!(user&&data.admins.some(a=>a.id===user.uid));
+  const rows=[];
+  if(user&&!meInList)rows.push(`<div class="admin-row">
+    <div class="avatar">${esc(initials((user.email||"A")[0]))}</div>
+    <div style="min-width:0;flex:1"><div class="nm">${esc(user.email||"Admin")}</div>
+    <div class="em">Original admin · You</div></div>
+    <span class="pill active-pill">Admin</span></div>`);
+  data.admins.forEach(a=>{
+    const isMe=!!(user&&a.id===user.uid);
+    rows.push(`<div class="admin-row">
+      <div class="avatar">${esc(initials(a.name||a.email))}</div>
+      <div style="min-width:0;flex:1"><div class="nm">${esc(a.name||"Admin")}${isMe?" · You":""}</div>
+      <div class="em">${esc(a.email||"")}${a.createdAt?" · Added "+esc(fmtDate(a.createdAt)):""}${a.addedByEmail?" by "+esc(a.addedByEmail):""}</div></div>
+      ${isMe?'<span class="pill active-pill">Admin</span>'
+        :`<button type="button" class="btn danger sm" data-remove-admin="${esc(a.id)}">Remove</button>`}
+    </div>`);});
+  wrap.innerHTML=rows.join("")+
+    (data.admins.length?"":'<p style="margin:8px 0 0">No additional admins yet.</p>');
+  wrap.querySelectorAll("[data-remove-admin]").forEach(btn=>
+    btn.addEventListener("click",()=>{
+      if(!isAdmin())return;
+      const a=data.admins.find(x=>x.id===btn.dataset.removeAdmin);if(!a)return;
+      if(user&&a.id===user.uid){toast("You cannot remove yourself.",true);return;}
+      askConfirm("Remove this admin?",
+        `${a.name||a.email||"This admin"} will lose admin access and be blocked from signing in to this panel. Their login account itself is not deleted.`,
+        "Remove admin",()=>{
+          const upd={};upd[`admins/${a.id}`]=null;
+          upd[`adminsRemoved/${a.id}`]=true;
+          db.ref(ROOT).update(upd)
+            .then(()=>toast("Admin removed."))
+            .catch(e=>toast("Remove failed: "+errText(e),true));});
+    }));
+}
+function renderProfile(){
+  if(!isModerator())return;
+  const wrap=$("profileWrap"),m=myModerator;
+  if(!m){wrap.innerHTML='<div class="empty"><b>Loading profile…</b></div>';return;}
+  const st=modStatus(m),until=tsVal(m.paidUntil);
+  const shopPhone=firstStr(settings.phone),shopWa=firstStr(settings.whatsapp);
+  wrap.innerHTML=`<div class="panel profile-card">
+    <div class="profile-head"><div class="avatar">${esc(initials(m.name))}</div>
+      <div><h3>${esc(m.name||"Moderator")}</h3>${modPill(m)}</div></div>
+    <div class="profile-rows">
+      <div><span>Mobile</span>${esc(firstStr(m.phone,m.mobile)||"—")}</div>
+      <div><span>Email</span>${esc(m.email||"—")}</div>
+      <div><span>Status</span>${st}</div>
+      <div><span>Monthly fee</span>BDT ${num(m.feeMonthly)||MOD_FEE}</div>
+      <div><span>Paid until</span>${until?esc(fmtDate(until)):"Not paid yet"}</div>
+      <div><span>Joined</span>${esc(fmtDate(m.createdAt)||"—")}</div>
+    </div>
+    ${st==="Active"?""
+      :`<p style="margin:0">Customer numbers and addresses stay hidden. Pay BDT ${MOD_FEE}/month and contact the admin to activate your account.</p>`}
+    ${(shopPhone||shopWa)?`<div class="btns-row" style="margin-top:11px">
+      ${shopPhone?`<a class="btn ghost sm" href="tel:${esc(shopPhone.replace(/[^\d+]/g,""))}">Call admin</a>`:""}
+      ${shopWa?`<a class="btn ghost sm" target="_blank" rel="noopener" href="https://wa.me/${waNumber(shopWa)}">WhatsApp admin</a>`:""}
+    </div>`:""}
+  </div>`;
+}
+
+$("settingsForm").addEventListener("input",e=>{
+  /* Typing in the Add Admin fields is not a settings edit. */
+  if(e.target&&/^newAdmin/.test(e.target.id||""))return;
+  settingsDirty=true;});
+function renderSettings(){
+  /* Brand name is the admin-set custom shop name only: blank until
+     settings arrive and blank if none is set, so no default name flashes. */
+  const name=customShopName();
+  $("brandName").textContent=name;$("brandNameM").textContent=name;
+  const sle=$("settingsLoadError");
+  if(!loaded.settings&&loadErrors.settings){
+    sle.innerHTML=esc(loadErrors.settings)+
+      ' <button type="button" class="btn ghost sm" data-retry="settings" style="margin-left:6px">Retry</button>';
+    sle.classList.add("show");wireRetry(sle);
+  }else{sle.classList.remove("show");sle.innerHTML="";}
+  if(!settingsDirty){
+    $("setShopName").value=settings.shopName||"";
+    $("setPhone").value=settings.phone||"";
+    $("setWhatsapp").value=settings.whatsapp||"";
+    $("setAddress").value=settings.address||"";
+    $("setDeliveryCharge").value=settings.deliveryCharge!=null?settings.deliveryCharge:"";
+    /* Telegram credentials are admin-only: never fill them into the page
+       during a moderator session on a shared browser. */
+    $("setTelegramToken").value=isAdmin()?(telegramToken||""):"";
+    $("setTelegramChatId").value=isAdmin()?(telegramChatId||""):"";
+  }
+  updateTelegramOnOff();
+  safeRender(renderAdmins);
+}
+
+/* Payloads write every legacy alias in sync (see header note). */
+function servicePayload(f){return{name:f.name,title:f.name,serviceName:f.name,
+  category:f.category,cat:f.category,price:f.price,salePrice:f.price,servicePrice:f.price,
+  duration:f.duration,estimatedTime:f.duration,time:f.duration||null,
+  description:f.description,desc:f.description,details:f.description,
+  ...visibilityFields(f.active),updatedAt:Date.now()};}
+function productPayload(f){return{name:f.name,title:f.name,productName:f.name,
+  category:f.category,cat:f.category,price:f.price,salePrice:f.price,productPrice:f.price,
+  oldPrice:f.oldPrice,regularPrice:f.oldPrice,
+  stock:f.stock,stockQty:f.stock,quantity:f.stock,
+  inStock:f.stock==null?null:f.stock>0,available:f.stock==null?null:f.stock>0,
+  description:f.description,desc:f.description,details:f.description,
+  ...visibilityFields(f.active),updatedAt:Date.now()};}
+const imageFields=(image,source,category)=>({image,img:null,photo:null,imageUrl:null,
+  imageURL:null,imageSource:source,
+  categoryImageFor:source==="category"?category:""});
+
+const STARTERS=[
+  {name:"Windows Installation",category:"Software",duration:"1 hour",
+   description:"Fresh Windows install with essential drivers and basic software setup."},
+  {name:"SSD Upgrade",category:"Hardware Upgrade",duration:"1 hour",
+   description:"Replace your old hard disk with a fast SSD for a much quicker PC or laptop."},
+  {name:"RAM Upgrade",category:"Hardware Upgrade",duration:"30 minutes",
+   description:"Add more RAM for smoother multitasking and faster performance."},
+  {name:"Laptop Servicing / Cleaning",category:"Cleaning & Servicing",duration:"1-2 hours",
+   description:"Full internal cleaning, fan cleaning and thermal paste change to fix overheating."},
+  {name:"Software & Driver Setup",category:"Setup",duration:"1 hour",
+   description:"Driver installation and essential software setup for your PC or laptop."}];
+function addStarterServices(){
+  if(!db||!user||!isAdmin())return;
+  const btn=$("starterBtn");if(btn)btn.disabled=true;
+  const now=Date.now(),updates={};
+  STARTERS.forEach((s,i)=>{
+    updates[db.ref(ROOT+"/services").push().key]={
+      ...servicePayload({...s,price:0,active:true}),
+      ...imageFields("","",""),createdAt:now+i};});
+  db.ref(ROOT+"/services").update(updates).then(()=>{
+    toast("Starter services added. Now set your prices and photos.");
+    showPage("services");
+  }).catch(e=>toast("Could not add starter services: "+errText(e),true))
+    .then(()=>{if(btn)btn.disabled=false;});
+}
+$("starterBtn").addEventListener("click",addStarterServices);
+
+/* Photo upload: center-crop square, compress until small enough to save
+   in the database quickly (large photos made saves slow/fail). */
+function processPhoto(file,onDone){
+  if(!file)return;
+  if(file.type&&!/^image\//.test(file.type)){toast("Please choose an image file.",true);return;}
+  const reader=new FileReader();
+  reader.onerror=()=>toast("Could not read that photo.",true);
+  reader.onload=()=>{
+    const img=new Image();
+    img.onerror=()=>toast("Could not open that photo. Try a JPG or PNG image.",true);
+    img.onload=()=>{
+      const side=Math.min(img.naturalWidth,img.naturalHeight);
+      if(!side){toast("Could not open that photo.",true);return;}
+      const sx=(img.naturalWidth-side)/2,sy=(img.naturalHeight-side)/2;
+      let url="";
+      outer:for(const size of[800,640,512,400]){
+        const out=Math.min(size,side),canvas=document.createElement("canvas");
+        canvas.width=out;canvas.height=out;
+        canvas.getContext("2d").drawImage(img,sx,sy,side,side,0,0,out,out);
+        for(const q of[0.82,0.72,0.6]){
+          url=canvas.toDataURL("image/jpeg",q);
+          if(url.length<=380000)break outer;}}
+      onDone(url);toast("Photo ready — square crop applied.");};
+    img.src=reader.result;};
+  reader.readAsDataURL(file);
+}
+
+/* Service / product editor (one shared flow, per-kind field map). An existing
+   saved photo — uploaded or previously auto-added — is kept unless the admin
+   uploads a new one or removes it. */
+const EDITORS={
+  services:{overlay:"serviceOverlay",form:"serviceForm",title:"serviceSheetTitle",
+    preview:"photoPreview",input:"photoInput",pick:"photoPickBtn",remove:"photoRemoveBtn",
+    save:"serviceSave",cancel:"serviceCancel",label:"Service",
+    fill:s=>{$("svcName").value=s?itemName(s,""):"";
+      $("svcCategory").value=s?itemCategory(s):"";
+      $("svcPrice").value=s?itemPrice(s):"";
+      $("svcDuration").value=s?itemDuration(s):"";
+      $("svcDesc").value=s?itemDesc(s):"";
+      $("svcActive").value=s&&!isVisible(s)?"false":"true";},
+    read:()=>({name:$("svcName").value.trim(),category:$("svcCategory").value.trim(),
+      price:Math.max(0,num($("svcPrice").value)),duration:$("svcDuration").value.trim(),
+      description:$("svcDesc").value.trim(),active:$("svcActive").value==="true"}),
+    payload:servicePayload},
+  products:{overlay:"productOverlay",form:"productForm",title:"productSheetTitle",
+    preview:"prodPhotoPreview",input:"prodPhotoInput",pick:"prodPhotoPickBtn",
+    remove:"prodPhotoRemoveBtn",save:"productSave",cancel:"productCancel",label:"Product",
+    fill:p=>{$("prodName").value=p?itemName(p,""):"";
+      $("prodCategory").value=p?itemCategory(p):"";
+      $("prodPrice").value=p?itemPrice(p):"";
+      $("prodOldPrice").value=p&&itemOldPrice(p)?itemOldPrice(p):"";
+      const stock=p?itemStock(p):null;
+      $("prodStock").value=stock==null?"":stock;
+      $("prodDesc").value=p?itemDesc(p):"";
+      $("prodActive").value=p&&!isVisible(p)?"false":"true";},
+    read:()=>{const stockRaw=$("prodStock").value.trim();
+      return{name:$("prodName").value.trim(),category:$("prodCategory").value.trim(),
+        price:Math.max(0,num($("prodPrice").value)),
+        oldPrice:Math.max(0,num($("prodOldPrice").value)),
+        /* Blank stock = not tracked (null deletes the field); it must not
+           silently become 0 / out of stock on save. */
+        stock:stockRaw===""?null:Math.max(0,Math.floor(num(stockRaw))),
+        description:$("prodDesc").value.trim(),active:$("prodActive").value==="true"};},
+    payload:productPayload}
+};
+const ed={kind:"services",id:null,image:"",source:"",saving:false};
+function paintPreview(){
+  const cfg=EDITORS[ed.kind],box=$(cfg.preview);
+  box.innerHTML=ed.image
+    ?`${icon("img")}<img src="${esc(ed.image)}" alt="${cfg.label} photo preview" onerror="this.remove()">`
+    :`${icon("img")}<span>Tap to upload photo</span>`;
+  box.title=ed.image?"Tap to change photo":"Tap to upload photo";
+  $(cfg.remove).classList.toggle("hidden",!ed.image);
+}
+function setEditorImage(url,source){ed.image=url||"";ed.source=url?(source||"upload"):"";paintPreview();}
+function openEditor(kind,item){if(!isAdmin())return;
+  ed.kind=kind;ed.id=item?item.id:null;
+  const cfg=EDITORS[kind];
+  $(cfg.title).textContent=(item?"Edit ":"Add ")+cfg.label.toLowerCase();
+  cfg.fill(item);
+  setEditorImage(item?rawItemImage(item):"",item?(item.imageSource||"upload"):"");
+  $(cfg.overlay).classList.add("show");
+}
+function closeEditor(){$(EDITORS[ed.kind].overlay).classList.remove("show");ed.id=null;}
+Object.entries(EDITORS).forEach(([kind,cfg])=>{
+  const preview=$(cfg.preview),input=$(cfg.input);
+  preview.addEventListener("click",()=>input.click());
+  $(cfg.pick).addEventListener("click",()=>input.click());
+  input.addEventListener("change",function(){
+    processPhoto(this.files&&this.files[0],url=>setEditorImage(url,"upload"));
+    this.value="";});
+  $(cfg.remove).addEventListener("click",()=>setEditorImage("",""));
+  ["dragover","dragenter"].forEach(ev=>preview.addEventListener(ev,e=>{
+    e.preventDefault();preview.classList.add("drag");}));
+  ["dragleave","drop"].forEach(ev=>preview.addEventListener(ev,e=>{
+    e.preventDefault();preview.classList.remove("drag");
+    if(ev==="drop"&&e.dataTransfer.files.length)
+      processPhoto(e.dataTransfer.files[0],url=>setEditorImage(url,"upload"));}));
+  $(cfg.cancel).addEventListener("click",()=>{if(!ed.saving)closeEditor();});
+  $(cfg.overlay).addEventListener("click",function(e){
+    if(e.target===this&&!ed.saving)closeEditor();});
+  $(cfg.form).addEventListener("submit",e=>{
+    e.preventDefault();
+    if(ed.saving)return;
+    const fields=cfg.read();
+    if(!fields.name){toast(cfg.label+" name is required.",true);return;}
+    ed.saving=true;
+    const btn=$(cfg.save);btn.disabled=true;
+    const wasEditing=!!ed.id;
+    const record={...cfg.payload(fields),
+      ...imageFields(ed.image,ed.image?ed.source:"",fields.category)};
+    const ref=wasEditing?db.ref(`${ROOT}/${kind}/${ed.id}`):db.ref(`${ROOT}/${kind}`).push();
+    if(!wasEditing)record.createdAt=Date.now();
+    (wasEditing?ref.update(record):ref.set(record)).then(()=>{
+      toast(`${cfg.label} ${wasEditing?"updated":"added"}.`);closeEditor();
+    }).catch(err=>toast("Save failed: "+errText(err),true))
+      .then(()=>{ed.saving=false;btn.disabled=false;});
+  });
+});
+$("addServiceBtn").addEventListener("click",()=>openEditor("services",null));
+$("quickAddService").addEventListener("click",()=>openEditor("services",null));
+$("addProductBtn").addEventListener("click",()=>openEditor("products",null));
+$("quickAddProduct").addEventListener("click",()=>openEditor("products",null));
+
+/* Settings save. update() keeps unknown settings fields intact. The Telegram
+   token is a credential: saved only in this browser, never in Firebase; any
+   copy an older version saved in the database is cleared. */
+$("settingsForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  if(!isAdmin())return;
+  const tokenVal=$("setTelegramToken").value.trim();
+  const chatVal=$("setTelegramChatId").value.trim();
+  if((tokenVal&&!chatVal)||(!tokenVal&&chatVal)){
+    telegramStatus("Add both the Telegram Bot Token and the Chat ID, or clear both fields to turn alerts off.",false);return;}
+  if(tokenVal&&!/^\d+:[A-Za-z0-9_-]+$/.test(tokenVal)){
+    telegramStatus("That does not look like a bot token. Copy the full token from @BotFather (it looks like 123456789:AA...).",false);return;}
+  const btn=$("settingsSave");btn.disabled=true;
+  const setupAt=Date.now(),prevChat=lsGet(TG_IDENTITY_KEY)||telegramChatId,
+    prevToken=telegramToken;
+  db.ref(ROOT+"/private/telegram").remove().catch(()=>{});
+  db.ref(ROOT+"/settings").update({
+    shopName:$("setShopName").value.trim(),phone:$("setPhone").value.trim(),
+    whatsapp:$("setWhatsapp").value.trim(),address:$("setAddress").value.trim(),
+    deliveryCharge:Math.max(0,num($("setDeliveryCharge").value)),
+    telegramBotToken:null,telegramChatId:null,updatedAt:Date.now()
+  }).then(()=>{
+    const firstSetup=!!(tokenVal&&!getTelegramNotified()&&!lsGet(TG_SETUP_AT_KEY));
+    telegramToken=tokenVal;telegramChatId=chatVal;
+    let saved=true;
+    if(tokenVal){
+      saved=lsSet(TG_TOKEN_KEY,tokenVal)&&saved;
+      saved=lsSet(TG_CHAT_KEY,chatVal)&&saved;
+      if(firstSetup)lsSet(TG_SETUP_AT_KEY,String(setupAt));
+      /* Switched to a different chat: entries already sent to the old chat
+         must not flood the new one. */
+      if(prevChat&&prevChat!==chatVal){
+        const n=getTelegramNotified()||{orders:{},bookings:{}};
+        data.orders.forEach(o=>n.orders[o.id]=1);
+        data.bookings.forEach(b=>n.bookings[b.id]=1);
+        saveTelegramNotified(n);}
+      lsSet(TG_IDENTITY_KEY,chatVal);
+    }else{lsRemove(TG_TOKEN_KEY);lsRemove(TG_CHAT_KEY);lsRemove(TG_IDENTITY_KEY);}
+    /* A different bot has its own update stream: drop the old offset and
+       restart button polling with the new token (or stop it when cleared). */
+    if(tokenVal!==prevToken){lsRemove(TG_OFFSET_KEY);stopTelegramPolling();}
+    /* A pending note prompt belongs to the old bot/chat; drop it on change. */
+    if(tokenVal!==prevToken||chatVal!==prevChat)lsRemove(TG_PENDING_NOTE_KEY);
+    /* Stored Telegram message IDs belong to the old bot/chat: drop them when
+       alerts are turned off, the chat changes, or a different bot is used
+       (a regenerated token for the same bot keeps them). */
+    if(!tokenVal||(prevChat&&chatVal&&prevChat!==chatVal)||
+      (prevToken&&tokenVal&&tgBotId(prevToken)!==tgBotId(tokenVal)))
+      clearTelegramMessages();
+    telegramFailed={};settingsDirty=false;updateTelegramOnOff();
+    if(tokenVal)startTelegramPolling();else stopTelegramPolling();
+    if(tokenVal&&!saved)
+      telegramStatus("Telegram is on for now, but this browser blocked saving the token, so you will need to paste it again next time you open the panel.",false);
+    else if(tokenVal)
+      telegramStatus("Telegram alerts ON in this browser. Keep this Moderator Panel open to receive messages; anything that arrives while it is closed is sent the next time you open it.",true);
+    else telegramStatus("Telegram alerts OFF. No bot token is saved in this browser.",true);
+    toast("Settings saved. The customer page is updated.");
+    checkTelegramAlerts();
+  }).catch(err=>toast("Save failed: "+errText(err),true))
+    .then(()=>btn.disabled=false);
+});
+
+/* Telegram alerts: token/chat ID live ONLY in this browser's localStorage,
+   so this panel sends the messages itself while open and logged in. Entries
+   arriving while closed are sent on next open, deduped by a stored set of
+   notified IDs; an ID is marked only after a successful send. */
+const TG_TOKEN_KEY="pcAdminTelegramToken",TG_CHAT_KEY="pcAdminTelegramChatId",
+  TG_NOTIFIED_KEY="pcAdminTelegramNotifiedIds",TG_SETUP_AT_KEY="pcAdminTelegramSetupAt",
+  TG_IDENTITY_KEY="pcAdminTelegramChatIdentity",TG_OFFSET_KEY="pcAdminTelegramUpdateOffset",
+  TG_PENDING_NOTE_KEY="pcAdminTelegramPendingNote",
+  TG_MESSAGES_KEY="pcAdminTelegramMessages",
+  TG_EXTRA_MESSAGES_KEY="pcAdminTelegramExtraMessages",
+  TG_DELETE_RESUME_KEY="pcAdminTelegramDeleteResume",TG_NOTE_MAX=300;
+let telegramToken="",telegramChatId="",telegramSending={},telegramFailed={},
+  telegramCheckRunning=false,telegramCheckQueued=false,telegramRetryTimer=null,
+  telegramNotifiedCache=null,telegramMessagesCache=null,telegramExtraCache=null,
+  telegramSyncChain={},telegramSyncFailed={},telegramDeletingAll=false,
+  telegramDeleteStop=false;
+const lsGet=k=>{try{return localStorage.getItem(k);}catch(e){return null;}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v);return true;}catch(e){return false;}};
+const lsRemove=k=>{try{localStorage.removeItem(k);}catch(e){}};
+const telegramConfigured=()=>!!(telegramToken&&telegramChatId);
+function getTelegramNotified(){
+  if(telegramNotifiedCache)return telegramNotifiedCache;
+  const raw=lsGet(TG_NOTIFIED_KEY);if(!raw)return null;
+  try{const v=JSON.parse(raw);
+    if(v&&typeof v==="object"){v.orders=v.orders||{};v.bookings=v.bookings||{};
+      telegramNotifiedCache=v;return v;}}catch(e){}
+  return null;}
+function saveTelegramNotified(v){telegramNotifiedCache=v;
+  lsSet(TG_NOTIFIED_KEY,JSON.stringify(v));}
+/* Telegram message ID per entry ({orders:{id:{messageId,chatId,status,note}},
+   bookings:{...}}), saved only in this browser like the token. status/note
+   are the values last known to be shown in that message (null = unknown,
+   e.g. an older alert whose ID was learned from an old button tap), so a
+   status change in this panel can edit the message's Status line exactly
+   once. plain=true means the message is known to already have no buttons
+   and the coloured Status line; older messages without it are edited once
+   to clear their buttons and colour the status, even if nothing else
+   changed. banner=true only on a legacy message still showing the removed
+   WORK DONE / DELIVERED top banner; such a message is edited once to strip
+   it, then banner=false like every newly sent or synced message. Alerts sent before this mapping existed have no entry here and
+   cannot be updated until a tap on one of their old buttons reveals their
+   message ID. */
+function getTelegramMessages(){
+  if(telegramMessagesCache)return telegramMessagesCache;
+  let v=null;
+  try{v=JSON.parse(lsGet(TG_MESSAGES_KEY)||"null");}catch(e){}
+  if(!v||typeof v!=="object")v={};
+  ["orders","bookings"].forEach(kind=>{
+    if(!v[kind]||typeof v[kind]!=="object")v[kind]={};
+    Object.keys(v[kind]).forEach(id=>{
+      if(!v[kind][id]||typeof v[kind][id]!=="object"||!v[kind][id].messageId)
+        delete v[kind][id];});});
+  telegramMessagesCache=v;return v;}
+function saveTelegramMessages(v){telegramMessagesCache=v;
+  lsSet(TG_MESSAGES_KEY,JSON.stringify(v));}
+const tgBotId=token=>String(token||"").split(":")[0];
+function clearTelegramMessages(){
+  telegramMessagesCache={orders:{},bookings:{}};telegramSyncFailed={};
+  lsRemove(TG_MESSAGES_KEY);}
+/* Other messages this panel's bot sent that are not order/booking alerts
+   (test messages, note confirmations): [{messageId,chatId,botId}], kept in
+   this browser so "Delete All Telegram Chat" can delete them too. Older
+   test messages sent before this tracking existed are not known and
+   cannot be deleted by the panel. */
+function getTelegramExtraMessages(){
+  if(telegramExtraCache)return telegramExtraCache;
+  let v=null;
+  try{v=JSON.parse(lsGet(TG_EXTRA_MESSAGES_KEY)||"null");}catch(e){}
+  if(!Array.isArray(v))v=[];
+  telegramExtraCache=v.filter(m=>m&&typeof m==="object"&&m.messageId&&m.chatId);
+  return telegramExtraCache;}
+function saveTelegramExtraMessages(v){telegramExtraCache=v;
+  lsSet(TG_EXTRA_MESSAGES_KEY,JSON.stringify(v));}
+function rememberTelegramExtraMessage(token,chatId,messageId){
+  if(!token||!chatId||!messageId)return;
+  const all=getTelegramExtraMessages(),botId=tgBotId(token);
+  if(all.some(m=>m.messageId===messageId&&
+    String(m.chatId)===String(chatId)&&String(m.botId||"")===botId))return;
+  all.push({messageId,chatId:String(chatId),botId});
+  /* Cap the stored set so it cannot grow forever. */
+  saveTelegramExtraMessages(all.slice(-500));}
+function forgetTelegramMessage(kind,id){
+  const all=getTelegramMessages();
+  if(all[kind]&&all[kind][id]){delete all[kind][id];saveTelegramMessages(all);}
+  delete telegramSyncFailed[kind+":"+id];}
+/* Record an entry's Telegram message ID. With synced=true the message is
+   known to already show entry's status/note (just sent, or just edited);
+   otherwise the shown values are unknown and the next sync will refresh
+   the message. Re-recording the same message keeps its last-synced values. */
+function rememberTelegramMessage(kind,id,messageId,entry,synced){
+  if(!["orders","bookings"].includes(kind)||!id||!messageId)return;
+  const all=getTelegramMessages(),cur=all[kind][id];
+  if(cur&&cur.messageId===messageId&&
+    String(cur.chatId||telegramChatId)===String(telegramChatId)){
+    cur.chatId=String(telegramChatId);
+    if(synced&&entry){cur.status=displayStatus(kind,entry.status);
+      cur.note=entry.adminNote?String(entry.adminNote):"";
+      cur.banner=false;cur.plain=true;}
+    saveTelegramMessages(all);return;}
+  all[kind][id]={messageId,chatId:String(telegramChatId),
+    status:synced&&entry?displayStatus(kind,entry.status):null,
+    note:synced&&entry?(entry.adminNote?String(entry.adminNote):""):null,
+    banner:synced&&entry?false:null,
+    plain:!!(synced&&entry)};
+  saveTelegramMessages(all);}
+/* Drop mappings for entries that no longer exist, so the stored set cannot
+   grow forever. Only once both lists have loaded, never on partial data. */
+function pruneTelegramMessages(){
+  if(!loaded.orders||!loaded.bookings)return;
+  const all=getTelegramMessages();let changed=false;
+  ["orders","bookings"].forEach(kind=>{
+    const live={};data[kind].forEach(x=>live[x.id]=1);
+    Object.keys(all[kind]).forEach(id=>{
+      if(!live[id]){delete all[kind][id];changed=true;
+        delete telegramSyncFailed[kind+":"+id];}});});
+  if(changed)saveTelegramMessages(all);}
+function updateTelegramOnOff(){const el=$("telegramOnOff");if(!el)return;
+  el.textContent=telegramConfigured()
+    ?"Telegram alerts: ON in this browser — new orders and bookings are sent while this Moderator Panel is open."
+    :"Telegram alerts: OFF — add your bot token and chat ID, then press Save settings.";
+  el.className="tg-onoff"+(telegramConfigured()?" on":"");}
+$("telegramTokenToggle").addEventListener("click",function(){
+  const input=$("setTelegramToken"),show=input.type==="password";
+  input.type=show?"text":"password";this.textContent=show?"Hide":"Show";});
+function telegramStatus(msg,ok){const el=$("telegramStatus");
+  el.textContent=msg;el.className="tg-status show "+(ok?"ok":"err");}
+function tgApi(token,method,params){
+  return fetch(`https://api.telegram.org/bot${token}/${method}`,{method:"POST",
+    headers:{"Content-Type":"application/json"},body:JSON.stringify(params)})
+  .then(res=>res.json().catch(()=>({})).then(d=>{
+    if(res.ok&&d.ok)return d.result;
+    const desc=String(d.description||"");let msg;
+    if(res.status===401||/unauthorized/i.test(desc))
+      msg="Wrong bot token. Copy the token again from @BotFather and paste it here.";
+    else if(/chat not found/i.test(desc))
+      msg="Chat not found. Check the Chat ID, and make sure you sent /start to your bot first.";
+    else if(/bot was blocked|bot can't initiate/i.test(desc))
+      msg="The bot cannot message you yet. Open your bot in Telegram and send /start, then try again.";
+    else msg="Telegram refused the message"+(desc?": "+desc:" (HTTP "+res.status+")")+".";
+    const err=new Error(msg);err.friendly=true;err.status=res.status;
+    err.description=desc;
+    err.retryAfter=(d.parameters&&Number(d.parameters.retry_after))||0;
+    throw err;}))
+  .catch(err=>{if(err&&err.friendly)throw err;
+    throw new Error("Could not reach Telegram. Check your internet connection and try again.");});
+}
+function sendTelegramMessage(token,chatId,text){
+  /* No reply_markup: Telegram alert messages have no buttons/keyboard. */
+  return tgApi(token,"sendMessage",{chat_id:chatId,text});
+}
+$("telegramTestBtn").addEventListener("click",function(){
+  if(!isAdmin())return;
+  const token=$("setTelegramToken").value.trim(),chatId=$("setTelegramChatId").value.trim();
+  if(!token||!chatId){
+    telegramStatus("Paste your Telegram Bot Token and Chat ID first, then press Send Test Message.",false);return;}
+  if(!/^\d+:[A-Za-z0-9_-]+$/.test(token)){
+    telegramStatus("That does not look like a bot token. Copy the full token from @BotFather (it looks like 123456789:AA...).",false);return;}
+  const btn=this;btn.disabled=true;btn.textContent="Sending…";
+  sendTelegramMessage(token,chatId,
+    "Test message from your shop Moderator Panel. Telegram alerts are working — new orders and bookings will arrive here (with no buttons) while the Moderator Panel is open. Confirmed shows 🟠 orange, Done/Delivered shows 🟢 green.")
+  .then(sent=>{if(sent&&sent.message_id)
+      rememberTelegramExtraMessage(token,chatId,sent.message_id);
+    telegramStatus(token===telegramToken&&chatId===telegramChatId
+      ?"Test message sent. Check your Telegram — alerts are ON in this browser."
+      :"Test message sent. Check your Telegram — if it arrived, press Save settings to turn alerts on in this browser.",true);
+    toast("Telegram test message sent.");})
+  .catch(err=>telegramStatus(errText(err),false))
+  .then(()=>{btn.disabled=false;btn.textContent="Send Test Message";});
+});
+$("telegramClearBtn").addEventListener("click",()=>{
+  if(!isAdmin())return;
+  if(telegramDeletingAll){
+    telegramStatus("Telegram messages are being deleted. Press Stop deleting first, then remove Telegram.",false);return;}
+  if(!telegramConfigured()&&!$("setTelegramToken").value.trim()&&!$("setTelegramChatId").value.trim()){
+    telegramStatus("No Telegram token is saved in this browser.",false);return;}
+  askConfirm("Remove Telegram from this browser?",
+    "The bot token, chat ID, the list of already-sent orders/bookings and their Telegram message links will be removed from this browser only. Telegram alerts will stop until you set them up again.",
+    "Remove Telegram",()=>{
+      stopTelegramPolling();
+      [TG_TOKEN_KEY,TG_CHAT_KEY,TG_NOTIFIED_KEY,TG_SETUP_AT_KEY,TG_IDENTITY_KEY,TG_OFFSET_KEY,TG_PENDING_NOTE_KEY,TG_MESSAGES_KEY,TG_EXTRA_MESSAGES_KEY,TG_DELETE_RESUME_KEY].forEach(lsRemove);
+      telegramNotifiedCache=null;telegramMessagesCache=null;telegramExtraCache=null;telegramSyncFailed={};
+      telegramToken="";telegramChatId="";telegramFailed={};
+      $("setTelegramToken").value="";$("setTelegramToken").type="password";
+      $("telegramTokenToggle").textContent="Show";$("setTelegramChatId").value="";
+      updateTelegramOnOff();
+      telegramStatus("Telegram removed from this browser. Alerts are OFF.",true);
+      toast("Telegram token removed from this browser.");});
+});
+/* "Delete All Telegram Chat": removes EVERY message the bot sent in the
+   chat, including older ones this panel never tracked. A temporary probe
+   message is sent to learn the highest message_id, then deleteMessage is
+   called for every id from there down to 1, newest first, in small
+   batches with a short delay and 429 retry_after handling. The bot's own
+   messages delete successfully; ids that do not exist, and messages the
+   user sent themselves (a bot cannot delete those), are refused by
+   Telegram and skipped silently. Progress is shown with a Stop button;
+   stopping (or losing the connection) remembers where the scan reached,
+   so the next run continues with the older messages instead of
+   rechecking everything. The probe is deleted too. The message mapping
+   is cleared for everything scanned, but notified IDs are kept, so old
+   orders/bookings are not resent. */
+function collectTelegramDeleteTargets(token,chatId){
+  const seen={},targets=[];
+  const add=(chat,messageId)=>{if(!messageId)return;
+    const c=String(chat||chatId),k=c+":"+messageId;
+    if(seen[k])return;seen[k]=1;targets.push({chatId:c,messageId});};
+  const all=getTelegramMessages();
+  ["orders","bookings"].forEach(kind=>
+    Object.keys(all[kind]||{}).forEach(id=>{
+      const m=all[kind][id];if(m)add(m.chatId,m.messageId);}));
+  const botId=tgBotId(token);let otherBot=0;
+  getTelegramExtraMessages().forEach(m=>{
+    if(m.botId&&String(m.botId)!==botId){otherBot++;return;}
+    add(m.chatId,m.messageId);});
+  const pending=getPendingNote();
+  if(pending&&pending.promptMessageId)add(chatId,pending.promptMessageId);
+  return{targets,otherBot};}
+/* Interruptible wait: resolves false as soon as Stop is pressed. */
+async function tgWait(ms){const end=Date.now()+ms;
+  while(Date.now()<end){if(telegramDeleteStop)return false;
+    await new Promise(r=>setTimeout(r,Math.min(200,end-Date.now())));}
+  return!telegramDeleteStop;}
+/* "ok" = deleted, "gone" = Telegram refused (does not exist, already
+   deleted, sent by the user, or not deletable by the bot), "error" =
+   could not reach Telegram, "stopped" = Stop pressed while waiting out
+   a rate limit. */
+async function deleteTelegramMessage(token,chatId,messageId){
+  for(let attempt=0;;attempt++){
+    try{await tgApi(token,"deleteMessage",
+      {chat_id:chatId,message_id:messageId});return"ok";}
+    catch(e){
+      if(e&&e.status===429&&attempt<6){
+        if(!await tgWait(Math.min(60,(e.retryAfter||3)+1)*1000))
+          return"stopped";
+        continue;}
+      if(e&&e.status===429)return"error";
+      return e&&e.status?"gone":"error";}}}
+function getTelegramDeleteResume(token,chatId){
+  try{const v=JSON.parse(lsGet(TG_DELETE_RESUME_KEY)||"null");
+    if(v&&String(v.chatId)===String(chatId)&&
+      String(v.botId||"")===tgBotId(token)&&Number(v.nextId)>=1)
+      return Number(v.nextId);}catch(e){}
+  return 0;}
+function setTelegramDeleteResume(token,chatId,nextId){
+  if(nextId>=1)lsSet(TG_DELETE_RESUME_KEY,JSON.stringify(
+    {chatId:String(chatId),botId:tgBotId(token),nextId}));
+  else lsRemove(TG_DELETE_RESUME_KEY);}
+$("telegramDeleteStopBtn").addEventListener("click",function(){
+  telegramDeleteStop=true;this.disabled=true;this.textContent="Stopping…";});
+$("telegramDeleteAllBtn").addEventListener("click",function(){
+  if(!isAdmin()||telegramDeletingAll)return;
+  const token=$("setTelegramToken").value.trim()||telegramToken;
+  const chatId=$("setTelegramChatId").value.trim()||telegramChatId;
+  if(!token||!chatId){
+    telegramStatus("Add your Telegram Bot Token and Chat ID first, then press Delete All Telegram Chat.",false);return;}
+  if(!/^\d+:[A-Za-z0-9_-]+$/.test(token)){
+    telegramStatus("That does not look like a bot token. Copy the full token from @BotFather (it looks like 123456789:AA...).",false);return;}
+  askConfirm("Delete all bot messages in the Telegram chat?",
+    "This deletes every message the bot sent in your Telegram chat — order/booking alerts, test messages, and older bot messages too, even ones this panel never tracked. It checks the whole chat from the newest message back to the first, so it may take a while: keep this Moderator Panel open until it finishes. Progress is shown and you can press Stop deleting at any time. Messages you sent yourself cannot be deleted by a bot, so those will stay. Your orders and bookings are not deleted, alerts stay on, and old orders/bookings will not be sent again.",
+    "Delete all bot messages",()=>runTelegramDeleteAll(token,chatId));
+});
+async function runTelegramDeleteAll(token,chatId){
+  const btn=$("telegramDeleteAllBtn"),stopBtn=$("telegramDeleteStopBtn");
+  const resetUi=()=>{telegramDeletingAll=false;telegramDeleteStop=false;
+    btn.disabled=false;btn.textContent="Delete All Telegram Chat";
+    stopBtn.classList.add("hidden");stopBtn.disabled=false;
+    stopBtn.textContent="Stop deleting";};
+  telegramDeletingAll=true;telegramDeleteStop=false;
+  btn.disabled=true;btn.textContent="Deleting…";
+  stopBtn.classList.remove("hidden");stopBtn.disabled=false;
+  stopBtn.textContent="Stop deleting";
+  const{targets,otherBot}=collectTelegramDeleteTargets(token,chatId);
+  /* Tracked messages in a different chat (same bot) are deleted after the
+     main scan; the scan itself covers everything in this chat. */
+  const otherChatTargets=targets.filter(t=>String(t.chatId)!==String(chatId));
+  telegramStatus("Finding the newest message in the chat…",true);
+  let probeId=0;
+  try{
+    const probe=await sendTelegramMessage(token,chatId,
+      "Cleaning up old bot messages…");
+    probeId=Number(probe&&probe.message_id)||0;
+  }catch(e){
+    telegramStatus("Could not delete: "+errText(e),false);
+    resetUi();return;}
+  if(!probeId){
+    telegramStatus("Could not delete: Telegram did not return the newest message. Please try again.",false);
+    resetUi();return;}
+  let maxId=probeId;
+  targets.forEach(t=>{if(String(t.chatId)===String(chatId))
+    maxId=Math.max(maxId,Number(t.messageId)||0);});
+  /* If a previous run was stopped, continue where it left off: first the
+     messages newer than that point (including any sent since), then the
+     older ones it never reached. */
+  const resumeId=getTelegramDeleteResume(token,chatId);
+  const ranges=(resumeId>=1&&resumeId<maxId)
+    ?[[maxId,resumeId+1],[resumeId,1]]:[[maxId,1]];
+  const total=ranges.reduce((n,r)=>n+(r[0]-r[1]+1),0);
+  const scan=async(fromConfirm)=>{
+    if(fromConfirm){telegramDeleteStop=false;stopBtn.disabled=false;
+      stopBtn.textContent="Stop deleting";}
+    const BATCH=8;
+    let deleted=0,skipped=0,failed=0,checked=0,lowestScanned=maxId+1,
+      stopped=false,networkAbort=false,emptyErrorBatches=0,highestFailed=0;
+    const showProgress=()=>{
+      telegramStatus(`Deleting bot messages… ${checked} of ${total} checked · ${deleted} deleted. Keep this panel open, or press Stop deleting.`,true);
+      btn.textContent=`Deleting… ${checked}/${total}`;};
+    showProgress();
+    outer:
+    for(let ri=0;ri<ranges.length;ri++){
+      const[hi,lo]=ranges[ri];
+      for(let top=hi;top>=lo;top-=BATCH){
+        if(telegramDeleteStop){stopped=true;break outer;}
+        const bottom=Math.max(lo,top-BATCH+1),ids=[];
+        for(let id=top;id>=bottom;id--)ids.push(id);
+        const results=await Promise.all(ids.map(id=>
+          deleteTelegramMessage(token,chatId,id)));
+        let batchErrors=0;
+        results.forEach((r,i)=>{
+          if(r==="error"||r==="stopped")
+            highestFailed=Math.max(highestFailed,ids[i]);
+          if(r==="ok")deleted++;
+          else if(r==="error"){failed++;batchErrors++;}
+          else if(r==="stopped")stopped=true;
+          else skipped++;});
+        checked+=ids.length;lowestScanned=bottom;
+        showProgress();
+        /* Telegram unreachable for several batches in a row: stop rather
+           than burn through the whole chat failing. */
+        if(batchErrors===ids.length){
+          if(++emptyErrorBatches>=4){networkAbort=true;break outer;}}
+        else emptyErrorBatches=0;
+        if(bottom>lo||ri<ranges.length-1){
+          if(!await tgWait(100)){stopped=true;break outer;}}
+      }
+    }
+    /* The probe is the newest id, so it is deleted in the first batch;
+       if Stop was pressed before that, remove it now. */
+    if(checked===0)
+      await deleteTelegramMessage(token,chatId,probeId).catch(()=>{});
+    /* Tracked messages in another chat, same bot. */
+    let otherDeleted=0;const keepOther={};
+    if(!stopped&&!networkAbort){
+      for(const t of otherChatTargets){
+        if(telegramDeleteStop){stopped=true;break;}
+        const r=await deleteTelegramMessage(token,t.chatId,t.messageId);
+        if(r==="ok")otherDeleted++;
+        else if(r==="error"){failed++;keepOther[t.chatId+":"+t.messageId]=1;}
+        else if(r==="stopped"){stopped=true;
+          keepOther[t.chatId+":"+t.messageId]=1;break;}}}
+    const finished=!stopped&&!networkAbort;
+    /* Remember where an unfinished scan reached, so the next run
+       continues with the older messages. */
+    setTelegramDeleteResume(token,chatId,Math.min(maxId,
+      finished?highestFailed:Math.max(lowestScanned-1,highestFailed)));
+    /* Clear the message mapping for everything scanned (notified IDs
+       stay, so nothing is resent). Mappings for messages the scan never
+       reached, or in another chat that could not be reached, are kept. */
+    const all=getTelegramMessages();
+    ["orders","bookings"].forEach(kind=>
+      Object.keys(all[kind]||{}).forEach(id=>{
+        const m=all[kind][id];if(!m)return;
+        if(String(m.chatId||chatId)===String(chatId)){
+          if(Number(m.messageId)>=lowestScanned)delete all[kind][id];}
+        else if(finished&&
+          !keepOther[String(m.chatId)+":"+m.messageId])
+          delete all[kind][id];}));
+    if(Object.keys(all.orders).length||Object.keys(all.bookings).length)
+      saveTelegramMessages(all);
+    else clearTelegramMessages();
+    const botId=tgBotId(token);
+    saveTelegramExtraMessages(getTelegramExtraMessages().filter(m=>{
+      if(m.botId&&String(m.botId)!==botId)return true;
+      if(String(m.chatId)===String(chatId))
+        return Number(m.messageId)<lowestScanned;
+      return!finished||!!keepOther[String(m.chatId)+":"+m.messageId];}));
+    const pending=getPendingNote();
+    if(pending&&pending.promptMessageId&&
+      Number(pending.promptMessageId)>=lowestScanned)clearPendingNote();
+    resetUi();
+    const totalDeleted=deleted+otherDeleted;
+    let msg;
+    if(finished){
+      msg=`Done. Checked ${total} message${total===1?"":"s"} and deleted ${totalDeleted} bot message${totalDeleted===1?"":"s"} — including older ones.`;
+      if(skipped)msg+=` ${skipped} were skipped (already gone, or messages you sent yourself, which a bot cannot delete).`;
+      if(failed)msg+=` ${failed} could not be reached — check your internet and press Delete All Telegram Chat again to retry.`;
+      if(otherBot)msg+=` ${otherBot} tracked message${otherBot===1?" was":"s were"} sent by a different bot and ${otherBot===1?"was":"were"} left alone.`;
+      msg+=" New order/booking alerts will still arrive here.";}
+    else if(networkAbort){
+      msg=`Stopped — Telegram could not be reached. Checked ${checked} of ${total}, deleted ${totalDeleted} bot message${totalDeleted===1?"":"s"} so far. Check your internet and press Delete All Telegram Chat again; it will continue with the older messages.`;}
+    else{
+      msg=`Stopped. Checked ${checked} of ${total}, deleted ${totalDeleted} bot message${totalDeleted===1?"":"s"} so far. Press Delete All Telegram Chat again to continue with the older messages.`;}
+    telegramStatus(msg,finished&&!failed);
+    toast(totalDeleted?`Deleted ${totalDeleted} Telegram bot message${totalDeleted===1?"":"s"}.`
+      :"No Telegram bot messages were deleted.",!totalDeleted);};
+  /* A very long chat history means thousands of checks: say how many
+     and roughly how long before starting. */
+  if(total>3000){
+    const mins=Math.max(1,Math.round(total/8*0.45/60));
+    askConfirm("This chat has a long history",
+      `About ${total.toLocaleString("en-US")} messages need to be checked, which may take roughly ${mins} minute${mins===1?"":"s"}. Keep this Moderator Panel open while it runs — you can press Stop deleting at any time and continue later.`,
+      "Start deleting",()=>scan(true),async()=>{
+        await deleteTelegramMessage(token,chatId,probeId).catch(()=>{});
+        telegramStatus("Delete cancelled. Nothing was deleted.",true);
+        resetUi();});
+  }else scan();
+}
+/* "Clear All Products and Services": deletes the whole products and
+   services nodes in Firebase after a double confirm. Orders, bookings,
+   users and settings are untouched; the lists, dashboard and customer
+   page update from their listeners. */
+function setClearAllStatus(msg,ok){const el=$("clearAllStatus");
+  el.textContent=msg;el.className="tg-status show "+(ok?"ok":"err");}
+$("clearAllBtn").addEventListener("click",()=>{
+  if(!isAdmin())return;
+  if(!db||!user){
+    setClearAllStatus("Please login first, then try again.",false);return;}
+  const svc=data.services.length,prod=data.products.length;
+  if(loaded.services&&loaded.products&&!svc&&!prod){
+    setClearAllStatus("There are no products or services to delete.",false);return;}
+  const counts=(loaded.services||loaded.products)
+    ?`all ${svc} service${svc===1?"":"s"} and ${prod} product${prod===1?"":"s"}`
+    :"all services and all products";
+  askConfirm("Clear all products and services?",
+    `This will delete ${counts}. The customer page will show no services and an empty Shop. Orders, bookings and shop settings stay. This cannot be undone.`,
+    "Continue",()=>{
+      askConfirm("Are you really sure?",
+        "Every product and service will be deleted permanently, including their photos. You will have to add them again one by one.",
+        "Yes, delete everything",async()=>{
+          const btn=$("clearAllBtn");
+          btn.disabled=true;btn.textContent="Deleting…";
+          setClearAllStatus("Deleting all products and services…",true);
+          const results=await Promise.all([
+            db.ref(ROOT+"/services").remove()
+              .then(()=>"services").catch(()=>"!services"),
+            db.ref(ROOT+"/products").remove()
+              .then(()=>"products").catch(()=>"!products")]);
+          btn.disabled=false;btn.textContent="Clear All Products and Services";
+          const failed=results.filter(r=>r[0]==="!").map(r=>r.slice(1));
+          if(!failed.length){
+            setClearAllStatus("All products and services deleted. Orders, bookings and settings were not touched.",true);
+            toast("All products and services deleted.");}
+          else{
+            setClearAllStatus(`Could not delete ${failed.join(" and ")}. Check your internet connection and try again.`,false);
+            toast("Could not delete everything. Please try again.",true);}});});
+});
+/* "Delete All Booking and Order History" (admin only — Settings is not
+   reachable for moderators, and this handler re-checks the role): deletes
+   the whole bookings and orders nodes in Firebase after a double confirm
+   showing the live counts. Products, services, settings and moderators
+   are untouched. The local Telegram message mapping (and notified IDs)
+   for the deleted entries is cleared so no stale links remain; the
+   notified set itself is kept (emptied) so new orders/bookings arriving
+   afterwards are still sent to Telegram. */
+function setDeleteHistoryStatus(msg,ok){const el=$("deleteHistoryStatus");
+  el.textContent=msg;el.className="tg-status show "+(ok?"ok":"err");}
+function clearTelegramHistoryMapping(kinds){
+  const all=getTelegramMessages();
+  kinds.forEach(kind=>{all[kind]={};});
+  saveTelegramMessages(all);
+  const notified=getTelegramNotified();
+  if(notified){kinds.forEach(kind=>{notified[kind]={};});
+    saveTelegramNotified(notified);}
+  kinds.forEach(kind=>{
+    Object.keys(telegramSyncFailed).forEach(key=>{
+      if(key.startsWith(kind+":"))delete telegramSyncFailed[key];});
+    const prefix=kind==="orders"?"o:":"b:";
+    Object.keys(telegramFailed).forEach(key=>{
+      if(key.startsWith(prefix))delete telegramFailed[key];});});
+  const pending=getPendingNote();
+  if(pending&&kinds.includes(pending.kind))clearPendingNote();}
+$("deleteHistoryBtn").addEventListener("click",()=>{
+  if(!isAdmin())return;
+  if(!db||!user){
+    setDeleteHistoryStatus("Please login first, then try again.",false);return;}
+  if(loaded.bookings&&loaded.orders&&!data.bookings.length&&!data.orders.length){
+    setDeleteHistoryStatus("There is no booking or order history to delete.",false);return;}
+  const countsText=()=>{
+    const b=data.bookings.length,o=data.orders.length;
+    return(loaded.bookings||loaded.orders)
+      ?`all ${b} booking${b===1?"":"s"} and ${o} order${o===1?"":"s"}`
+      :"all bookings and all orders";};
+  askConfirm("Delete all booking and order history?",
+    `This will delete ${countsText()} permanently. Products, services, shop settings and moderators stay. This cannot be undone.`,
+    "Continue",()=>{
+      askConfirm("Are you really sure?",
+        `Every booking and order (${countsText()}) will be deleted permanently, including customer names, numbers and addresses. Moderator confirmation counts will also reset.`,
+        "Yes, delete all history",async()=>{
+          if(!isAdmin())return;
+          const btn=$("deleteHistoryBtn");
+          const bCount=data.bookings.length,oCount=data.orders.length;
+          btn.disabled=true;btn.textContent="Deleting…";
+          setDeleteHistoryStatus("Deleting all booking and order history…",true);
+          const results=await Promise.all([
+            db.ref(ROOT+"/bookings").remove()
+              .then(()=>"bookings").catch(()=>"!bookings"),
+            db.ref(ROOT+"/orders").remove()
+              .then(()=>"orders").catch(()=>"!orders")]);
+          btn.disabled=false;btn.textContent="Delete All Booking and Order History";
+          const done=results.filter(r=>r[0]!=="!");
+          const failed=results.filter(r=>r[0]==="!").map(r=>r.slice(1));
+          if(done.length)clearTelegramHistoryMapping(done);
+          if(!failed.length){
+            setDeleteHistoryStatus(`All booking and order history deleted (${bCount} booking${bCount===1?"":"s"}, ${oCount} order${oCount===1?"":"s"}). Products, services, settings and moderators were not touched.`,true);
+            toast("All booking and order history deleted.");}
+          else{
+            setDeleteHistoryStatus(`Could not delete ${failed.join(" and ")}. Check your internet connection and try again.`,false);
+            toast("Could not delete all history. Please try again.",true);}});});
+});
+const tgLine=(lines,label,val)=>{
+  if(val!=null&&String(val).trim()!=="")lines.push(label+": "+val);};
+/* No top banner on Telegram messages: a finished job is shown only by
+   the green 🟢 Done/Delivered Status line. */
+function formatOrderTelegram(o,statusOverride){const m=orderMoney(o),
+  status=statusOverride||displayStatus("orders",o.status),lines=[];
+  lines.push(statusOverride==="Deleted"?"Order deleted":"New order received");
+  tgLine(lines,"Status",statusWithDot(status));
+  tgLine(lines,"Confirmed by",confirmedByName(o));
+  tgLine(lines,"Product",firstStr(o.product,o.productName,o.title));
+  tgLine(lines,"Customer",firstStr(o.name,o.customerName));
+  tgLine(lines,"Mobile",firstStr(o.mobile,o.phone,o.customerPhone));
+  tgLine(lines,"Address",firstStr(o.address,o.deliveryAddress));
+  tgLine(lines,"Location",mapsUrlFor(o.location));
+  tgLine(lines,"Quantity",String(m.qty));
+  if(m.unit!=null)tgLine(lines,"Unit price",fmtPrice(m.unit));
+  if(m.delivery!=null)tgLine(lines,"Delivery charge",fmtPrice(m.delivery));
+  if(m.total!=null)tgLine(lines,"Total",fmtPrice(m.total));
+  tgLine(lines,"Customer note",firstStr(o.note,o.problem));
+  if(tsVal(o.createdAt||o.timestamp))tgLine(lines,"Ordered",fmtWhen(o.createdAt||o.timestamp));
+  tgLine(lines,"Note",o.adminNote);
+  return lines.join("\n");}
+function formatBookingTelegram(b,statusOverride){
+  const status=statusOverride||String(b.status||"New"),lines=[];
+  lines.push(statusOverride==="Deleted"?"Booking deleted":"New booking received");
+  tgLine(lines,"Status",statusWithDot(status));
+  tgLine(lines,"Confirmed by",confirmedByName(b));
+  tgLine(lines,"Service",firstStr(b.service,b.serviceName));
+  if(b.price!=null&&b.price!=="")tgLine(lines,"Price",fmtPrice(b.price));
+  tgLine(lines,"Customer",firstStr(b.name,b.customerName));
+  tgLine(lines,"Mobile",firstStr(b.mobile,b.phone,b.customerPhone));
+  tgLine(lines,"Address",firstStr(b.address,b.deliveryAddress));
+  tgLine(lines,"Location",mapsUrlFor(b.location));
+  tgLine(lines,"Device",[b.device,b.model].filter(Boolean).join(" — "));
+  tgLine(lines,"Problem",firstStr(b.problem,b.note));
+  if(tsVal(b.createdAt||b.timestamp))tgLine(lines,"Booked",fmtWhen(b.createdAt||b.timestamp));
+  tgLine(lines,"Note",b.adminNote);
+  return lines.join("\n");}
+/* Alert messages have no buttons/keyboard at all. Synced edits pass an
+   empty inline_keyboard so buttons on older messages are cleared too.
+   A note already saved on the entry still shows as a "Note: ..." line at
+   the bottom of the message. */
+/* A note prompt left pending from before the buttons were removed. No new
+   prompts are created; this only lets a reply to that old prompt still be
+   saved as the entry's note. */
+function getPendingNote(){try{const v=JSON.parse(lsGet(TG_PENDING_NOTE_KEY)||"null");
+  return v&&["orders","bookings"].includes(v.kind)&&v.id?v:null;}catch(e){return null;}}
+const savePendingNote=v=>lsSet(TG_PENDING_NOTE_KEY,JSON.stringify(v));
+const clearPendingNote=()=>lsRemove(TG_PENDING_NOTE_KEY);
+const tgAnswer=(token,id,text)=>tgApi(token,"answerCallbackQuery",
+  {callback_query_id:id,...(text?{text}:{})}).catch(()=>{});
+const tgEditText=(token,chatId,messageId,text,markup)=>tgApi(token,"editMessageText",
+  {chat_id:chatId,message_id:messageId,text,reply_markup:markup}).catch(()=>{});
+function tgDeletedText(kind,entry,msgText){
+  if(entry)return(kind==="orders"?formatOrderTelegram:formatBookingTelegram)(entry,"Deleted");
+  const t=String(msgText||"").replace(/^✅✅ (?:WORK DONE|DELIVERED) ✅✅\n?/,"");
+  return/^Status:.*$/m.test(t)?t.replace(/^Status:.*$/m,"Status: Deleted")
+    :(t?t+"\n":"")+"Status: Deleted";}
+/* Keep an entry's Telegram message in step with the panel: when its status
+   (or admin note) differs from what the message last showed, edit the
+   message text with no buttons (an empty inline_keyboard clears buttons
+   on older messages too), Note line still at the bottom.
+   Edits for one entry run one after another, so rapid status changes end
+   with the latest value and duplicate triggers become no-ops. A failed edit
+   (message deleted, too old, network) is silent: the panel keeps working,
+   the same values are not retried again this session, and a mapping whose
+   message is gone for good is pruned. */
+function syncTelegramMessage(kind,entry,force){
+  if(!isAdmin()||!entry||!entry.id)return Promise.resolve();
+  const key=kind+":"+entry.id,snapshot={...entry};
+  const run=()=>doSyncTelegramMessage(kind,snapshot,!!force);
+  const prev=telegramSyncChain[key]||Promise.resolve();
+  const next=prev.then(run,run);
+  telegramSyncChain[key]=next;
+  next.then(()=>{if(telegramSyncChain[key]===next)delete telegramSyncChain[key];});
+  return next;}
+async function doSyncTelegramMessage(kind,entry,force){
+  if(!user||!telegramConfigured())return;
+  const key=kind+":"+entry.id;
+  const map=getTelegramMessages()[kind][entry.id];
+  if(!map||!map.messageId)return;
+  if(map.chatId&&String(map.chatId)!==String(telegramChatId))return;
+  const status=displayStatus(kind,entry.status),
+    note=entry.adminNote?String(entry.adminNote):"",
+    conf=confirmedByName(entry);
+  /* banner/plain checks: a legacy message still showing the removed top
+     banner (map.banner===true), or one sent before the coloured Status
+     line / no-buttons format existed, is edited once to strip the banner
+     and refresh the format, even though its status and note already match. */
+  if(!force&&map.status===status&&(map.note||"")===note&&
+    (map.conf||"")===conf&&
+    map.banner!==true&&map.plain===true)return;
+  const attempted=status+"\u0000"+note+"\u0000"+conf;
+  if(!force&&telegramSyncFailed[key]===attempted)return;
+  const token=telegramToken,chatId=telegramChatId,fmt=
+    kind==="orders"?formatOrderTelegram:formatBookingTelegram;
+  try{
+    await tgApi(token,"editMessageText",{chat_id:chatId,
+      message_id:map.messageId,text:fmt(entry),
+      reply_markup:{inline_keyboard:[]}});
+  }catch(e){
+    const desc=errText(e);
+    if(!/message is not modified/i.test(desc)){
+      telegramSyncFailed[key]=attempted;
+      if(/message to edit not found|message_id_invalid|message can.t be edited/i
+        .test(desc))forgetTelegramMessage(kind,entry.id);
+      return;}
+    /* Already showing exactly this: fall through and mark it synced. */
+  }
+  delete telegramSyncFailed[key];
+  /* Only update the mapping if it is still the same message/chat — settings
+     may have changed (and cleared mappings) while the edit was in flight. */
+  const all=getTelegramMessages(),cur=all[kind][entry.id];
+  if(cur&&cur.messageId===map.messageId&&
+    String(cur.chatId||chatId)===String(chatId)){
+    cur.chatId=String(chatId);cur.status=status;cur.note=note;cur.conf=conf;cur.banner=false;cur.plain=true;
+    saveTelegramMessages(all);}}
+/* Listener safety net: any status/note change seen in Firebase while the
+   panel is open (including one made while it was closed, seen on reopen)
+   refreshes the matching Telegram message. Unchanged entries are skipped
+   without touching Telegram. */
+function syncTelegramStatuses(){
+  if(!isAdmin()||!user||!telegramConfigured()||!loaded.orders||!loaded.bookings)return;
+  pruneTelegramMessages();
+  const all=getTelegramMessages();
+  ["orders","bookings"].forEach(kind=>data[kind].forEach(entry=>{
+    const map=all[kind][entry.id];if(!map||!map.messageId)return;
+    if(map.status!==displayStatus(kind,entry.status)||
+      (map.note||"")!==(entry.adminNote?String(entry.adminNote):"")||
+      (map.conf||"")!==confirmedByName(entry)||
+      map.banner===true||
+      map.plain!==true)
+      syncTelegramMessage(kind,entry);}));}
+async function handleTelegramCallback(cq,token){
+  const msg=cq&&cq.message,chatId=msg&&msg.chat&&msg.chat.id;
+  /* Only the configured chat may act; anything else is ignored. */
+  if(!msg||String(chatId)!==String(telegramChatId))return;
+  const parts=String(cq.data||"").split(":");
+  const action=parts[0],kind=parts[1]==="o"?"orders":parts[1]==="b"?"bookings":null;
+  /* Buttons no longer exist on alert messages. p/n (Call / Add Note) and
+     t/d/x/b/c/m/s (older Status / Delete / Yes, Delete / Cancel / Confirm /
+     status menu / status choice) can only be taps on older messages: they
+     are recognised only so the old buttons can be cleared — nothing is
+     deleted, no status is changed, no contact card or note prompt is sent. */
+  if(!kind||!["p","n","t","d","x","b","c","m","s"].includes(action))return;
+  const id=(action==="s"?parts.slice(2,-1):parts.slice(2)).join(":");
+  if(!id)return;
+  const label=RECORDS[kind].label,entry=data[kind].find(x=>x.id===id);
+  if(!entry){ /* already deleted (here or in the panel) */
+    forgetTelegramMessage(kind,id);
+    await tgEditText(token,chatId,msg.message_id,
+      tgDeletedText(kind,entry,msg.text),{inline_keyboard:[]});
+    return tgAnswer(token,cq.id,`This ${label.toLowerCase()} was already deleted.`);}
+  /* Learn this message's ID from the tap — this is also how an older alert
+     sent before message IDs were stored becomes updatable. Forced sync
+     clears its buttons and refreshes the coloured Status line (note still
+     at the bottom) even if status/note are already current. */
+  rememberTelegramMessage(kind,id,msg.message_id,null,false);
+  await syncTelegramMessage(kind,entry,true);
+  return tgAnswer(token,cq.id,"Buttons removed — use the Moderator Panel.");
+}
+/* A text message from the configured chat while an old note request from
+   before the buttons were removed is pending is that note: a reply to
+   that request, or simply the next text sent after
+   it (message ids grow within a chat, so older queued texts never match).
+   Saved as adminNote on the entry and shown as a "Note: ..." line at the
+   bottom of the original alert message; also visible on the Moderator Panel
+   card as Admin note. */
+async function handleTelegramMessage(msg,token){
+  if(!msg||!msg.chat||String(msg.chat.id)!==String(telegramChatId))return;
+  const pending=getPendingNote();
+  if(!pending)return;
+  const replyId=msg.reply_to_message&&msg.reply_to_message.message_id;
+  const isReply=!!(replyId&&pending.promptMessageId&&
+    replyId===pending.promptMessageId);
+  if(!isReply&&pending.promptMessageId&&
+    !(msg.message_id>pending.promptMessageId))return;
+  const label=RECORDS[pending.kind].label.toLowerCase();
+  const say=text=>sendTelegramMessage(token,telegramChatId,text)
+    .then(sent=>{if(sent&&sent.message_id)
+      rememberTelegramExtraMessage(token,telegramChatId,sent.message_id);})
+    .catch(()=>{});
+  const text=typeof msg.text==="string"?msg.text.trim():"";
+  if(!text){await say("Please send the note as a text message, or send /cancel.");return;}
+  if(/^\/cancel(@\S+)?$/i.test(text)){
+    clearPendingNote();await say("Note cancelled.");return;}
+  if(text.startsWith("/"))return; /* other commands never become a note */
+  const entry=data[pending.kind].find(x=>x.id===pending.id);
+  if(!entry){clearPendingNote();
+    await say(`This ${label} was already deleted, so the note was not saved.`);return;}
+  const note=text.slice(0,TG_NOTE_MAX),shortened=text.length>TG_NOTE_MAX;
+  try{await db.ref(`${ROOT}/${pending.kind}/${pending.id}`)
+    .update({adminNote:note,adminNoteAt:Date.now()});}
+  catch(e){await say("Could not save the note. Please send it again.");return;}
+  clearPendingNote();
+  if(pending.messageId){
+    /* Edit through the sync path so the mapping's last-synced status/note
+       stay correct and the listener does not edit the message again. */
+    rememberTelegramMessage(pending.kind,pending.id,pending.messageId,null,false);
+    await syncTelegramMessage(pending.kind,{...entry,adminNote:note},true);}
+  await say(`Note saved for this ${label}.`+
+    (shortened?` (Shortened to ${TG_NOTE_MAX} characters.)`:""));
+}
+let tgPollActive=false,tgPollGen=0,tgPollTimer=null,tgPollDelay=1000;
+function startTelegramPolling(){
+  /* Admin only: a moderator session never sends or polls Telegram, even
+     if this browser has the admin's token saved. */
+  if(!isAdmin())return;
+  /* Wait for bookings/orders so a queued tap is not mistaken for deleted. */
+  if(tgPollActive||!user||!telegramConfigured()||!loaded.bookings||!loaded.orders)return;
+  tgPollActive=true;tgPollDelay=1000;pollTelegram(++tgPollGen);}
+function stopTelegramPolling(){
+  tgPollGen++;tgPollActive=false;clearTimeout(tgPollTimer);tgPollTimer=null;}
+async function pollTelegram(gen){
+  if(gen!==tgPollGen||!user||!telegramConfigured()){
+    if(gen===tgPollGen)tgPollActive=false;return;}
+  const token=telegramToken;
+  try{
+    const offset=Number(lsGet(TG_OFFSET_KEY))||0;
+    const params={timeout:25,allowed_updates:["callback_query","message"]};
+    if(offset)params.offset=offset;
+    const updates=await tgApi(token,"getUpdates",params);
+    if(gen!==tgPollGen)return;
+    tgPollDelay=1000;
+    for(const upd of updates||[]){
+      if(gen!==tgPollGen||!user||!telegramConfigured()||telegramToken!==token)return;
+      try{if(upd.callback_query)await handleTelegramCallback(upd.callback_query,token);
+        else if(upd.message)await handleTelegramMessage(upd.message,token);}
+      catch(e){/* one bad tap/message must not stop polling */}
+      /* Advance past each tap once handled, so it is never processed twice. */
+      lsSet(TG_OFFSET_KEY,String(upd.update_id+1));
+    }
+    tgPollTimer=setTimeout(()=>pollTelegram(gen),0);
+  }catch(e){
+    if(gen!==tgPollGen)return;
+    /* Back off on errors (409 = panel open in another tab/browser). */
+    if(e&&e.status===409)tgPollDelay=Math.max(tgPollDelay,15000);
+    tgPollTimer=setTimeout(()=>pollTelegram(gen),tgPollDelay);
+    tgPollDelay=Math.min(tgPollDelay*2,60000);
+  }
+}
+function scheduleTelegramRetry(){
+  if(telegramRetryTimer||!Object.keys(telegramFailed).length)return;
+  telegramRetryTimer=setTimeout(()=>{telegramRetryTimer=null;
+    telegramFailed={};checkTelegramAlerts();},60000);}
+function checkTelegramAlerts(){
+  if(!isAdmin()||!user||!telegramConfigured()||!loaded.orders||!loaded.bookings)return;
+  if(telegramCheckRunning){telegramCheckQueued=true;return;}
+  let notified=getTelegramNotified();
+  if(!notified){
+    /* First setup: entries that already existed then are marked seen, so old
+       ones do not flood Telegram; anything created after setup is sent. */
+    const setupAt=Number(lsGet(TG_SETUP_AT_KEY))||Date.now();
+    notified={orders:{},bookings:{}};
+    data.orders.forEach(o=>{if(tsVal(o.createdAt||o.timestamp)<=setupAt)notified.orders[o.id]=1;});
+    data.bookings.forEach(b=>{if(tsVal(b.createdAt||b.timestamp)<=setupAt)notified.bookings[b.id]=1;});
+    saveTelegramNotified(notified);lsRemove(TG_SETUP_AT_KEY);
+  }else{
+    /* Prune IDs of deleted entries so the stored set cannot grow forever. */
+    const live={orders:{},bookings:{}};let pruned=false;
+    data.orders.forEach(o=>live.orders[o.id]=1);
+    data.bookings.forEach(b=>live.bookings[b.id]=1);
+    ["orders","bookings"].forEach(kind=>Object.keys(notified[kind]).forEach(id=>{
+      if(!live[kind][id]){delete notified[kind][id];pruned=true;}}));
+    if(pruned)saveTelegramNotified(notified);
+  }
+  pruneTelegramMessages();
+  const pending=[];
+  [["orders",formatOrderTelegram,"o:"],["bookings",formatBookingTelegram,"b:"]]
+  .forEach(([kind,fmt,prefix])=>data[kind].forEach(item=>{
+    const key=prefix+item.id;
+    if(!notified[kind][item.id]&&!telegramSending[key]&&!telegramFailed[key])
+      pending.push({kind,key,item,fmt,ts:tsVal(item.createdAt||item.timestamp)});}));
+  if(!pending.length)return;
+  pending.sort((a,b)=>a.ts-b.ts);
+  telegramCheckRunning=true;
+  let chain=Promise.resolve();
+  pending.forEach(p=>{chain=chain.then(()=>{
+    if(!user||!telegramConfigured())return;
+    const fresh=getTelegramNotified();
+    if(fresh&&fresh[p.kind][p.item.id])return;
+    /* Build the text from the latest data, so a status/note changed while
+       this send was queued is already correct in the message. */
+    const snapshot=data[p.kind].find(x=>x.id===p.item.id)||p.item;
+    telegramSending[p.key]=true;
+    return sendTelegramMessage(telegramToken,telegramChatId,p.fmt(snapshot)).then(sent=>{
+      const n=getTelegramNotified()||{orders:{},bookings:{}};
+      n[p.kind][p.item.id]=1;saveTelegramNotified(n);
+      /* Remember which Telegram message this is, so later status changes
+         in the panel can edit its Status line. */
+      if(sent&&sent.message_id)
+        rememberTelegramMessage(p.kind,p.item.id,sent.message_id,snapshot,true);
+      const latest=data[p.kind].find(x=>x.id===p.item.id);
+      if(latest)syncTelegramMessage(p.kind,latest);
+      else pruneTelegramMessages();
+    }).catch(()=>{telegramFailed[p.key]=true;})
+      .then(()=>delete telegramSending[p.key]);});});
+  chain.then(()=>{telegramCheckRunning=false;scheduleTelegramRetry();
+    if(telegramCheckQueued){telegramCheckQueued=false;checkTelegramAlerts();}});
+}
+telegramToken=lsGet(TG_TOKEN_KEY)||"";
+telegramChatId=lsGet(TG_CHAT_KEY)||"";
+updateTelegramOnOff();
+window.addEventListener("online",()=>{telegramFailed={};telegramSyncFailed={};
+  checkTelegramAlerts();syncTelegramStatuses();});
+
+/* Auth: two tabs on the login screen — Admin (Sign In only; no sign up,
+   no Add Admin here — admins are added from Settings after login) and
+   Moderator (Sign In / Sign Up).
+   Role comes from the database: a uid in pcLaptopService/admins is an
+   added admin; else a uid with a moderators record is a moderator; a uid
+   in moderatorsRemoved/adminsRemoved is blocked; anyone else who signs
+   in via the Admin tab is the original admin (existing account keeps
+   working). An explicit sign-in must use the matching tab; a restored
+   session is trusted to its recorded role. */
+let authResolved=false,authTab="admin",authMode="login";
+let explicitAuth=null,pendingSignup=null,authSeq=0;
+const AUTH_TAB_KEY="pcPanelAuthTab";
+function showAuthScreen(){$("loadingScreen").classList.add("hidden");
+  $("appScreen").classList.add("hidden");$("authScreen").classList.remove("hidden");}
+function authError(text){const box=$("authError");
+  box.textContent=text||"";box.classList.toggle("show",!!text);
+  if(text)authSuccess("");}
+function authSuccess(text){const box=$("authSuccess");if(!box)return;
+  box.textContent=text||"";box.classList.toggle("show",!!text);}
+function updateAuthUI(){
+  const mod=authTab==="moderator",reg=mod&&authMode==="register";
+  $("authTabAdmin").classList.toggle("active",!mod);
+  $("authTabModerator").classList.toggle("active",mod);
+  renderLoginShopName(); /* heading beside the logo is the custom shop name only */
+  $("authNameField").classList.toggle("hidden",!reg);
+  $("authMobileField").classList.toggle("hidden",!reg);
+  $("authName").required=reg;$("authMobile").required=reg;
+  $("authSubmit").textContent=reg?"Create account":"Sign In";
+  $("authPass").autocomplete=reg?"new-password":"current-password";
+  $("authSwitchWrap").classList.toggle("hidden",!mod);
+  $("authSwitchText").textContent=reg?"Already have an account?":"New moderator?";
+  $("authSwitch").textContent=reg?"Sign In":"Sign Up";
+}
+function setAuthTab(tab){
+  authTab=tab==="moderator"?"moderator":"admin";
+  if(authTab==="admin")authMode="login"; /* admin has no sign up */
+  lsSet(AUTH_TAB_KEY,authTab);
+  authError("");authSuccess("");updateAuthUI();}
+document.querySelectorAll("[data-auth-tab]").forEach(b=>
+  b.addEventListener("click",()=>setAuthTab(b.dataset.authTab)));
+$("authSwitch").addEventListener("click",()=>{
+  if(authTab!=="moderator")return;
+  authMode=authMode==="login"?"register":"login";
+  authError("");authSuccess("");updateAuthUI();});
+function authErrorMsg(e){const code=(e&&e.code)||"";
+  if(["auth/invalid-credential","auth/wrong-password","auth/user-not-found"].includes(code))
+    return"Email or password is incorrect.";
+  if(code==="auth/email-already-in-use")return"This email already has an account. Please sign in.";
+  if(code==="auth/weak-password")return"Password must be at least 6 characters.";
+  if(code==="auth/invalid-email")return"Please enter a valid email address.";
+  if(code==="auth/network-request-failed")return"Network problem. Check your internet and try again.";
+  if(code==="auth/too-many-requests")return"Too many attempts. Wait a few minutes and try again.";
+  return errText(e);}
+/* Customer accounts use synthetic @customers.pclaptop.local emails and must
+   never enter here. */
+const isCustomerAccount=u=>!!(u&&u.email&&/@customers\.pclaptop\.local$/i.test(u.email));
+function rejectAccess(message,tab){
+  explicitAuth=null;pendingSignup=null;user=null;role=null;myModerator=null;myAdmin=null;
+  authResolved=true;stopTelegramPolling();stopListeners();
+  if(tab)setAuthTab(tab);
+  showAuthScreen();authError(message);
+  if(auth)auth.signOut().catch(()=>{});}
+function enterApp(u){
+  user=u;authResolved=true;explicitAuth=null;
+  $("loadingScreen").classList.add("hidden");
+  $("authScreen").classList.add("hidden");
+  $("appScreen").classList.remove("hidden");
+  applyRoleUI();renderAll();startListeners();
+  showPage(isModerator()?"moddashboard":"dashboard");
+  if(isAdmin()){telegramFailed={};checkTelegramAlerts();startTelegramPolling();}
+  else stopTelegramPolling();}
+async function resolveAndEnter(u,attempt){
+  const seq=++authSeq;
+  if(isCustomerAccount(u)){
+    rejectAccess("This account cannot access the Moderator Panel. Please sign in with an admin or moderator account.");
+    return;}
+  try{
+    const modRef=db.ref(`${ROOT}/moderators/${u.uid}`);
+    const[modSnap,removedSnap,adminSnap,adminRemovedSnap]=await Promise.all([
+      modRef.once("value"),
+      db.ref(`${ROOT}/moderatorsRemoved/${u.uid}`).once("value"),
+      db.ref(`${ROOT}/admins/${u.uid}`).once("value"),
+      db.ref(`${ROOT}/adminsRemoved/${u.uid}`).once("value")]);
+    let profile=modSnap.val();
+    const adminRec=adminSnap.val();
+    if(!profile&&!adminRec&&pendingSignup&&
+       pendingSignup.email===String(u.email||"").toLowerCase()){
+      /* Fresh moderator sign up: create the profile (inactive, BDT 100/mo).
+         transaction so a duplicate write never resets an activated record. */
+      const fresh={name:pendingSignup.name,phone:pendingSignup.phone,
+        email:String(u.email||"").toLowerCase(),active:false,
+        feeMonthly:MOD_FEE,paidUntil:null,createdAt:Date.now()};
+      await modRef.transaction(cur=>cur||fresh);
+      profile=(await modRef.once("value")).val()||fresh;}
+    if(seq!==authSeq||!auth||!auth.currentUser||auth.currentUser.uid!==u.uid)return;
+    if(adminRemovedSnap.val()===true&&!adminRec&&!profile){
+      rejectAccess("This admin account has been removed. Please contact the main admin.","admin");
+      return;}
+    if(removedSnap.val()===true&&!profile&&!adminRec){
+      rejectAccess("This moderator account has been removed by the admin. Please contact the admin.","moderator");
+      return;}
+    /* Role: an admins record means admin; else a moderators record means
+       moderator; else the original admin (no records) is still admin. */
+    const isMod=!!profile&&!adminRec;
+    if(attempt&&attempt.tab==="admin"&&isMod){
+      rejectAccess("This is a moderator account. Please use the Moderator tab to sign in.","moderator");
+      return;}
+    if(attempt&&attempt.tab==="moderator"&&!isMod){
+      rejectAccess("This is not a moderator account. Please use the Admin tab to sign in.","admin");
+      return;}
+    role=isMod?"moderator":"admin";
+    myModerator=isMod?{...profile,id:u.uid}:null;
+    myAdmin=!isMod&&adminRec?{...adminRec,id:u.uid}:null;
+    authSuccess("");
+    authTab=role;lsSet(AUTH_TAB_KEY,authTab);updateAuthUI();
+    const wasSignup=!!pendingSignup;pendingSignup=null;
+    enterApp(u);
+    if(wasSignup)toast("Moderator account created. It is inactive until the admin activates it.");
+  }catch(e){
+    if(seq!==authSeq)return;
+    /* Never guess a role when the database cannot be read. */
+    explicitAuth=null;pendingSignup=null;authResolved=true;
+    showAuthScreen();
+    authError("Could not verify your account: "+errText(e)+
+      " Check your internet connection and sign in again.");
+    if(auth)auth.signOut().catch(()=>{});}}
+$("authForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  if(!auth||!db){authError("Could not connect to Firebase. Check your internet and reload the page.");return;}
+  const email=$("authEmail").value.trim(),pass=$("authPass").value,btn=$("authSubmit");
+  const reg=authTab==="moderator"&&authMode==="register";
+  if(reg){
+    const name=$("authName").value.trim(),phone=$("authMobile").value.trim();
+    if(!name){authError("Please enter your name.");return;}
+    if(phone.replace(/\D/g,"").length<10){
+      authError("Please enter a valid mobile number.");return;}
+    pendingSignup={name,phone,email:email.toLowerCase()};
+  }else pendingSignup=null;
+  explicitAuth={tab:authTab,mode:reg?"register":"login"};
+  btn.disabled=true;authError("");
+  auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{})
+    .then(()=>reg?auth.createUserWithEmailAndPassword(email,pass)
+      :auth.signInWithEmailAndPassword(email,pass))
+    .then(cred=>resolveAndEnter(cred.user,explicitAuth))
+    .catch(err=>{explicitAuth=null;pendingSignup=null;
+      authError(authErrorMsg(err));})
+    .then(()=>btn.disabled=false);});
+/* Add Admin (Settings > Admins, admin-only — moderators never see
+   Settings): the admin is already signed in, so no current-admin
+   password is asked. The new account is created on a SECONDARY Firebase
+   app so the signed-in admin session is never disturbed, saved to
+   pcLaptopService/admins/<uid>, then the secondary app is signed out. */
+let addAdminApp=null;
+function getAddAdminApp(){
+  if(!addAdminApp)addAdminApp=firebase.apps.find(a=>a.name==="pcAdminAdd")||
+    firebase.initializeApp(firebaseConfig,"pcAdminAdd");
+  return addAdminApp;}
+function addAdminError(text){const box=$("addAdminError");if(!box)return;
+  box.textContent=text||"";box.classList.toggle("show",!!text);
+  if(text)addAdminSuccess("");}
+function addAdminSuccess(text){const box=$("addAdminSuccess");if(!box)return;
+  box.textContent=text||"";box.classList.toggle("show",!!text);}
+async function submitAddAdmin(){
+  if(!isAdmin()||!user)return;
+  if(!auth||!db){addAdminError("Could not connect to Firebase. Check your internet and reload the page.");return;}
+  const newName=$("newAdminName").value.trim(),
+    newEmail=$("newAdminEmail").value.trim().toLowerCase(),
+    newPass=$("newAdminPass").value,
+    btn=$("addAdminSubmit");
+  if(!newName){addAdminError("Please enter the new admin's name.");return;}
+  if(!newEmail||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newEmail)){
+    addAdminError("Please enter a valid email address.");return;}
+  if(newEmail===String(user.email||"").toLowerCase()){
+    addAdminError("New admin email must be different from your own email.");return;}
+  if(newPass.length<6){
+    addAdminError("New admin password must be at least 6 characters.");return;}
+  const fail=msg=>{const err=new Error(msg);err.plain=true;return err;};
+  btn.disabled=true;btn.textContent="Adding admin…";
+  addAdminError("");addAdminSuccess("");
+  let aAuth=null;
+  try{
+    const app=getAddAdminApp();aAuth=app.auth();
+    const aDb=app.database();
+    await aAuth.setPersistence(firebase.auth.Auth.Persistence.NONE).catch(()=>{});
+    await aAuth.signOut().catch(()=>{});
+    /* Create the new admin account. If the email already has an account
+       (e.g. a removed admin being added back), the password entered must
+       match that account, and it is then made admin. */
+    let newUser;
+    try{newUser=(await aAuth.createUserWithEmailAndPassword(newEmail,newPass)).user;}
+    catch(err){
+      if(!err||err.code!=="auth/email-already-in-use")
+        throw fail(authErrorMsg(err));
+      try{newUser=(await aAuth.signInWithEmailAndPassword(newEmail,newPass)).user;}
+      catch(err2){throw fail("This email already has an account, and the password does not match it. Use a different email, or enter that account's correct password to make it an admin.");}
+      if(isCustomerAccount(newUser))
+        throw fail("This email is a customer account and cannot be made an admin. Use a different email.");
+      const existing=(await aDb.ref(`${ROOT}/admins/${newUser.uid}`).once("value")).val();
+      if(existing)throw fail("This email is already an admin.");}
+    if(newUser.updateProfile)
+      await newUser.updateProfile({displayName:newName}).catch(()=>{});
+    /* Save the admin record (and clear any moderator/removed records for
+       this uid, so the account is admin and only admin). */
+    const upd={};
+    upd[`admins/${newUser.uid}`]={name:newName,email:newEmail,
+      createdAt:Date.now(),addedBy:user.uid,
+      addedByEmail:String(user.email||"").toLowerCase()};
+    upd[`adminsRemoved/${newUser.uid}`]=null;
+    upd[`moderators/${newUser.uid}`]=null;
+    upd[`moderatorsRemoved/${newUser.uid}`]=null;
+    try{await db.ref(ROOT).update(upd);}
+    catch(err){throw fail("The admin account was created but could not be saved: "+
+      errText(err)+" Press Add Admin again with the same details to finish.");}
+    await aAuth.signOut().catch(()=>{});
+    $("newAdminName").value="";$("newAdminEmail").value="";
+    $("newAdminPass").value="";
+    addAdminError("");
+    addAdminSuccess(`Admin added: ${newName} (${newEmail}) can now sign in from the Admin tab.`);
+    toast("Admin added: "+newName);
+  }catch(err){
+    if(aAuth)await aAuth.signOut().catch(()=>{});
+    addAdminError(err&&err.plain?err.message:"Could not add admin: "+authErrorMsg(err));
+  }finally{btn.disabled=false;btn.textContent="Add Admin";}
+}
+$("addAdminSubmit").addEventListener("click",submitAddAdmin);
+/* The Add Admin fields sit inside the settings form markup, so Enter in
+   them must add the admin — never submit/save settings. */
+["newAdminName","newAdminEmail","newAdminPass"].forEach(id=>{
+  $(id).addEventListener("keydown",e=>{
+    if(e.key==="Enter"){e.preventDefault();submitAddAdmin();}});});
+function doLogout(){if(!auth)return;
+  stopTelegramPolling();
+  /* Never leave a typed new-admin password behind for the next login. */
+  ["newAdminName","newAdminEmail","newAdminPass"].forEach(id=>{$(id).value="";});
+  addAdminError("");addAdminSuccess("");
+  auth.signOut().then(()=>toast("Logged out."))
+    .catch(e=>toast("Logout failed: "+errText(e),true));}
+$("logoutBtn").addEventListener("click",doLogout);
+$("logoutBtnM").addEventListener("click",doLogout);
+/* Paid-until can pass while the panel is open: re-check once a minute so
+   an expired moderator loses numbers/confirm without a reload. */
+setInterval(()=>{if(!user)return;
+  if(isModerator()){applyRoleUI();
+    safeRender(()=>renderRecords("orders"));
+    safeRender(()=>renderRecords("bookings"));
+    safeRender(renderModDashboard);
+    safeRender(renderProfile);}
+  else if(isAdmin())safeRender(renderModerators);},60000);
+
+/* Firebase wiring */
+function setConn(on){
+  [$("connDot"),$("connDot2"),$("connDotM")].forEach(d=>{if(d)d.classList.toggle("on",on);});
+  $("connText").textContent=on?"Connected":"Offline";
+  $("connText2").textContent=on?"Connected":"Offline";}
+function snapList(snap,newestFirst){
+  const val=snap.val()||{};
+  return Object.keys(val).map(id=>{
+    let rec=val[id]||{};if(typeof rec!=="object")rec={value:rec};
+    rec.id=id;return rec;})
+  .sort((a,b)=>{const d=tsVal(a.createdAt||a.timestamp)-tsVal(b.createdAt||b.timestamp);
+    return newestFirst?-d:d;});}
+function renderForPath(path){
+  /* The node's own list/settings first, Dashboard second, each isolated:
+     neither can block the other from leaving its Loading state. */
+  if(RENDER[path]){safeRender(RENDER[path]);
+    if(path==="orders"||path==="bookings")safeRender(renderModerators);}
+  else if(path==="settings"){safeRender(renderSettings);safeRender(renderProfile);}
+  else if(path==="moderators")safeRender(renderModerators);
+  else if(path==="admins")safeRender(renderAdmins);
+  safeRender(renderDashboard);safeRender(renderModDashboard);}
+function listen(path,label,onValue){
+  const ref=db.ref(ROOT+"/"+path);
+  listenerByPath[path]=ref;listenerRefs.push(ref);
+  clearTimeout(loadTimers[path]);
+  loadTimers[path]=setTimeout(()=>{
+    if(!user||loaded[path]||loadErrors[path])return;
+    /* Never leave "Loading…" up forever: plain error with Retry. The
+       listener stays attached, so late data still replaces it. */
+    loadErrors[path]=`Could not load ${label} — it is taking too long. Check your internet connection, then press Retry.`;
+    renderForPath(path);},LOAD_TIMEOUT_MS);
+  ref.on("value",snap=>{
+    /* Always render after data arrives — including the first arrival and
+       arrivals while another tab is open — so no list is left on Loading
+       waiting for a filter tap. */
+    try{onValue(snap);delete loadErrors[path];clearTimeout(loadTimers[path]);}
+    catch(e){loadErrors[path]=`Could not load ${label}: ${errText(e)}`;}
+    renderForPath(path);
+  },e=>{clearTimeout(loadTimers[path]);
+    loadErrors[path]=`Could not load ${label}: ${errText(e)}`;
+    toast(loadErrors[path],true);renderForPath(path);});}
+function retryLoad(path){
+  if(!db||!user)return;
+  const old=listenerByPath[path];
+  if(old){old.off();listenerRefs=listenerRefs.filter(r=>r!==old);
+    delete listenerByPath[path];}
+  delete loadErrors[path];loaded[path]=false;
+  renderForPath(path);attachListener(path);}
+function attachListener(path){
+  /* State only here; listen() renders (renderForPath) after every arrival,
+     so rendering cannot be skipped or blocked by another renderer. */
+  if(path==="settings")listen(path,"settings",snap=>{
+    settings=snap.val()||{};loaded.settings=true;});
+  else listen(path,path,snap=>{
+    data[path]=snapList(snap,["bookings","orders","moderators"].includes(path));
+    loaded[path]=true;
+    if(path==="admins"&&isAdmin()&&user&&myAdmin){
+      const mine=data.admins.find(a=>a.id===user.uid);
+      if(!mine){/* Removed by another admin while signed in: sign out. */
+        rejectAccess("This admin account has been removed. Please contact the main admin.","admin");
+        return;}
+      myAdmin={...mine};safeRender(applyRoleUI);}
+    if(path==="bookings"||path==="orders"){
+      safeRender(checkTelegramAlerts);
+      /* Status/note changes seen here refresh the Telegram message too. */
+      safeRender(syncTelegramStatuses);
+      startTelegramPolling();}});}
+function startModProfileListener(){
+  if(modProfileRef||!user)return;
+  modProfileRef=db.ref(`${ROOT}/moderators/${user.uid}`);
+  modProfileRef.on("value",snap=>{
+    if(!isModerator())return;
+    const profile=snap.val();
+    if(!profile){
+      rejectAccess("This moderator account has been removed by the admin. Please contact the admin.","moderator");
+      return;}
+    /* Live activation/deactivation/payment from the admin applies at once:
+       numbers, addresses and Confirm appear or hide without a reload. */
+    myModerator={...profile,id:user.uid};
+    applyRoleUI();
+    safeRender(()=>renderRecords("orders"));
+    safeRender(()=>renderRecords("bookings"));
+    safeRender(renderModDashboard);
+    safeRender(renderProfile);});}
+function startListeners(){
+  if(listenerRefs.length)return;
+  if(isModerator()){
+    /* Moderators only ever load orders, bookings, shop settings (brand /
+       admin contact) and their own profile — never products, services,
+       other moderators, or Telegram anything. */
+    ["orders","bookings","settings"].forEach(attachListener);
+    startModProfileListener();
+    return;}
+  /* Remove any Telegram token an older version saved in Firebase. */
+  db.ref(ROOT+"/private/telegram").remove().catch(()=>{});
+  db.ref(ROOT+"/settings").update({telegramBotToken:null,telegramChatId:null}).catch(()=>{});
+  /* Bookings/orders/settings first: services/products carry big base64
+     photos, and the Dashboard must not wait behind that download. */
+  ["bookings","orders","settings","moderators","admins","services","products"]
+    .forEach(attachListener);}
+function stopListeners(){
+  listenerRefs.forEach(ref=>ref.off());
+  listenerRefs=[];listenerByPath={};loadErrors={};
+  if(modProfileRef){modProfileRef.off();modProfileRef=null;}
+  Object.values(loadTimers).forEach(clearTimeout);loadTimers={};
+  data.services=[];data.products=[];data.bookings=[];data.orders=[];
+  data.moderators=[];data.admins=[];settings={};
+  Object.keys(loaded).forEach(k=>loaded[k]=false);
+  settingsDirty=false;}
+
+/* Restore the last used login tab (Admin / Moderator). */
+setAuthTab(lsGet(AUTH_TAB_KEY)==="moderator"?"moderator":"admin");
+try{
+  /* Named app "pcAdmin": panel and customer page share an origin/project, so
+     the default app shared one Auth session and logging into one page signed
+     the other out. A distinct name keeps panel Auth storage separate. */
+  let adminApp=firebase.apps.find(a=>a.name==="pcAdmin");
+  if(!adminApp)adminApp=firebase.initializeApp(firebaseConfig,"pcAdmin");
+  auth=adminApp.auth();db=adminApp.database();
+  startLoginSettingsListener();
+  db.ref(".info/connected").on("value",s=>setConn(s.val()===true));
+  auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{})
+    .then(()=>auth.onAuthStateChanged(u=>{
+      if(u){
+        /* An explicit sign-in/sign-up resolves its own role (and checks the
+           tab matches); a restored session resolves from the database. */
+        if(explicitAuth)return;
+        if(user&&user.uid===u.uid&&role)return;
+        resolveAndEnter(u,null);
+      }else{
+        authSeq++;user=null;role=null;myModerator=null;myAdmin=null;authResolved=true;
+        stopTelegramPolling();stopListeners();showAuthScreen();updateAuthUI();}
+    }));
+  /* If session restore is slow, show login instead of loading forever;
+     a late restore still opens the panel. */
+  setTimeout(()=>{if(!authResolved)showAuthScreen();},8000);
+}catch(e){
+  showAuthScreen();
+  authError("Could not connect to Firebase: "+errText(e));
+}
+</script>
+</body>
+</html>
