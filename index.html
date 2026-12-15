@@ -155,7 +155,7 @@ svg.ic{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-wid
 .booking .when{margin-left:auto;color:var(--muted);font-size:11.5px;white-space:nowrap}
 .status{font-size:10.5px;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--chip)}
 .status.New{background:color-mix(in srgb,var(--info) 14%,transparent);color:var(--info)}
-.status.Confirmed{background:color-mix(in srgb,var(--orange) 16%,transparent);color:var(--orange)}
+.status.Confirmed{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
 .status.Done,.status.Delivered{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
 .status.Cancelled{background:color-mix(in srgb,var(--bad) 12%,transparent);color:var(--bad)}
 .booking .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px 12px;margin:7px 0;font-size:12px}
@@ -164,7 +164,7 @@ svg.ic{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-wid
 .booking .grid .wide{grid-column:span 2}
 .booking .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);padding-top:7px}
 .booking .row select{padding:5px 8px;border:1px solid var(--line2);border-radius:7px;background:var(--surface2);min-height:30px;font-weight:600;font-size:12.5px}
-.booking .row select.status-select.Confirmed{color:var(--orange);border-color:color-mix(in srgb,var(--orange) 60%,transparent);background:color-mix(in srgb,var(--orange) 10%,var(--surface))}
+.booking .row select.status-select.Confirmed{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 60%,transparent);background:color-mix(in srgb,var(--ok) 10%,var(--surface))}
 .booking .row select.status-select.Done,.booking .row select.status-select.Delivered{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 55%,transparent);background:color-mix(in srgb,var(--ok) 10%,var(--surface))}
 .view-loc{min-height:28px;padding:3px 9px;margin-top:5px;font-size:11.5px}
 .settings-wrap{max-width:680px}
@@ -247,7 +247,7 @@ svg.ic{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-wid
 @media(max-width:820px){.mod-card .grid{grid-template-columns:1fr 1fr}.profile-rows{grid-template-columns:1fr 1fr}}
 .stats.six{grid-template-columns:repeat(3,1fr)}
 @media(max-width:820px){.stats.six{grid-template-columns:1fr 1fr}}
-.confirmed-by{font-size:12px;color:var(--orange);font-weight:600;margin:0 0 7px}
+.confirmed-by{font-size:12px;color:var(--ok);font-weight:600;margin:0 0 7px}
 .confirmed-by b{font-weight:750}
 .locked-note{display:inline-flex;align-items:center;gap:5px;color:var(--muted);font-size:12px;font-weight:600}
 .locked-note svg{width:13px;height:13px}
@@ -514,18 +514,22 @@ svg.ic{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-wid
           </div>
           <div class="panel">
             <h3>Telegram alerts</h3>
+            <p>New orders and bookings are sent instantly by your Cloudflare Worker, even when this panel is closed. The bot token below is only for this browser: while this panel is open here, it updates the Status line in Telegram (🟢 Confirmed, ✅ Done/Delivered) and powers Delete All Telegram Chat.</p>
             <div class="form-grid">
+              <div class="field full"><label for="setTelegramWorker">Instant alerts server (Cloudflare Worker)</label>
+                <input id="setTelegramWorker" type="text" readonly value="https://pc.017x09dev.workers.dev/">
+                <p class="hint">The customer page calls this worker as soon as an order or booking is placed. The worker holds the bot token, sends the Telegram message, and stamps the entry so this panel never sends the same alert twice.</p></div>
               <div class="field full"><label for="setTelegramToken">Telegram Bot Token</label>
                 <div class="token-row">
                   <input id="setTelegramToken" type="password" autocomplete="off" spellcheck="false" placeholder="123456789:AAxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx">
                   <button type="button" class="btn ghost sm" id="telegramTokenToggle">Show</button>
                 </div>
-                <p class="hint">Create a bot with @BotFather, open your bot and send /start first. The token is saved only in this browser — never in Firebase.</p></div>
+                <p class="hint">Create a bot with @BotFather, open your bot and send /start first. The token is saved only in this browser — never in Firebase. Instant sending uses the copy inside your Cloudflare Worker.</p></div>
               <div class="field"><label for="setTelegramChatId">Telegram Chat ID</label>
                 <input id="setTelegramChatId" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. 123456789">
                 <p class="hint">Your numeric Telegram chat ID (not your username).</p></div>
             </div>
-            <p class="tg-onoff" id="telegramOnOff" role="status">Telegram alerts: OFF</p>
+            <p class="tg-onoff on" id="telegramOnOff" role="status">Telegram instant alerts: ON via Cloudflare Worker — even when this panel is closed.</p>
             <div class="tg-status" id="telegramStatus" role="status"></div>
             <div class="btns-row">
               <button class="btn ghost sm" type="button" id="telegramTestBtn">Send Test Message</button>
@@ -1109,17 +1113,17 @@ const maskMobile=m=>{const d=String(m||"").replace(/\D/g,"");
   return (d.slice(0,2)||"01")+"••• •••";};
 const moneyCell=(label,val)=>val!=null&&!isNaN(val)?`<div><span>${label}</span>${fmtPrice(val)}</div>`:"";
 /* Status colour code, same in the panel and in Telegram (which has no font
-   colour, so a coloured circle carries it): Confirmed = orange,
-   Done/Delivered = green, everything else plain. */
+   colour, so a coloured circle carries it): Confirmed = green 🟢,
+   Done/Delivered = ✅, everything else plain. */
 /* Orders no longer have a Shipped status; an older order still saved as
-   Shipped displays as Confirmed (orange) everywhere — card, dropdown,
+   Shipped displays as Confirmed (green) everywhere — card, dropdown,
    filters and its Telegram message — until its status is changed, which
    writes the new value. Booking statuses are untouched. */
 function displayStatus(kind,status){const s=String(status||"New");
   return kind==="orders"&&s==="Shipped"?"Confirmed":s;}
 function statusWithDot(status){const s=String(status||"").trim();
-  if(s==="Done"||s==="Delivered")return"🟢 "+s;
-  if(s==="Confirmed")return"🟠 "+s;
+  if(s==="Done"||s==="Delivered")return"✅ "+s;
+  if(s==="Confirmed")return"🟢 "+s;
   return s;}
 function statusOptions(statuses,current){const all=statuses.slice();
   if(!all.includes(current))all.unshift(current); /* keep unknown legacy status */
@@ -1219,7 +1223,8 @@ function renderRecords(kind){
           return{...cur,status:"Confirmed",confirmedBy:user.uid,
             confirmedByName:myName,confirmedAt:Date.now(),updatedAt:Date.now()};})
         .then(res=>{
-          if(res.committed){toast(cfg.label+" confirmed by you. It is now locked to your name.");return;}
+          if(res.committed){toast(cfg.label+" confirmed by you. It is now locked to your name.");
+            notifyTelegramWorkerStatus(kind,btn.dataset.confirmFor);return;}
           const v=res.snapshot.val()||{};
           toast(v.confirmedByName
             ?"Already confirmed by "+v.confirmedByName+" — it is locked to them."
@@ -1233,8 +1238,9 @@ function renderRecords(kind){
        change its status later (work finished -> Done/Delivered), but never
        back to New and never on someone else's entry. A transaction checks
        ownership again at write time; confirmedBy/name are preserved.
-       The Telegram Status line syncs when the admin panel is open (the
-       admin-side listener picks the change up). */
+       The Telegram Status line is updated by the Cloudflare Worker
+       (notified below) and, as a safety net, by the admin-side listener
+       while the admin panel is open. */
     if(isModerator()){
       if(!modIsActive(myModerator)||!confirmedByMe(rec)||
          !cfg.statuses.slice(1).includes(sel.value)){
@@ -1248,7 +1254,8 @@ function renderRecords(kind){
           if(cur.confirmedBy!==user.uid||String(cur.status||"New")==="New")return;
           return{...cur,status:next,updatedAt:Date.now()};})
         .then(res=>{
-          if(res.committed){toast(`${cfg.label} marked ${next}.`);return;}
+          if(res.committed){toast(`${cfg.label} marked ${next}.`);
+            notifyTelegramWorkerStatus(kind,sel.dataset.statusFor);return;}
           toast("This "+cfg.label.toLowerCase()+
             " is locked to another moderator.",true);renderRecords(kind);})
         .catch(e=>{toast("Could not update status: "+errText(e),true);
@@ -1268,7 +1275,8 @@ function renderRecords(kind){
       .then(()=>{toast(`${cfg.label} marked ${sel.value}.`);
         /* Update the Status line in this entry's Telegram message too
            (the Firebase listener sync below is the safety net). */
-        if(rec)syncTelegramMessage(kind,{...rec,...upd});})
+        if(rec)syncTelegramMessage(kind,{...rec,...upd});
+        notifyTelegramWorkerStatus(kind,sel.dataset.statusFor);})
       .catch(e=>{toast("Could not update status: "+errText(e),true);renderRecords(kind);})
       .then(()=>sel.disabled=false);}));
   wrap.querySelectorAll("[data-del-for]").forEach(btn=>btn.addEventListener("click",()=>{
@@ -1636,8 +1644,12 @@ $("addProductBtn").addEventListener("click",()=>openEditor("products",null));
 $("quickAddProduct").addEventListener("click",()=>openEditor("products",null));
 
 /* Settings save. update() keeps unknown settings fields intact. The Telegram
-   token is a credential: saved only in this browser, never in Firebase; any
-   copy an older version saved in the database is cleared. */
+   token is a credential: saved only in this browser, never in Firebase
+   (the database is client-readable, so a token there would be exposed to
+   anyone); any copy an older version saved in the database is cleared.
+   Sending while this panel is closed needs a server endpoint holding the
+   token as a secret; entries such a sender stamps with telegramSentAt /
+   telegramMessageId are adopted by checkTelegramAlerts, never resent. */
 $("settingsForm").addEventListener("submit",e=>{
   e.preventDefault();
   if(!isAdmin())return;
@@ -1655,7 +1667,8 @@ $("settingsForm").addEventListener("submit",e=>{
     shopName:SHOP_NAME,phone:$("setPhone").value.trim(),
     whatsapp:$("setWhatsapp").value.trim(),address:$("setAddress").value.trim(),
     deliveryCharge:Math.max(0,num($("setDeliveryCharge").value)),
-    telegramBotToken:null,telegramChatId:null,updatedAt:Date.now()
+    telegramBotToken:null,telegramChatId:null,telegramRemovedAt:null,
+    updatedAt:Date.now()
   }).then(()=>{
     const firstSetup=!!(tokenVal&&!getTelegramNotified()&&!lsGet(TG_SETUP_AT_KEY));
     telegramToken=tokenVal;telegramChatId=chatVal;
@@ -1689,18 +1702,46 @@ $("settingsForm").addEventListener("submit",e=>{
     if(tokenVal&&!saved)
       telegramStatus("Telegram is on for now, but this browser blocked saving the token, so you will need to paste it again next time you open the panel.",false);
     else if(tokenVal)
-      telegramStatus("Telegram alerts ON in this browser. Keep this Moderator Panel open to receive messages; anything that arrives while it is closed is sent the next time you open it.",true);
-    else telegramStatus("Telegram alerts OFF. No bot token is saved in this browser.",true);
+      telegramStatus("Telegram alerts ON. New orders and bookings are sent instantly by the Cloudflare Worker, even when this panel is closed; this browser updates the Status line when you confirm or finish.",true);
+    else telegramStatus("No bot token is saved in this browser, so Status line updates from this panel are off. Instant alerts still go through the Cloudflare Worker, even when this panel is closed.",true);
     toast("Settings saved. The customer page is updated.");
     checkTelegramAlerts();
+    /* Adopting worker-sent alerts above only records their message IDs;
+       sync right away so entries already Confirmed/Done/Delivered get
+       their 🟢/✅ Status line in Telegram without waiting for the next
+       data change or reopening the panel. */
+    syncTelegramStatuses();
   }).catch(err=>toast("Save failed: "+errText(err),true))
     .then(()=>btn.disabled=false);
 });
 
-/* Telegram alerts: token/chat ID live ONLY in this browser's localStorage,
-   so this panel sends the messages itself while open and logged in. Entries
-   arriving while closed are sent on next open, deduped by a stored set of
+/* Telegram alerts: instant sending is done by the owner's Cloudflare
+   Worker (the customer page calls it when an order/booking is placed),
+   so alerts arrive even when this panel is closed. The token/chat ID
+   below live ONLY in this browser's localStorage (never in the
+   client-readable database) and are used for Status line edits, test
+   messages and Delete All Telegram Chat; this panel also sends itself
+   as a fallback while open and logged in. Whoever sends stamps the
+   entry with telegramSentAt, telegramMessageId and telegramChatId; this
+   panel adopts those stamps (never resends) and only sends itself as a
+   fallback for entries nobody stamped, deduped by a stored set of
    notified IDs; an ID is marked only after a successful send. */
+const TELEGRAM_WORKER_URL="https://pc.017x09dev.workers.dev/";
+/* Tell the Cloudflare Worker an entry's status changed, so it can edit
+   that entry's Telegram message (Status: 🟢 Confirmed / ✅ Done or
+   Delivered, with Ordered by / Booked by name, mobile and address)
+   even when the admin panel is closed and a moderator confirmed it.
+   Only the entry type and ID are sent — no customer details and no bot
+   token; the worker reads the entry from Firebase itself. Fire and
+   forget: a worker that does not support status edits yet simply
+   answers duplicate, and the admin-side sync above remains the
+   safety net while this panel is open with a saved token. */
+function notifyTelegramWorkerStatus(kind,id){
+  if(!id)return;
+  try{fetch(TELEGRAM_WORKER_URL,{method:"POST",keepalive:true,
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({type:kind==="orders"?"order":"booking",
+      id:String(id),action:"status"})}).catch(()=>{});}catch(e){}}
 const TG_TOKEN_KEY="pcAdminTelegramToken",TG_CHAT_KEY="pcAdminTelegramChatId",
   TG_NOTIFIED_KEY="pcAdminTelegramNotifiedIds",TG_SETUP_AT_KEY="pcAdminTelegramSetupAt",
   TG_IDENTITY_KEY="pcAdminTelegramChatIdentity",TG_OFFSET_KEY="pcAdminTelegramUpdateOffset",
@@ -1712,7 +1753,7 @@ let telegramToken="",telegramChatId="",telegramSending={},telegramFailed={},
   telegramCheckRunning=false,telegramCheckQueued=false,telegramRetryTimer=null,
   telegramNotifiedCache=null,telegramMessagesCache=null,telegramExtraCache=null,
   telegramSyncChain={},telegramSyncFailed={},telegramDeletingAll=false,
-  telegramDeleteStop=false;
+  telegramDeleteStop=false,telegramGraceTimer=null;
 const lsGet=k=>{try{return localStorage.getItem(k);}catch(e){return null;}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,v);return true;}catch(e){return false;}};
 const lsRemove=k=>{try{localStorage.removeItem(k);}catch(e){}};
@@ -1727,7 +1768,7 @@ function getTelegramNotified(){
 function saveTelegramNotified(v){telegramNotifiedCache=v;
   lsSet(TG_NOTIFIED_KEY,JSON.stringify(v));}
 /* Telegram message ID per entry ({orders:{id:{messageId,chatId,status,note}},
-   bookings:{...}}), saved only in this browser like the token. status/note
+   bookings:{...}}), saved only in this browser. status/note
    are the values last known to be shown in that message (null = unknown,
    e.g. an older alert whose ID was learned from an old button tap), so a
    status change in this panel can edit the message's Status line exactly
@@ -1814,10 +1855,13 @@ function pruneTelegramMessages(){
         delete telegramSyncFailed[kind+":"+id];}});});
   if(changed)saveTelegramMessages(all);}
 function updateTelegramOnOff(){const el=$("telegramOnOff");if(!el)return;
+  const wf=$("setTelegramWorker");if(wf)wf.value=TELEGRAM_WORKER_URL;
+  /* Instant alerts always run through the worker; the browser token only
+     adds Status line updates from this panel. */
   el.textContent=telegramConfigured()
-    ?"Telegram alerts: ON in this browser — new orders and bookings are sent while this Moderator Panel is open."
-    :"Telegram alerts: OFF — add your bot token and chat ID, then press Save settings.";
-  el.className="tg-onoff"+(telegramConfigured()?" on":"");}
+    ?"Telegram instant alerts: ON via Cloudflare Worker — new orders and bookings arrive even when this panel is closed. While this panel is open, this browser also updates the Status line (🟢 Confirmed, ✅ Done/Delivered)."
+    :"Telegram instant alerts: ON via Cloudflare Worker — new orders and bookings arrive even when this panel is closed. Add the bot token and chat ID here and press Save settings for Status line updates (🟢 Confirmed, ✅ Done/Delivered) while this panel is open.";
+  el.className="tg-onoff on";}
 $("telegramTokenToggle").addEventListener("click",function(){
   const input=$("setTelegramToken"),show=input.type==="password";
   input.type=show?"text":"password";this.textContent=show?"Hide":"Show";});
@@ -1856,7 +1900,7 @@ $("telegramTestBtn").addEventListener("click",function(){
     telegramStatus("That does not look like a bot token. Copy the full token from @BotFather (it looks like 123456789:AA...).",false);return;}
   const btn=this;btn.disabled=true;btn.textContent="Sending…";
   sendTelegramMessage(token,chatId,
-    "Test message from your shop Moderator Panel. Telegram alerts are working — new orders and bookings will arrive here (with no buttons) while the Moderator Panel is open. Confirmed shows 🟠 orange, Done/Delivered shows 🟢 green.")
+    "✅ Test message from PC CARE SIRAJGANJ Moderator Panel.\nTelegram alerts are working. New orders and bookings will arrive here.")
   .then(sent=>{if(sent&&sent.message_id)
       rememberTelegramExtraMessage(token,chatId,sent.message_id);
     telegramStatus(token===telegramToken&&chatId===telegramChatId
@@ -1873,7 +1917,7 @@ $("telegramClearBtn").addEventListener("click",()=>{
   if(!telegramConfigured()&&!$("setTelegramToken").value.trim()&&!$("setTelegramChatId").value.trim()){
     telegramStatus("No Telegram token is saved in this browser.",false);return;}
   askConfirm("Remove Telegram from this browser?",
-    "The bot token, chat ID, the list of already-sent orders/bookings and their Telegram message links will be removed from this browser only. Telegram alerts will stop until you set them up again.",
+    "The bot token, chat ID, the list of already-sent orders/bookings and their Telegram message links will be removed from this browser only. Instant alerts will still go through the Cloudflare Worker, but Status line updates from this panel will stop until you set them up again.",
     "Remove Telegram",()=>{
       stopTelegramPolling();
       [TG_TOKEN_KEY,TG_CHAT_KEY,TG_NOTIFIED_KEY,TG_SETUP_AT_KEY,TG_IDENTITY_KEY,TG_OFFSET_KEY,TG_PENDING_NOTE_KEY,TG_MESSAGES_KEY,TG_EXTRA_MESSAGES_KEY,TG_DELETE_RESUME_KEY].forEach(lsRemove);
@@ -1882,7 +1926,7 @@ $("telegramClearBtn").addEventListener("click",()=>{
       $("setTelegramToken").value="";$("setTelegramToken").type="password";
       $("telegramTokenToggle").textContent="Show";$("setTelegramChatId").value="";
       updateTelegramOnOff();
-      telegramStatus("Telegram removed from this browser. Alerts are OFF.",true);
+      telegramStatus("Telegram removed from this browser. Instant alerts still go through the Cloudflare Worker; Status line updates from this panel are off.",true);
       toast("Telegram token removed from this browser.");});
 });
 /* "Delete All Telegram Chat": removes EVERY message the bot sent in the
@@ -2207,39 +2251,41 @@ $("deleteHistoryBtn").addEventListener("click",()=>{
 });
 const tgLine=(lines,label,val)=>{
   if(val!=null&&String(val).trim()!=="")lines.push(label+": "+val);};
-/* No top banner on Telegram messages: a finished job is shown only by
-   the green 🟢 Done/Delivered Status line. */
+/* Telegram order/booking message: who ordered/booked (name, mobile,
+   address) is shown right under the Status line so it is never missing,
+   then the item and money. Status is 🟢 green once Confirmed and
+   ✅ once Done/Delivered. */
 function formatOrderTelegram(o,statusOverride){const m=orderMoney(o),
   status=statusOverride||displayStatus("orders",o.status),lines=[];
-  lines.push(statusOverride==="Deleted"?"Order deleted":"New order received");
+  lines.push(statusOverride==="Deleted"?"Order deleted":"🛒 New order received");
   tgLine(lines,"Status",statusWithDot(status));
-  tgLine(lines,"Confirmed by",confirmedByName(o));
-  tgLine(lines,"Product",firstStr(o.product,o.productName,o.title));
-  tgLine(lines,"Customer",firstStr(o.name,o.customerName));
+  tgLine(lines,"Ordered by",firstStr(o.customerName,o.name,o.fullName));
   tgLine(lines,"Mobile",firstStr(o.mobile,o.phone,o.customerPhone));
   tgLine(lines,"Address",firstStr(o.address,o.deliveryAddress));
   tgLine(lines,"Location",mapsUrlFor(o.location));
+  tgLine(lines,"Product",firstStr(o.productName,o.product,o.title,o.itemName));
   tgLine(lines,"Quantity",String(m.qty));
   if(m.unit!=null)tgLine(lines,"Unit price",fmtPrice(m.unit));
   if(m.delivery!=null)tgLine(lines,"Delivery charge",fmtPrice(m.delivery));
   if(m.total!=null)tgLine(lines,"Total",fmtPrice(m.total));
+  tgLine(lines,"Confirmed by",confirmedByName(o));
   tgLine(lines,"Customer note",firstStr(o.note,o.problem));
   if(tsVal(o.createdAt||o.timestamp))tgLine(lines,"Ordered",fmtWhen(o.createdAt||o.timestamp));
   tgLine(lines,"Note",o.adminNote);
   return lines.join("\n");}
 function formatBookingTelegram(b,statusOverride){
   const status=statusOverride||String(b.status||"New"),lines=[];
-  lines.push(statusOverride==="Deleted"?"Booking deleted":"New booking received");
+  lines.push(statusOverride==="Deleted"?"Booking deleted":"🔧 New booking received");
   tgLine(lines,"Status",statusWithDot(status));
-  tgLine(lines,"Confirmed by",confirmedByName(b));
-  tgLine(lines,"Service",firstStr(b.service,b.serviceName));
-  if(b.price!=null&&b.price!=="")tgLine(lines,"Price",fmtPrice(b.price));
-  tgLine(lines,"Customer",firstStr(b.name,b.customerName));
+  tgLine(lines,"Booked by",firstStr(b.customerName,b.name,b.fullName));
   tgLine(lines,"Mobile",firstStr(b.mobile,b.phone,b.customerPhone));
   tgLine(lines,"Address",firstStr(b.address,b.deliveryAddress));
   tgLine(lines,"Location",mapsUrlFor(b.location));
-  tgLine(lines,"Device",[b.device,b.model].filter(Boolean).join(" — "));
+  tgLine(lines,"Service",firstStr(b.serviceName,b.service));
+  if(b.price!=null&&b.price!=="")tgLine(lines,"Price",fmtPrice(b.price));
+  tgLine(lines,"Device",[firstStr(b.device,b.deviceType),firstStr(b.model,b.deviceModel)].filter(Boolean).join(" — "));
   tgLine(lines,"Problem",firstStr(b.problem,b.note));
+  tgLine(lines,"Confirmed by",confirmedByName(b));
   if(tsVal(b.createdAt||b.timestamp))tgLine(lines,"Booked",fmtWhen(b.createdAt||b.timestamp));
   tgLine(lines,"Note",b.adminNote);
   return lines.join("\n");}
@@ -2284,7 +2330,17 @@ function syncTelegramMessage(kind,entry,force){
 async function doSyncTelegramMessage(kind,entry,force){
   if(!user||!telegramConfigured())return;
   const key=kind+":"+entry.id;
-  const map=getTelegramMessages()[kind][entry.id];
+  let map=getTelegramMessages()[kind][entry.id];
+  if(!map||!map.messageId){
+    /* The alert may have been sent by the Cloudflare Worker and stamped
+       on the entry before this browser adopted it (e.g. the token was
+       only just saved): learn the message ID from the stamp so this
+       status change still reaches Telegram. */
+    const mid=Number(entry.telegramMessageId)||0;
+    if(mid&&(!entry.telegramChatId||
+        String(entry.telegramChatId)===String(telegramChatId))){
+      rememberTelegramMessage(kind,entry.id,mid,null,false);
+      map=getTelegramMessages()[kind][entry.id];}}
   if(!map||!map.messageId)return;
   if(map.chatId&&String(map.chatId)!==String(telegramChatId))return;
   const status=displayStatus(kind,entry.status),
@@ -2472,12 +2528,36 @@ function checkTelegramAlerts(){
     if(pruned)saveTelegramNotified(notified);
   }
   pruneTelegramMessages();
+  /* Entries a server sender already sent carry a telegramSentAt /
+     telegramMessageId stamp: adopt them, never resend. The message ID is
+     remembered (values unknown, so the next status sync refreshes the
+     message to the current status/note) when it went to this chat. */
+  let adopted=false;
+  const maps=getTelegramMessages();
+  ["orders","bookings"].forEach(kind=>data[kind].forEach(item=>{
+    if(!item.telegramSentAt&&!item.telegramMessageId)return;
+    if(!notified[kind][item.id]){notified[kind][item.id]=1;adopted=true;}
+    const mid=Number(item.telegramMessageId)||0;
+    if(mid&&(!item.telegramChatId||
+        String(item.telegramChatId)===String(telegramChatId))&&
+      (!maps[kind][item.id]||maps[kind][item.id].messageId!==mid))
+      rememberTelegramMessage(kind,item.id,mid,null,false);}));
+  if(adopted)saveTelegramNotified(notified);
   const pending=[];
   [["orders",formatOrderTelegram,"o:"],["bookings",formatBookingTelegram,"b:"]]
   .forEach(([kind,fmt,prefix])=>data[kind].forEach(item=>{
-    const key=prefix+item.id;
-    if(!notified[kind][item.id]&&!telegramSending[key]&&!telegramFailed[key])
-      pending.push({kind,key,item,fmt,ts:tsVal(item.createdAt||item.timestamp)});}));
+    const key=prefix+item.id,
+      ts=tsVal(item.createdAt||item.timestamp);
+    if(notified[kind][item.id]||telegramSending[key]||telegramFailed[key])
+      return;
+    /* Brand-new entries get a short grace period: a server sender may
+       be sending the alert right now and stamps the entry when done, so
+       the panel only steps in if no stamp appears. */
+    if(ts&&Date.now()-ts<15000){
+      if(!telegramGraceTimer)telegramGraceTimer=setTimeout(()=>{
+        telegramGraceTimer=null;checkTelegramAlerts();},16000);
+      return;}
+    pending.push({kind,key,item,fmt,ts});}));
   if(!pending.length)return;
   pending.sort((a,b)=>a.ts-b.ts);
   telegramCheckRunning=true;
@@ -2489,10 +2569,26 @@ function checkTelegramAlerts(){
     /* Build the text from the latest data, so a status/note changed while
        this send was queued is already correct in the message. */
     const snapshot=data[p.kind].find(x=>x.id===p.item.id)||p.item;
+    /* The worker may have stamped this entry while the send was queued:
+       adopt it instead of sending a duplicate. */
+    if(snapshot.telegramSentAt||snapshot.telegramMessageId){
+      const n=getTelegramNotified()||{orders:{},bookings:{}};
+      n[p.kind][p.item.id]=1;saveTelegramNotified(n);
+      const mid=Number(snapshot.telegramMessageId)||0;
+      if(mid&&(!snapshot.telegramChatId||
+          String(snapshot.telegramChatId)===String(telegramChatId)))
+        rememberTelegramMessage(p.kind,p.item.id,mid,null,false);
+      return;}
     telegramSending[p.key]=true;
     return sendTelegramMessage(telegramToken,telegramChatId,p.fmt(snapshot)).then(sent=>{
       const n=getTelegramNotified()||{orders:{},bookings:{}};
       n[p.kind][p.item.id]=1;saveTelegramNotified(n);
+      /* Stamp the entry on the website too, so other browsers and any
+         server sender know this alert already went out. */
+      if(db)db.ref(ROOT+"/"+p.kind+"/"+p.item.id).update({
+        telegramSentAt:Date.now(),
+        telegramMessageId:(sent&&sent.message_id)||null,
+        telegramChatId:String(telegramChatId)}).catch(()=>{});
       /* Remember which Telegram message this is, so later status changes
          in the panel can edit its Status line. */
       if(sent&&sent.message_id)
@@ -3021,9 +3117,10 @@ function startListeners(){
     ["orders","bookings","settings"].forEach(attachListener);
     startModProfileListener();startProfileListener();
     return;}
-  /* Remove any Telegram token an older version saved in Firebase. */
+  /* Remove any Telegram token an older version saved in Firebase: the
+     database is client-readable, so a token there would be exposed. */
   db.ref(ROOT+"/private/telegram").remove().catch(()=>{});
-  db.ref(ROOT+"/settings").update({telegramBotToken:null,telegramChatId:null}).catch(()=>{});
+  db.ref(ROOT+"/settings").update({telegramBotToken:null,telegramChatId:null,telegramRemovedAt:null}).catch(()=>{});
   /* Bookings/orders/settings first: services/products carry big base64
      photos, and the Dashboard must not wait behind that download. */
   ["bookings","orders","settings","moderators","admins","services","products"]
