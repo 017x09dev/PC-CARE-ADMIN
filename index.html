@@ -540,7 +540,7 @@ svg.ic{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-wid
           </div>
           <div class="panel">
             <h3>Products, services &amp; history</h3>
-            <p>Delete every product and service at once, or delete all booking and order history. Shop settings and moderators are not touched.</p>
+            <p>Delete every product and service at once, or delete all booking and order history. Shop settings, moderators, your profile and your profile picture are not touched.</p>
             <div class="tg-status" id="clearAllStatus" role="status"></div>
             <div class="tg-status" id="deleteHistoryStatus" role="status"></div>
             <div class="btns-row">
@@ -2147,10 +2147,101 @@ async function runTelegramDeleteAll(token,chatId){
         resetUi();});
   }else scan();
 }
+/* Profile preservation for the two bulk-delete buttons below. The deletes
+   themselves only remove their own nodes (services/products, or
+   bookings/orders), but the owner saw the profile and profile picture
+   disappear after a bulk clear, so both buttons now snapshot every
+   profile record (admin + moderators, including profile pictures), the
+   name/photo fields mirrored into admins/moderators, and this account's
+   customer profile if one exists, before deleting — and restore anything
+   that went missing afterwards. A bulk clear can therefore never delete
+   a profile or a profile picture. Records removed on purpose (flagged in
+   adminsRemoved/moderatorsRemoved) are never resurrected. */
+const profileReadTimeout=p=>Promise.race([p.catch(()=>null),
+  new Promise(r=>setTimeout(()=>r(null),4000))]);
+async function snapshotProfiles(){
+  const snap={profiles:null,admins:{},moderators:{},ownUser:null,
+    ownUid:user?user.uid:null,
+    localProfile:myProfile?{...myProfile}:null};
+  data.admins.forEach(a=>{snap.admins[a.id]={...a};});
+  data.moderators.forEach(m=>{snap.moderators[m.id]={...m};});
+  if(db&&user){
+    const[p,u]=await Promise.all([
+      profileReadTimeout(db.ref(ROOT+"/profiles").once("value")),
+      profileReadTimeout(db.ref(ROOT+"/users/"+user.uid).once("value"))]);
+    snap.profiles=p?p.val():null;
+    snap.ownUser=u?u.val():null;
+    /* The on-screen profile counts too: if it has a picture that is not
+       in the database snapshot, keep that copy safe as well. */
+    if(snap.localProfile){
+      if(!snap.profiles)snap.profiles={};
+      if(!snap.profiles[user.uid])snap.profiles[user.uid]=snap.localProfile;}}
+  return snap;}
+async function restoreProfiles(snap){
+  if(!snap||!db||!user)return;
+  const upd={},photoOf=r=>validPhoto(r&&(r.photo||r.photoUrl));
+  if(snap.profiles){
+    const curSnap=await profileReadTimeout(
+      db.ref(ROOT+"/profiles").once("value"));
+    const cur=(curSnap&&curSnap.val())||{};
+    Object.keys(snap.profiles).forEach(uid=>{
+      const saved=snap.profiles[uid];
+      if(!saved||typeof saved!=="object")return;
+      const now=cur[uid];
+      if(!now||(photoOf(saved)&&!photoOf(now))||(!now.name&&saved.name))
+        upd[`profiles/${uid}`]={...saved,...(now||{}),
+          name:(now&&now.name)||saved.name||"",
+          mobile:(now&&(now.mobile||now.phone))||saved.mobile||saved.phone||"",
+          phone:(now&&(now.phone||now.mobile))||saved.phone||saved.mobile||"",
+          photo:photoOf(now)||photoOf(saved)||null,
+          photoUrl:photoOf(now)||photoOf(saved)||null};});}
+  /* Mirrored name/photo in admins/moderators: restore missing fields, and
+     a whole record only if it vanished during the clear and was not
+     removed on purpose. */
+  const kinds=[["admins",snap.admins,data.admins,"adminsRemoved"],
+    ["moderators",snap.moderators,data.moderators,"moderatorsRemoved"]];
+  for(const[kind,savedMap,currentList,removedNode]of kinds){
+    const missing=Object.keys(savedMap||{})
+      .filter(uid=>!currentList.some(x=>x.id===uid));
+    let removed={};
+    if(missing.length){
+      const rSnap=await profileReadTimeout(
+        db.ref(ROOT+"/"+removedNode).once("value"));
+      removed=(rSnap&&rSnap.val())||{};}
+    Object.keys(savedMap||{}).forEach(uid=>{
+      const saved=savedMap[uid],now=currentList.find(x=>x.id===uid);
+      if(!now){
+        if(removed[uid]!==true){
+          const rec={...saved};delete rec.id;
+          upd[`${kind}/${uid}`]=rec;}
+        return;}
+      if(photoOf(saved)&&!photoOf(now)){
+        upd[`${kind}/${uid}/photo`]=photoOf(saved);
+        upd[`${kind}/${uid}/photoUrl`]=photoOf(saved);}
+      if(saved.name&&!now.name)upd[`${kind}/${uid}/name`]=saved.name;});}
+  if(snap.ownUser&&snap.ownUid===user.uid){
+    const curSnap=await profileReadTimeout(
+      db.ref(ROOT+"/users/"+user.uid).once("value"));
+    const now=curSnap?curSnap.val():null;
+    if(!now||(photoOf(snap.ownUser)&&!photoOf(now)))
+      upd[`users/${user.uid}`]={...snap.ownUser,...(now||{}),
+        photo:photoOf(now)||photoOf(snap.ownUser)||null};}
+  if(Object.keys(upd).length)
+    await db.ref(ROOT).update(upd).catch(()=>{});
+  /* Keep the on-screen profile chip intact even if a listener briefly
+     reported the profile as gone during the delete. */
+  const mySaved=(snap.profiles&&snap.ownUid&&snap.profiles[snap.ownUid])
+    ||snap.localProfile;
+  if(mySaved&&(!myProfile||(photoOf(mySaved)&&!photoOf(myProfile))))
+    myProfile={...mySaved,...(myProfile||{}),
+      photo:photoOf(myProfile)||photoOf(mySaved)||"",
+      photoUrl:photoOf(myProfile)||photoOf(mySaved)||""};
+  renderProfileChip();}
 /* "Clear All Products and Services": deletes the whole products and
    services nodes in Firebase after a double confirm. Orders, bookings,
-   users and settings are untouched; the lists, dashboard and customer
-   page update from their listeners. */
+   users, settings and every profile/profile picture are untouched (see
+   snapshotProfiles above); the lists, dashboard and customer page update
+   from their listeners. */
 function setClearAllStatus(msg,ok){const el=$("clearAllStatus");
   el.textContent=msg;el.className="tg-status show "+(ok?"ok":"err");}
 $("clearAllBtn").addEventListener("click",()=>{
@@ -2164,7 +2255,7 @@ $("clearAllBtn").addEventListener("click",()=>{
     ?`all ${svc} service${svc===1?"":"s"} and ${prod} product${prod===1?"":"s"}`
     :"all services and all products";
   askConfirm("Clear all products and services?",
-    `This will delete ${counts}. The customer page will show no services and an empty Shop. Orders, bookings and shop settings stay. This cannot be undone.`,
+    `This will delete ${counts}. The customer page will show no services and an empty Shop. Orders, bookings, shop settings and your profile with profile picture stay. This cannot be undone.`,
     "Continue",()=>{
       askConfirm("Are you really sure?",
         "Every product and service will be deleted permanently, including their photos. You will have to add them again one by one.",
@@ -2172,15 +2263,17 @@ $("clearAllBtn").addEventListener("click",()=>{
           const btn=$("clearAllBtn");
           btn.disabled=true;btn.textContent="Deleting…";
           setClearAllStatus("Deleting all products and services…",true);
+          const profileSnap=await snapshotProfiles();
           const results=await Promise.all([
             db.ref(ROOT+"/services").remove()
               .then(()=>"services").catch(()=>"!services"),
             db.ref(ROOT+"/products").remove()
               .then(()=>"products").catch(()=>"!products")]);
+          await restoreProfiles(profileSnap);
           btn.disabled=false;btn.textContent="Clear All Products and Services";
           const failed=results.filter(r=>r[0]==="!").map(r=>r.slice(1));
           if(!failed.length){
-            setClearAllStatus("All products and services deleted. Orders, bookings and settings were not touched.",true);
+            setClearAllStatus("All products and services deleted. Orders, bookings, settings and your profile picture were not touched.",true);
             toast("All products and services deleted.");}
           else{
             setClearAllStatus(`Could not delete ${failed.join(" and ")}. Check your internet connection and try again.`,false);
@@ -2223,7 +2316,7 @@ $("deleteHistoryBtn").addEventListener("click",()=>{
       ?`all ${b} booking${b===1?"":"s"} and ${o} order${o===1?"":"s"}`
       :"all bookings and all orders";};
   askConfirm("Delete all booking and order history?",
-    `This will delete ${countsText()} permanently. Products, services, shop settings and moderators stay. This cannot be undone.`,
+    `This will delete ${countsText()} permanently. Products, services, shop settings, moderators and your profile with profile picture stay. This cannot be undone.`,
     "Continue",()=>{
       askConfirm("Are you really sure?",
         `Every booking and order (${countsText()}) will be deleted permanently, including customer names, numbers and addresses. Moderator confirmation counts will also reset.`,
@@ -2233,17 +2326,19 @@ $("deleteHistoryBtn").addEventListener("click",()=>{
           const bCount=data.bookings.length,oCount=data.orders.length;
           btn.disabled=true;btn.textContent="Deleting…";
           setDeleteHistoryStatus("Deleting all booking and order history…",true);
+          const profileSnap=await snapshotProfiles();
           const results=await Promise.all([
             db.ref(ROOT+"/bookings").remove()
               .then(()=>"bookings").catch(()=>"!bookings"),
             db.ref(ROOT+"/orders").remove()
               .then(()=>"orders").catch(()=>"!orders")]);
+          await restoreProfiles(profileSnap);
           btn.disabled=false;btn.textContent="Delete All Booking and Order History";
           const done=results.filter(r=>r[0]!=="!");
           const failed=results.filter(r=>r[0]==="!").map(r=>r.slice(1));
           if(done.length)clearTelegramHistoryMapping(done);
           if(!failed.length){
-            setDeleteHistoryStatus(`All booking and order history deleted (${bCount} booking${bCount===1?"":"s"}, ${oCount} order${oCount===1?"":"s"}). Products, services, settings and moderators were not touched.`,true);
+            setDeleteHistoryStatus(`All booking and order history deleted (${bCount} booking${bCount===1?"":"s"}, ${oCount} order${oCount===1?"":"s"}). Products, services, settings, moderators and your profile picture were not touched.`,true);
             toast("All booking and order history deleted.");}
           else{
             setDeleteHistoryStatus(`Could not delete ${failed.join(" and ")}. Check your internet connection and try again.`,false);
