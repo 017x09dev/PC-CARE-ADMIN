@@ -256,6 +256,9 @@ svg.ic{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-wid
 @media(max-width:820px){.mod-card .grid{grid-template-columns:1fr 1fr}.profile-rows{grid-template-columns:1fr 1fr}}
 .stats.six{grid-template-columns:repeat(3,1fr)}
 @media(max-width:820px){.stats.six{grid-template-columns:1fr 1fr}}
+.tg-connect{display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap}
+.tg-connect-note{color:var(--muted);font-size:11.5px;font-weight:600}
+.pill .ic{width:11px;height:11px;vertical-align:-1px}
 .confirmed-by{font-size:12px;color:var(--ok);font-weight:600;margin:0 0 7px}
 .confirmed-by b{font-weight:750}
 .locked-note{display:inline-flex;align-items:center;gap:5px;color:var(--muted);font-size:12px;font-weight:600}
@@ -280,6 +283,7 @@ svg.ic{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-wid
 <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
 <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
 <symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.8"/><path d="M21 15l-5-5L5 21"/></symbol>
+<symbol id="i-tg" viewBox="0 0 24 24"><path d="M21.5 3.5L2.8 10.7c-.9.35-.87 1.65.05 1.95l4.6 1.45 1.75 5.5c.25.8 1.25 1 1.85.4l2.4-2.35 4.55 3.35c.7.5 1.7.15 1.9-.7l2.6-15.1c.18-1-.75-1.8-1.7-1.4z"/><path d="M7.4 14.1l9.7-6.6c.25-.17.5.2.3.4l-8.2 7.6-.3 3.1"/></symbol>
 </defs></svg>
 
 <div id="loadingScreen" class="loading-wrap">
@@ -385,6 +389,7 @@ svg.ic{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-wid
         <button class="btn ghost sm" id="quickAddProduct"><svg class="ic"><use href="#i-plus"/></svg>Add product</button>
         <button class="btn ghost sm" data-goto="moderators">Moderators</button>
         <button class="btn ghost sm" data-goto="settings">Settings</button>
+        <span class="tg-connect" data-tg-connect></span>
       </div>
       <div class="panel hidden" id="starterPanel">
         <h3>Quick start</h3>
@@ -400,6 +405,7 @@ svg.ic{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-wid
     <section id="page-moddashboard" class="hidden">
       <div class="page-head"><h2>Dashboard</h2><span class="sub" id="mdSub">Your confirmations and pending work.</span></div>
       <div id="mdBanner"></div>
+      <div class="tg-connect" data-tg-connect style="margin-bottom:10px"></div>
       <div class="stats six">
         <button class="stat" data-goto="orders"><div class="n" id="mdMyOrders">0</div><div class="l">My Confirmed Orders</div></button>
         <button class="stat" data-goto="bookings"><div class="n" id="mdMyBookings">0</div><div class="l">My Confirmed Bookings</div></button>
@@ -537,6 +543,9 @@ svg.ic{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-wid
               <div class="field"><label for="setTelegramChatId">Telegram Chat ID</label>
                 <input id="setTelegramChatId" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. 123456789">
                 <p class="hint">Your numeric Telegram chat ID (not your username).</p></div>
+              <div class="field"><label for="setTelegramBotUsername">Telegram Bot Username</label>
+                <input id="setTelegramBotUsername" type="text" autocomplete="off" spellcheck="false" placeholder="@YourBotName">
+                <p class="hint">Your bot's public username from @BotFather. Moderators tap Connect Telegram in this panel, then Start in the bot — order and booking alerts go only to you and active, paid moderators who connected. No password is ever typed in Telegram.</p></div>
             </div>
             <p class="tg-onoff on" id="telegramOnOff" role="status">Telegram instant alerts: ON via Cloudflare Worker — even when this panel is closed.</p>
             <div class="tg-status" id="telegramStatus" role="status"></div>
@@ -916,12 +925,101 @@ function renderProfileChip(){
   document.querySelectorAll("[data-profile-pic]").forEach(el=>{
     if(photo)el.innerHTML=`<img src="${esc(photo)}" alt="Profile picture" onerror="this.remove()">`;
     else el.textContent=initials;});}
+/* Connect Telegram (secure link, no username/password in Telegram, no
+   group): the signed-in admin/moderator taps Connect Telegram, a random
+   one-time code is saved to pcLaptopService/telegramLinkCodes/<code>
+   (15-minute expiry) and the bot opens with that code as the /start
+   parameter. The Cloudflare Worker verifies the code, saves
+   telegramChatId on moderators/<uid> or admins/<uid>, and sends order /
+   booking alerts only to the admin plus active-and-paid linked
+   moderators. The bot username is public (settings/telegramBotUsername,
+   set by the admin in Settings); no bot token ever goes in the panel
+   code or Firebase. */
+const cleanBotUsername=v=>String(v||"").trim().replace(/^@+/,"")
+  .replace(/^https?:\/\/t\.me\//i,"").replace(/[/?#].*$/,"");
+const telegramBotUsername=()=>{const u=cleanBotUsername(settings.telegramBotUsername);
+  return /^[A-Za-z0-9_]{5,32}$/.test(u)?u:"";};
+function myTelegramChatId(){
+  const mine=user?data.admins.find(a=>a.id===user.uid):null;
+  const id=firstStr(myModerator&&myModerator.telegramChatId,
+    myAdmin&&myAdmin.telegramChatId,mine&&mine.telegramChatId,
+    myProfile&&myProfile.telegramChatId);
+  return id&&id!=="0"?id:"";}
+function tgConnectHtml(){
+  if(!user||!role)return"";
+  if(myTelegramChatId())
+    return `<span class="pill vis">${icon("tg")} Telegram Connected</span>`+
+      `<button type="button" class="btn ghost xs" data-tg-connect-btn>Reconnect</button>`;
+  if(!loaded.settings)
+    return `<button type="button" class="btn sm" disabled>${icon("tg")}Connect Telegram</button>`;
+  if(!telegramBotUsername())
+    return isAdmin()
+      ? `<button type="button" class="btn ghost sm" data-tg-goto-settings>${icon("tg")}Connect Telegram</button>`+
+        `<span class="tg-connect-note">Set the bot username in Settings first.</span>`
+      : `<button type="button" class="btn ghost sm" disabled>${icon("tg")}Connect Telegram</button>`+
+        `<span class="tg-connect-note">Telegram connect is not available yet.</span>`;
+  return `<button type="button" class="btn sm" data-tg-connect-btn>${icon("tg")}Connect Telegram</button>`;}
+function renderTelegramConnect(){
+  const html=tgConnectHtml();
+  document.querySelectorAll("[data-tg-connect]").forEach(el=>{
+    if(el.dataset.html!==html){el.dataset.html=html;el.innerHTML=html;}});}
+let tgConnecting=false;
+function connectTelegram(btn){
+  if(tgConnecting||!db||!user||!role)return;
+  const username=telegramBotUsername();
+  if(!username){toast(isAdmin()
+    ?"Set the Telegram Bot Username in Settings first."
+    :"Telegram connect is not available yet.",true);return;}
+  /* 24 chars from a 64-char URL-safe / Telegram start-param-safe alphabet
+     (A-Z a-z 0-9 _ -); byte & 63 is uniform because 64 divides 256. */
+  const alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-";
+  const bytes=new Uint8Array(24);
+  (window.crypto||{}).getRandomValues?crypto.getRandomValues(bytes)
+    :bytes.forEach((_,i)=>bytes[i]=Math.floor(Math.random()*256));
+  const code=[...bytes].map(b=>alphabet[b&63]).join("");
+  const now=Date.now();
+  const url=`https://t.me/${username}?start=${code}`;
+  /* Open the tab inside the tap so popup blockers allow it; point it at
+     the bot once the one-time code is saved. */
+  let win=null;try{win=window.open("","_blank");if(win)win.opener=null;}catch(e){}
+  tgConnecting=true;if(btn)btn.disabled=true;
+  /* The original/main admin may have no admins/<uid> record yet. Ensure
+     it carries their name/email BEFORE the Worker adds telegramChatId,
+     so the Settings admins list never shows a blank partial record.
+     Existing fields are never overwritten; a record with no addedBy is
+     the original admin and is marked so it cannot be removed. */
+  const ensureAdminRecord=!isAdmin()?Promise.resolve()
+    :db.ref(`${ROOT}/admins/${user.uid}`).transaction(cur=>{
+      const next={...(cur||{})};
+      if(!next.name)next.name=profileName();
+      if(!next.email&&user.email)next.email=user.email;
+      if(!next.addedBy&&!next.addedByEmail)next.originalAdmin=true;
+      if(!next.createdAt)next.createdAt=now;
+      return next;});
+  ensureAdminRecord
+  .then(()=>db.ref(`${ROOT}/telegramLinkCodes/${code}`).set({
+    uid:user.uid,role:role,name:profileName(),
+    createdAt:now,expiresAt:now+15*60*1000}))
+  .then(()=>{
+    toast("Telegram opened — press Start in the bot to connect. The link works for 15 minutes.");
+    if(win&&!win.closed)win.location.href=url;
+    else if(!window.open(url,"_blank"))window.location.href=url;})
+  .catch(e=>{
+    if(win&&!win.closed)win.close();
+    toast("Could not create the Telegram link: "+errText(e),true);})
+  .then(()=>{tgConnecting=false;if(btn)btn.disabled=false;});}
+document.addEventListener("click",e=>{
+  const go=e.target.closest&&e.target.closest("[data-tg-goto-settings]");
+  if(go){showPage("settings");return;}
+  const btn=e.target.closest&&e.target.closest("[data-tg-connect-btn]");
+  if(btn)connectTelegram(btn);});
 const newCount=list=>list.filter(x=>String(x.status||"New")==="New").length;
 const loadErrorHtml=path=>`<div class="empty"><b>Could not load</b>${esc(loadErrors[path]||"")}<br><button class="btn sm" data-retry="${path}">Retry</button></div>`;
 function wireRetry(wrap){if(wrap)wrap.querySelectorAll("[data-retry]").forEach(b=>
   b.addEventListener("click",()=>retryLoad(b.dataset.retry)));}
 
 function renderDashboard(){
+  renderTelegramConnect();
   const visS=data.services.filter(isVisible).length,visP=data.products.filter(isVisible).length;
   const freshB=newCount(data.bookings),freshO=newCount(data.orders);
   const set=(id,ok,val)=>$(id).textContent=ok?val:"–";
@@ -996,6 +1094,7 @@ const confirmedCountFor=uid=>
    Inactive moderators see the same counts; contact details stay masked
    in the lists. */
 function renderModDashboard(){
+  renderTelegramConnect();
   if(!isModerator()||!user)return;
   const mineO=data.orders.filter(confirmedByMe),
         mineB=data.bookings.filter(confirmedByMe);
@@ -1381,9 +1480,11 @@ function renderModerators(){
     }));
 }
 /* Added admins (pcLaptopService/admins), listed in Settings. The original
-   admin has no admins record, so when the signed-in admin is not in the
-   list they are shown as the original admin and cannot be removed; an
-   added admin also cannot remove themselves. Removing writes
+   admin may have no admins record until they tap Connect Telegram (which
+   ensures name/email first) or the Worker saves their telegramChatId, so
+   records with only Telegram fields — and the signed-in admin when not
+   in the list — are shown as the original admin and cannot be removed;
+   an added admin also cannot remove themselves. Removing writes
    adminsRemoved/<uid> so the account cannot fall back to being treated
    as the original admin. */
 function renderAdmins(){
@@ -1402,11 +1503,17 @@ function renderAdmins(){
     <span class="pill active-pill">Admin</span></div>`);}
   data.admins.forEach(a=>{
     const isMe=!!(user&&a.id===user.uid);
+    /* No addedBy = not created through Add Admin: the original admin
+       (record ensured on Connect Telegram, or Telegram fields only). */
+    const isOriginal=a.originalAdmin===true||(!a.addedBy&&!a.addedByEmail);
+    const sub=[a.email,isOriginal?"Original admin":"",
+      !isOriginal&&a.createdAt?"Added "+fmtDate(a.createdAt):"",
+      a.addedByEmail?"by "+a.addedByEmail:""].filter(Boolean).join(" · ");
     rows.push(`<div class="admin-row">
       <div class="avatar">${esc(initials(a.name||a.email))}${validPhoto(a.photo||a.photoUrl)?`<img src="${esc(validPhoto(a.photo||a.photoUrl))}" alt="" loading="lazy" onerror="this.remove()">`:""}</div>
-      <div style="min-width:0;flex:1"><div class="nm">${esc(a.name||"Admin")}${isMe?" · You":""}</div>
-      <div class="em">${esc(a.email||"")}${a.createdAt?" · Added "+esc(fmtDate(a.createdAt)):""}${a.addedByEmail?" by "+esc(a.addedByEmail):""}</div></div>
-      ${isMe?'<span class="pill active-pill">Admin</span>'
+      <div style="min-width:0;flex:1"><div class="nm">${esc(a.name||a.email||(isMe?profileName():"Admin"))}${isMe?" · You":""}</div>
+      <div class="em">${esc(sub)}</div></div>
+      ${isMe||isOriginal?'<span class="pill active-pill">Admin</span>'
         :`<button type="button" class="btn danger sm" data-remove-admin="${esc(a.id)}">Remove</button>`}
     </div>`);});
   wrap.innerHTML=rows.join("")+
@@ -1416,6 +1523,8 @@ function renderAdmins(){
       if(!isAdmin())return;
       const a=data.admins.find(x=>x.id===btn.dataset.removeAdmin);if(!a)return;
       if(user&&a.id===user.uid){toast("You cannot remove yourself.",true);return;}
+      if(a.originalAdmin===true||(!a.addedBy&&!a.addedByEmail)){
+        toast("The original admin cannot be removed.",true);return;}
       askConfirm("Remove this admin?",
         `${a.name||a.email||"This admin"} will lose admin access and be blocked from signing in to this panel. Their login account itself is not deleted.`,
         "Remove admin",()=>{
@@ -1448,6 +1557,7 @@ function renderProfile(){
       :`<p style="margin:0">Customer numbers and addresses stay hidden. Pay BDT ${MOD_FEE}/month and contact the admin to activate your account.</p>`}
     <div class="btns-row" style="margin-top:11px">
       <button type="button" class="btn sm" data-edit-details>${icon("edit")}Edit Profile</button>
+      <span class="tg-connect">${tgConnectHtml()}</span>
       ${shopPhone?`<a class="btn ghost sm" href="tel:${esc(shopPhone.replace(/[^\d+]/g,""))}">Call admin</a>`:""}
       ${shopWa?`<a class="btn ghost sm" target="_blank" rel="noopener" href="https://wa.me/${waNumber(shopWa)}">WhatsApp admin</a>`:""}
     </div>
@@ -1479,6 +1589,8 @@ function renderSettings(){
        during a moderator session on a shared browser. */
     $("setTelegramToken").value=isAdmin()?(telegramToken||""):"";
     $("setTelegramChatId").value=isAdmin()?(telegramChatId||""):"";
+    const botUser=cleanBotUsername(settings.telegramBotUsername);
+    $("setTelegramBotUsername").value=botUser?"@"+botUser:"";
   }
   updateTelegramOnOff();
   safeRender(renderAdmins);
@@ -1670,6 +1782,9 @@ $("settingsForm").addEventListener("submit",e=>{
     telegramStatus("Add both the Telegram Bot Token and the Chat ID, or clear both fields to turn alerts off.",false);return;}
   if(tokenVal&&!/^\d+:[A-Za-z0-9_-]+$/.test(tokenVal)){
     telegramStatus("That does not look like a bot token. Copy the full token from @BotFather (it looks like 123456789:AA...).",false);return;}
+  const botUsername=cleanBotUsername($("setTelegramBotUsername").value);
+  if(botUsername&&!/^[A-Za-z0-9_]{5,32}$/.test(botUsername)){
+    telegramStatus("That does not look like a Telegram bot username. Copy it from @BotFather — it looks like @YourBotName.",false);return;}
   const btn=$("settingsSave");btn.disabled=true;
   const setupAt=Date.now(),prevChat=lsGet(TG_IDENTITY_KEY)||telegramChatId,
     prevToken=telegramToken;
@@ -1678,6 +1793,7 @@ $("settingsForm").addEventListener("submit",e=>{
     shopName:SHOP_NAME,phone:$("setPhone").value.trim(),
     whatsapp:$("setWhatsapp").value.trim(),address:$("setAddress").value.trim(),
     deliveryCharge:Math.max(0,num($("setDeliveryCharge").value)),
+    telegramBotUsername:botUsername||null,
     telegramBotToken:null,telegramChatId:null,telegramRemovedAt:null,
     updatedAt:Date.now()
   }).then(()=>{
@@ -1697,9 +1813,6 @@ $("settingsForm").addEventListener("submit",e=>{
         saveTelegramNotified(n);}
       lsSet(TG_IDENTITY_KEY,chatVal);
     }else{lsRemove(TG_TOKEN_KEY);lsRemove(TG_CHAT_KEY);lsRemove(TG_IDENTITY_KEY);}
-    /* A different bot has its own update stream: drop the old offset and
-       restart button polling with the new token (or stop it when cleared). */
-    if(tokenVal!==prevToken){lsRemove(TG_OFFSET_KEY);stopTelegramPolling();}
     /* A pending note prompt belongs to the old bot/chat; drop it on change. */
     if(tokenVal!==prevToken||chatVal!==prevChat)lsRemove(TG_PENDING_NOTE_KEY);
     /* Stored Telegram message IDs belong to the old bot/chat: drop them when
@@ -1709,7 +1822,6 @@ $("settingsForm").addEventListener("submit",e=>{
       (prevToken&&tokenVal&&tgBotId(prevToken)!==tgBotId(tokenVal)))
       clearTelegramMessages();
     telegramFailed={};settingsDirty=false;updateTelegramOnOff();
-    if(tokenVal)startTelegramPolling();else stopTelegramPolling();
     if(tokenVal&&!saved)
       telegramStatus("Telegram is on for now, but this browser blocked saving the token, so you will need to paste it again next time you open the panel.",false);
     else if(tokenVal)
@@ -1755,7 +1867,7 @@ function notifyTelegramWorkerStatus(kind,id){
       id:String(id),action:"status"})}).catch(()=>{});}catch(e){}}
 const TG_TOKEN_KEY="pcAdminTelegramToken",TG_CHAT_KEY="pcAdminTelegramChatId",
   TG_NOTIFIED_KEY="pcAdminTelegramNotifiedIds",TG_SETUP_AT_KEY="pcAdminTelegramSetupAt",
-  TG_IDENTITY_KEY="pcAdminTelegramChatIdentity",TG_OFFSET_KEY="pcAdminTelegramUpdateOffset",
+  TG_IDENTITY_KEY="pcAdminTelegramChatIdentity",
   TG_PENDING_NOTE_KEY="pcAdminTelegramPendingNote",
   TG_MESSAGES_KEY="pcAdminTelegramMessages",
   TG_EXTRA_MESSAGES_KEY="pcAdminTelegramExtraMessages",
@@ -1930,8 +2042,7 @@ $("telegramClearBtn").addEventListener("click",()=>{
   askConfirm("Remove Telegram from this browser?",
     "The bot token, chat ID, the list of already-sent orders/bookings and their Telegram message links will be removed from this browser only. Instant alerts will still go through the Cloudflare Worker, but Status line updates from this panel will stop until you set them up again.",
     "Remove Telegram",()=>{
-      stopTelegramPolling();
-      [TG_TOKEN_KEY,TG_CHAT_KEY,TG_NOTIFIED_KEY,TG_SETUP_AT_KEY,TG_IDENTITY_KEY,TG_OFFSET_KEY,TG_PENDING_NOTE_KEY,TG_MESSAGES_KEY,TG_EXTRA_MESSAGES_KEY,TG_DELETE_RESUME_KEY].forEach(lsRemove);
+      [TG_TOKEN_KEY,TG_CHAT_KEY,TG_NOTIFIED_KEY,TG_SETUP_AT_KEY,TG_IDENTITY_KEY,"pcAdminTelegramUpdateOffset",TG_PENDING_NOTE_KEY,TG_MESSAGES_KEY,TG_EXTRA_MESSAGES_KEY,TG_DELETE_RESUME_KEY].forEach(lsRemove);
       telegramNotifiedCache=null;telegramMessagesCache=null;telegramExtraCache=null;telegramSyncFailed={};
       telegramToken="";telegramChatId="";telegramFailed={};
       $("setTelegramToken").value="";$("setTelegramToken").type="password";
@@ -2400,14 +2511,11 @@ function formatBookingTelegram(b,statusOverride){
    A note already saved on the entry still shows as a "Note: ..." line at
    the bottom of the message. */
 /* A note prompt left pending from before the buttons were removed. No new
-   prompts are created; this only lets a reply to that old prompt still be
-   saved as the entry's note. */
+   prompts are created and replies are no longer read (the Worker owns the
+   webhook); this only lets stale pending-note state be cleared. */
 function getPendingNote(){try{const v=JSON.parse(lsGet(TG_PENDING_NOTE_KEY)||"null");
   return v&&["orders","bookings"].includes(v.kind)&&v.id?v:null;}catch(e){return null;}}
-const savePendingNote=v=>lsSet(TG_PENDING_NOTE_KEY,JSON.stringify(v));
 const clearPendingNote=()=>lsRemove(TG_PENDING_NOTE_KEY);
-const tgAnswer=(token,id,text)=>tgApi(token,"answerCallbackQuery",
-  {callback_query_id:id,...(text?{text}:{})}).catch(()=>{});
 const tgEditText=(token,chatId,messageId,text,markup)=>tgApi(token,"editMessageText",
   {chat_id:chatId,message_id:messageId,text,reply_markup:markup}).catch(()=>{});
 function tgDeletedText(kind,entry,msgText){
@@ -2500,114 +2608,11 @@ function syncTelegramStatuses(){
       map.banner===true||
       map.plain!==true)
       syncTelegramMessage(kind,entry);}));}
-async function handleTelegramCallback(cq,token){
-  const msg=cq&&cq.message,chatId=msg&&msg.chat&&msg.chat.id;
-  /* Only the configured chat may act; anything else is ignored. */
-  if(!msg||String(chatId)!==String(telegramChatId))return;
-  const parts=String(cq.data||"").split(":");
-  const action=parts[0],kind=parts[1]==="o"?"orders":parts[1]==="b"?"bookings":null;
-  /* Buttons no longer exist on alert messages. p/n (Call / Add Note) and
-     t/d/x/b/c/m/s (older Status / Delete / Yes, Delete / Cancel / Confirm /
-     status menu / status choice) can only be taps on older messages: they
-     are recognised only so the old buttons can be cleared — nothing is
-     deleted, no status is changed, no contact card or note prompt is sent. */
-  if(!kind||!["p","n","t","d","x","b","c","m","s"].includes(action))return;
-  const id=(action==="s"?parts.slice(2,-1):parts.slice(2)).join(":");
-  if(!id)return;
-  const label=RECORDS[kind].label,entry=data[kind].find(x=>x.id===id);
-  if(!entry){ /* already deleted (here or in the panel) */
-    forgetTelegramMessage(kind,id);
-    await tgEditText(token,chatId,msg.message_id,
-      tgDeletedText(kind,entry,msg.text),{inline_keyboard:[]});
-    return tgAnswer(token,cq.id,`This ${label.toLowerCase()} was already deleted.`);}
-  /* Learn this message's ID from the tap — this is also how an older alert
-     sent before message IDs were stored becomes updatable. Forced sync
-     clears its buttons and refreshes the coloured Status line (note still
-     at the bottom) even if status/note are already current. */
-  rememberTelegramMessage(kind,id,msg.message_id,null,false);
-  await syncTelegramMessage(kind,entry,true);
-  return tgAnswer(token,cq.id,"Buttons removed — use the Moderator Panel.");
-}
-/* A text message from the configured chat while an old note request from
-   before the buttons were removed is pending is that note: a reply to
-   that request, or simply the next text sent after
-   it (message ids grow within a chat, so older queued texts never match).
-   Saved as adminNote on the entry and shown as a "Note: ..." line at the
-   bottom of the original alert message; also visible on the Moderator Panel
-   card as Admin note. */
-async function handleTelegramMessage(msg,token){
-  if(!msg||!msg.chat||String(msg.chat.id)!==String(telegramChatId))return;
-  const pending=getPendingNote();
-  if(!pending)return;
-  const replyId=msg.reply_to_message&&msg.reply_to_message.message_id;
-  const isReply=!!(replyId&&pending.promptMessageId&&
-    replyId===pending.promptMessageId);
-  if(!isReply&&pending.promptMessageId&&
-    !(msg.message_id>pending.promptMessageId))return;
-  const label=RECORDS[pending.kind].label.toLowerCase();
-  const say=text=>sendTelegramMessage(token,telegramChatId,text)
-    .then(sent=>{if(sent&&sent.message_id)
-      rememberTelegramExtraMessage(token,telegramChatId,sent.message_id);})
-    .catch(()=>{});
-  const text=typeof msg.text==="string"?msg.text.trim():"";
-  if(!text){await say("Please send the note as a text message, or send /cancel.");return;}
-  if(/^\/cancel(@\S+)?$/i.test(text)){
-    clearPendingNote();await say("Note cancelled.");return;}
-  if(text.startsWith("/"))return; /* other commands never become a note */
-  const entry=data[pending.kind].find(x=>x.id===pending.id);
-  if(!entry){clearPendingNote();
-    await say(`This ${label} was already deleted, so the note was not saved.`);return;}
-  const note=text.slice(0,TG_NOTE_MAX),shortened=text.length>TG_NOTE_MAX;
-  try{await db.ref(`${ROOT}/${pending.kind}/${pending.id}`)
-    .update({adminNote:note,adminNoteAt:Date.now()});}
-  catch(e){await say("Could not save the note. Please send it again.");return;}
-  clearPendingNote();
-  if(pending.messageId){
-    /* Edit through the sync path so the mapping's last-synced status/note
-       stay correct and the listener does not edit the message again. */
-    rememberTelegramMessage(pending.kind,pending.id,pending.messageId,null,false);
-    await syncTelegramMessage(pending.kind,{...entry,adminNote:note},true);}
-  await say(`Note saved for this ${label}.`+
-    (shortened?` (Shortened to ${TG_NOTE_MAX} characters.)`:""));
-}
-let tgPollActive=false,tgPollGen=0,tgPollTimer=null,tgPollDelay=1000;
-function startTelegramPolling(){
-  /* Admin only: a moderator session never sends or polls Telegram, even
-     if this browser has the admin's token saved. */
-  if(!isAdmin())return;
-  /* Wait for bookings/orders so a queued tap is not mistaken for deleted. */
-  if(tgPollActive||!user||!telegramConfigured()||!loaded.bookings||!loaded.orders)return;
-  tgPollActive=true;tgPollDelay=1000;pollTelegram(++tgPollGen);}
-function stopTelegramPolling(){
-  tgPollGen++;tgPollActive=false;clearTimeout(tgPollTimer);tgPollTimer=null;}
-async function pollTelegram(gen){
-  if(gen!==tgPollGen||!user||!telegramConfigured()){
-    if(gen===tgPollGen)tgPollActive=false;return;}
-  const token=telegramToken;
-  try{
-    const offset=Number(lsGet(TG_OFFSET_KEY))||0;
-    const params={timeout:25,allowed_updates:["callback_query","message"]};
-    if(offset)params.offset=offset;
-    const updates=await tgApi(token,"getUpdates",params);
-    if(gen!==tgPollGen)return;
-    tgPollDelay=1000;
-    for(const upd of updates||[]){
-      if(gen!==tgPollGen||!user||!telegramConfigured()||telegramToken!==token)return;
-      try{if(upd.callback_query)await handleTelegramCallback(upd.callback_query,token);
-        else if(upd.message)await handleTelegramMessage(upd.message,token);}
-      catch(e){/* one bad tap/message must not stop polling */}
-      /* Advance past each tap once handled, so it is never processed twice. */
-      lsSet(TG_OFFSET_KEY,String(upd.update_id+1));
-    }
-    tgPollTimer=setTimeout(()=>pollTelegram(gen),0);
-  }catch(e){
-    if(gen!==tgPollGen)return;
-    /* Back off on errors (409 = panel open in another tab/browser). */
-    if(e&&e.status===409)tgPollDelay=Math.max(tgPollDelay,15000);
-    tgPollTimer=setTimeout(()=>pollTelegram(gen),tgPollDelay);
-    tgPollDelay=Math.min(tgPollDelay*2,60000);
-  }
-}
+/* No getUpdates polling in this panel: the Cloudflare Worker owns the
+   bot webhook (Telegram returns 409 for getUpdates while a webhook is
+   set), and alert messages have no buttons to answer. Sending, Status
+   line edits, test messages and Delete All Telegram Chat below use
+   sendMessage/editMessageText/deleteMessage only and keep working. */
 function scheduleTelegramRetry(){
   if(telegramRetryTimer||!Object.keys(telegramFailed).length)return;
   telegramRetryTimer=setTimeout(()=>{telegramRetryTimer=null;
@@ -2771,7 +2776,7 @@ function authErrorMsg(e){const code=(e&&e.code)||"";
 const isCustomerAccount=u=>!!(u&&u.email&&/@customers\.pclaptop\.local$/i.test(u.email));
 function rejectAccess(message,tab){
   explicitAuth=null;pendingSignup=null;user=null;role=null;myModerator=null;myAdmin=null;myProfile=null;
-  authResolved=true;stopTelegramPolling();stopListeners();
+  authResolved=true;stopListeners();
   if(tab)setAuthTab(tab);
   showAuthScreen();authError(message);
   if(auth)auth.signOut().catch(()=>{});}
@@ -2782,8 +2787,7 @@ function enterApp(u){
   $("appScreen").classList.remove("hidden");
   applyRoleUI();renderAll();startListeners();
   showPage(isModerator()?"moddashboard":"dashboard");
-  if(isAdmin()){telegramFailed={};checkTelegramAlerts();startTelegramPolling();}
-  else stopTelegramPolling();}
+  if(isAdmin()){telegramFailed={};checkTelegramAlerts();}}
 async function resolveAndEnter(u,attempt){
   const seq=++authSeq;
   if(isCustomerAccount(u)){
@@ -2947,7 +2951,6 @@ $("addAdminSubmit").addEventListener("click",submitAddAdmin);
     if(e.key==="Enter"){e.preventDefault();submitAddAdmin();}});});
 function doLogout(){if(!auth)return;
   closeProfileMenus();closePasswordSheet();closeEditDetails();
-  stopTelegramPolling();
   /* Never leave a typed new-admin password behind for the next login. */
   ["newAdminName","newAdminEmail","newAdminPass"].forEach(id=>{$(id).value="";});
   addAdminError("");addAdminSuccess("");
@@ -3186,8 +3189,7 @@ function attachListener(path){
     if(path==="bookings"||path==="orders"){
       safeRender(checkTelegramAlerts);
       /* Status/note changes seen here refresh the Telegram message too. */
-      safeRender(syncTelegramStatuses);
-      startTelegramPolling();}});}
+      safeRender(syncTelegramStatuses);}});}
 function startModProfileListener(){
   if(modProfileRef||!user)return;
   modProfileRef=db.ref(`${ROOT}/moderators/${user.uid}`);
@@ -3263,7 +3265,7 @@ try{
         resolveAndEnter(u,null);
       }else{
         authSeq++;user=null;role=null;myModerator=null;myAdmin=null;myProfile=null;authResolved=true;
-        stopTelegramPolling();stopListeners();showAuthScreen();updateAuthUI();}
+        stopListeners();showAuthScreen();updateAuthUI();}
     }));
   /* If session restore is slow, show login instead of loading forever;
      a late restore still opens the panel. */
