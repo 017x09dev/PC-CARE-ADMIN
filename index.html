@@ -24,6 +24,7 @@ svg.ic{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-wid
 .btn.ghost{background:var(--surface);color:var(--ink);border-color:var(--line2)}
 .btn.danger{background:var(--surface);color:var(--bad);border-color:var(--line2)}
 .btn.sm{padding:3px 9px;min-height:28px;font-size:12px;border-radius:7px}
+.btn.xs{padding:2px 7px;min-height:24px;font-size:11px;border-radius:6px;line-height:1.2}
 .btns-row{display:flex;gap:8px;flex-wrap:wrap}
 .field{margin-bottom:8px;min-width:0}
 .field label{display:block;font-size:11px;font-weight:600;margin-bottom:4px;color:var(--muted)}
@@ -192,8 +193,14 @@ svg.ic{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-wid
 .sheet{background:var(--surface);width:100%;max-width:480px;max-height:94dvh;overflow-y:auto;border-radius:14px 14px 0 0;padding:14px 14px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 @media(min-width:640px){.overlay{align-items:center;padding:18px}.sheet{border-radius:16px}}
 .sheet h3{font-size:15px;font-weight:750;margin-bottom:10px}
-.sheet .foot{display:flex;gap:8px;margin-top:14px}
-.sheet .foot .btn{flex:1;min-height:38px}
+.sheet-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.sheet-head h3{margin:0;flex:1;min-width:0}
+.sheet-close{width:26px;height:26px;flex:none;border:1px solid var(--line2);background:var(--chip);color:var(--muted);border-radius:50%;display:flex;align-items:center;justify-content:center;padding:0}
+.sheet-close svg.ic{width:12px;height:12px;stroke-width:2.2}
+.sheet-close:active{opacity:.8}
+.sheet .foot{display:flex;gap:8px;margin-top:14px;align-items:center}
+.sheet .foot .btn{flex:1;min-width:0;min-height:36px}
+.sheet .foot .btn.ghost{flex:0 1 auto;min-height:30px;padding:4px 11px;font-size:12px}
 #toast{position:fixed;left:50%;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,14px);background:var(--ink);color:var(--bg);padding:10px 15px;border-radius:10px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.22s;z-index:80;max-width:calc(100vw - 28px);text-align:center}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 #toast.err{background:var(--bad);color:#fff}
@@ -208,8 +215,10 @@ svg.ic{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-wid
 .booking .grid{grid-template-columns:1fr 1fr}
 .row-item{flex-wrap:wrap}
 .thumb{width:42px;height:42px}
-.row-item .actions{width:100%;justify-content:stretch}
-.row-item .actions .btn{flex:1}
+.row-item .actions{width:100%;justify-content:flex-end;gap:5px}
+.row-item .actions .btn{flex:0 1 auto;min-width:0}
+.sheet{max-width:100vw;padding:12px 12px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.sheet-close{width:25px;height:25px}
 .search{max-width:none}
 .bottom-nav{display:flex;position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);z-index:40;padding:5px 4px calc(5px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .bottom-nav button{flex:1;background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 1px;font-size:9.5px;font-weight:600;color:var(--muted);border-radius:9px;min-height:44px;position:relative}
@@ -569,7 +578,7 @@ svg.ic{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-wid
 
 <div class="overlay" id="serviceOverlay">
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="serviceSheetTitle">
-    <h3 id="serviceSheetTitle">Add service</h3>
+    <div class="sheet-head"><h3 id="serviceSheetTitle">Add service</h3><button type="button" class="sheet-close" data-sheet-close="serviceCancel" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <form id="serviceForm">
       <div class="field"><label>Service photo (square)</label>
         <div class="photo-box">
@@ -613,7 +622,7 @@ svg.ic{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-wid
 
 <div class="overlay" id="productOverlay">
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="productSheetTitle">
-    <h3 id="productSheetTitle">Add product</h3>
+    <div class="sheet-head"><h3 id="productSheetTitle">Add product</h3><button type="button" class="sheet-close" data-sheet-close="productCancel" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <form id="productForm">
       <div class="field"><label>Product photo (square)</label>
         <div class="photo-box">
@@ -659,7 +668,7 @@ svg.ic{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-wid
 
 <div class="overlay" id="passwordOverlay">
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="passwordSheetTitle" style="max-width:420px">
-    <h3 id="passwordSheetTitle">Change Password</h3>
+    <div class="sheet-head"><h3 id="passwordSheetTitle">Change Password</h3><button type="button" class="sheet-close" data-sheet-close="passwordCancel" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="form-error" id="passwordError" role="alert"></div>
     <form id="passwordForm">
       <div class="field"><label for="currentPass">Current password</label>
@@ -678,7 +687,7 @@ svg.ic{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-wid
 
 <div class="overlay" id="editDetailsOverlay">
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="editDetailsTitle" style="max-width:420px">
-    <h3 id="editDetailsTitle">Edit Profile</h3>
+    <div class="sheet-head"><h3 id="editDetailsTitle">Edit Profile</h3><button type="button" class="sheet-close" data-sheet-close="editDetailsCancel" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="form-error" id="editDetailsError" role="alert"></div>
     <form id="editDetailsForm">
       <div class="field"><label>Profile picture</label>
@@ -710,7 +719,7 @@ svg.ic{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-wid
 
 <div class="overlay" id="confirmOverlay">
   <div class="sheet" role="alertdialog" aria-modal="true" style="max-width:400px">
-    <h3 id="confirmTitle">Are you sure?</h3>
+    <div class="sheet-head"><h3 id="confirmTitle">Are you sure?</h3><button type="button" class="sheet-close" data-sheet-close="confirmNo" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <p id="confirmText" style="color:var(--muted);font-size:13px"></p>
     <div class="foot">
       <button class="btn ghost" id="confirmNo">Cancel</button>
@@ -820,6 +829,8 @@ function closeConfirm(cancelled){$("confirmOverlay").classList.remove("show");
 $("confirmNo").addEventListener("click",()=>closeConfirm(true));
 $("confirmOverlay").addEventListener("click",function(e){if(e.target===this)closeConfirm(true);});
 $("confirmYes").addEventListener("click",()=>{const cb=confirmCb;closeConfirm(false);if(cb)cb();});
+document.querySelectorAll("[data-sheet-close]").forEach(b=>
+  b.addEventListener("click",()=>{const t=$(b.dataset.sheetClose);if(t)t.click();}));
 document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;closeConfirm(true);
   closeProfileMenus();closePasswordSheet();closeEditDetails();
   if(!ed.saving)closeEditor();});
@@ -1040,7 +1051,7 @@ function itemRow(item,kind){
     <div class="right"><div class="price">${fmtPrice(price)}</div>
     ${old>price?`<div class="old">${fmtPrice(old)}</div>`:""}</div>
     <div class="actions">
-    <button class="btn ghost sm" data-act="toggle" data-id="${esc(item.id)}">${vis?"Hide":"Show"}</button>
+    <button class="btn ghost xs" data-act="toggle" data-id="${esc(item.id)}">${vis?"Hide":"Show"}</button>
     <button class="btn ghost sm" data-act="edit" data-id="${esc(item.id)}">Edit</button>
     <button class="btn danger sm" data-act="delete" data-id="${esc(item.id)}">Delete</button>
     </div></article>`;
