@@ -98,7 +98,7 @@ svg.ic{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-wid
 .mobile-profile .profile-role{display:none}
 .mobile-profile .profile-chevron{width:12px;height:12px}
 .mobile-profile .profile-menu{left:auto;right:0;bottom:auto;top:calc(100% + 8px);width:min(228px,calc(100vw - 20px))}
-.main{flex:1;min-width:0;padding:14px 16px 36px;max-width:880px}
+.main{flex:1;min-width:0;padding:14px 16px 92px;max-width:880px}
 .mobile-top{display:none;align-items:center;gap:8px;margin-bottom:10px}
 .mobile-top .bt{flex:1;min-width:0}
 .mobile-top b{font-size:14px;font-weight:800;letter-spacing:.01em;display:block;line-height:1.15;min-height:23px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -124,7 +124,6 @@ svg.ic{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-wid
 .panel p{color:var(--muted);font-size:12px;margin-bottom:8px}
 .panel-head{display:flex;align-items:center;gap:10px;margin-bottom:9px}
 .panel-head h3{margin:0}
-.quick{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
 .attn-row{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:none;border-top:1px solid var(--line);padding:6px 2px;min-height:34px}
 .attn-row:first-of-type{border-top:none}
 .attn-row .who2{font-weight:650;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -207,7 +206,7 @@ svg.ic{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-wid
 .bottom-nav{display:none}
 @media(max-width:820px){
 .sidebar{display:none}
-.main{padding:10px 10px calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.main{padding:10px 10px calc(144px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .mobile-top{display:flex}
 .stats{grid-template-columns:1fr 1fr;gap:7px}
 .stat{padding:8px 10px}.stat .n{font-size:17px}
@@ -256,8 +255,17 @@ svg.ic{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-wid
 @media(max-width:820px){.mod-card .grid{grid-template-columns:1fr 1fr}.profile-rows{grid-template-columns:1fr 1fr}}
 .stats.six{grid-template-columns:repeat(3,1fr)}
 @media(max-width:820px){.stats.six{grid-template-columns:1fr 1fr}}
-.tg-connect{display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap}
-.tg-connect-note{color:var(--muted);font-size:11.5px;font-weight:600}
+/* Floating Telegram button (bottom-right, like the customer page's
+   WhatsApp button): tap to connect Telegram, or to open the bot once
+   connected. Green dot = connected. Sits above the mobile bottom nav;
+   form sheets (z-index 50) cover it. */
+.tg-float{position:fixed;right:20px;bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:56px;height:56px;border-radius:50%;border:none;background:linear-gradient(180deg,#37aee2,#1e96c8);color:#fff;display:grid;place-items:center;box-shadow:0 10px 26px -8px rgba(30,150,200,.65),0 2px 6px rgba(0,0,0,.22);z-index:46}
+.tg-float svg{width:27px;height:27px;display:block;margin-left:-2px}
+.tg-float:active{transform:scale(.95)}
+.tg-float:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.tg-float .tg-dot{position:absolute;top:0;right:0;width:14px;height:14px;border-radius:50%;background:#22c55e;border:2.5px solid var(--bg);display:none}
+.tg-float.connected .tg-dot{display:block}
+@media(max-width:820px){.tg-float{right:16px;bottom:calc(72px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}}
 .pill .ic{width:11px;height:11px;vertical-align:-1px}
 .confirmed-by{font-size:12px;color:var(--ok);font-weight:600;margin:0 0 7px}
 .confirmed-by b{font-weight:750}
@@ -384,13 +392,6 @@ svg.ic{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-wid
         <button class="stat" data-goto="bookings"><div class="n" id="stBookings">0</div><div class="l">Bookings</div><div class="s" id="stNewWrap"><b>0</b> new</div></button>
         <button class="stat" data-goto="orders"><div class="n" id="stOrders">0</div><div class="l">Orders</div><div class="s" id="stNewOrdersWrap"><b>0</b> new</div></button>
       </div>
-      <div class="quick">
-        <button class="btn sm" id="quickAddService"><svg class="ic"><use href="#i-plus"/></svg>Add service</button>
-        <button class="btn ghost sm" id="quickAddProduct"><svg class="ic"><use href="#i-plus"/></svg>Add product</button>
-        <button class="btn ghost sm" data-goto="moderators">Moderators</button>
-        <button class="btn ghost sm" data-goto="settings">Settings</button>
-        <span class="tg-connect" data-tg-connect></span>
-      </div>
       <div class="panel hidden" id="starterPanel">
         <h3>Quick start</h3>
         <p>Add the five common services in one click, then set your prices and photos.</p>
@@ -405,7 +406,6 @@ svg.ic{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-wid
     <section id="page-moddashboard" class="hidden">
       <div class="page-head"><h2>Dashboard</h2><span class="sub" id="mdSub">Your confirmations and pending work.</span></div>
       <div id="mdBanner"></div>
-      <div class="tg-connect" data-tg-connect style="margin-bottom:10px"></div>
       <div class="stats six">
         <button class="stat" data-goto="orders"><div class="n" id="mdMyOrders">0</div><div class="l">My Confirmed Orders</div></button>
         <button class="stat" data-goto="bookings"><div class="n" id="mdMyBookings">0</div><div class="l">My Confirmed Bookings</div></button>
@@ -583,6 +583,11 @@ svg.ic{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-wid
     <button data-page="profile" class="mod-only hidden"><svg class="ic"><use href="#i-user"/></svg>Profile</button>
     <button data-page="settings" class="admin-only"><svg class="ic"><use href="#i-gear"/></svg>Settings</button>
   </nav>
+
+  <button type="button" class="tg-float" id="tgFloat" aria-label="Connect Telegram" title="Connect Telegram">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.04 15.37l-.38 5.32c.55 0 .79-.24 1.08-.53l2.6-2.48 5.38 3.94c.99.55 1.69.26 1.96-.91l3.22-15.81c.31-1.45-.52-2.02-1.49-1.66L2.4 10.6c-1.42.55-1.4 1.34-.24 1.7l4.86 1.52L18.3 6.7c.53-.35 1.02-.16.62.2L9.04 15.37z"/></svg>
+    <span class="tg-dot" aria-hidden="true"></span>
+  </button>
 </div>
 
 <div class="overlay" id="serviceOverlay">
@@ -945,24 +950,15 @@ function myTelegramChatId(){
     myAdmin&&myAdmin.telegramChatId,mine&&mine.telegramChatId,
     myProfile&&myProfile.telegramChatId);
   return id&&id!=="0"?id:"";}
-function tgConnectHtml(){
-  if(!user||!role)return"";
-  if(myTelegramChatId())
-    return `<span class="pill vis">${icon("tg")} Telegram Connected</span>`+
-      `<button type="button" class="btn ghost xs" data-tg-connect-btn>Reconnect</button>`;
-  if(!loaded.settings)
-    return `<button type="button" class="btn sm" disabled>${icon("tg")}Connect Telegram</button>`;
-  if(!telegramBotUsername())
-    return isAdmin()
-      ? `<button type="button" class="btn ghost sm" data-tg-goto-settings>${icon("tg")}Connect Telegram</button>`+
-        `<span class="tg-connect-note">Set the bot username in Settings first.</span>`
-      : `<button type="button" class="btn ghost sm" disabled>${icon("tg")}Connect Telegram</button>`+
-        `<span class="tg-connect-note">Telegram connect is not available yet.</span>`;
-  return `<button type="button" class="btn sm" data-tg-connect-btn>${icon("tg")}Connect Telegram</button>`;}
+/* The floating Telegram button is the only connect control now (no
+   dashboard/profile buttons): green dot + "open bot" once connected,
+   tap-to-connect before that. */
 function renderTelegramConnect(){
-  const html=tgConnectHtml();
-  document.querySelectorAll("[data-tg-connect]").forEach(el=>{
-    if(el.dataset.html!==html){el.dataset.html=html;el.innerHTML=html;}});}
+  const btn=$("tgFloat");if(!btn)return;
+  const connected=!!(user&&role&&myTelegramChatId());
+  btn.classList.toggle("connected",connected);
+  const label=connected?"Telegram connected — open bot":"Connect Telegram";
+  btn.setAttribute("aria-label",label);btn.title=label;}
 let tgConnecting=false;
 function connectTelegram(btn){
   if(tgConnecting||!db||!user||!role)return;
@@ -1008,11 +1004,16 @@ function connectTelegram(btn){
     if(win&&!win.closed)win.close();
     toast("Could not create the Telegram link: "+errText(e),true);})
   .then(()=>{tgConnecting=false;if(btn)btn.disabled=false;});}
-document.addEventListener("click",e=>{
-  const go=e.target.closest&&e.target.closest("[data-tg-goto-settings]");
-  if(go){showPage("settings");return;}
-  const btn=e.target.closest&&e.target.closest("[data-tg-connect-btn]");
-  if(btn)connectTelegram(btn);});
+$("tgFloat").addEventListener("click",()=>{
+  /* Already connected: the button just opens the bot, like the customer
+     page's WhatsApp button opens the chat. Not connected yet: run the
+     one-time-code connect flow (it toasts if the bot username is not
+     set in Settings yet). */
+  if(myTelegramChatId()){
+    const username=telegramBotUsername();
+    if(username){window.open(`https://t.me/${username}`,"_blank");return;}
+    toast("Telegram is connected.");return;}
+  connectTelegram($("tgFloat"));});
 const newCount=list=>list.filter(x=>String(x.status||"New")==="New").length;
 const loadErrorHtml=path=>`<div class="empty"><b>Could not load</b>${esc(loadErrors[path]||"")}<br><button class="btn sm" data-retry="${path}">Retry</button></div>`;
 function wireRetry(wrap){if(wrap)wrap.querySelectorAll("[data-retry]").forEach(b=>
@@ -1557,7 +1558,6 @@ function renderProfile(){
       :`<p style="margin:0">Customer numbers and addresses stay hidden. Pay BDT ${MOD_FEE}/month and contact the admin to activate your account.</p>`}
     <div class="btns-row" style="margin-top:11px">
       <button type="button" class="btn sm" data-edit-details>${icon("edit")}Edit Profile</button>
-      <span class="tg-connect">${tgConnectHtml()}</span>
       ${shopPhone?`<a class="btn ghost sm" href="tel:${esc(shopPhone.replace(/[^\d+]/g,""))}">Call admin</a>`:""}
       ${shopWa?`<a class="btn ghost sm" target="_blank" rel="noopener" href="https://wa.me/${waNumber(shopWa)}">WhatsApp admin</a>`:""}
     </div>
@@ -1762,9 +1762,7 @@ Object.entries(EDITORS).forEach(([kind,cfg])=>{
   });
 });
 $("addServiceBtn").addEventListener("click",()=>openEditor("services",null));
-$("quickAddService").addEventListener("click",()=>openEditor("services",null));
 $("addProductBtn").addEventListener("click",()=>openEditor("products",null));
-$("quickAddProduct").addEventListener("click",()=>openEditor("products",null));
 
 /* Settings save. update() keeps unknown settings fields intact. The Telegram
    token is a credential: saved only in this browser, never in Firebase
