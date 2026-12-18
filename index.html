@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>PC CARE SIRAJGANJ</title>
+<title>CARE IT SIRAJGANJ</title>
 <style>
 :root{--bg:#f4f4f5;--surface:#fff;--surface2:#fafafa;--ink:#111113;--muted:#6e6e76;--line:#e5e5e8;--line2:#d2d2d8;--btn:#111113;--btn-ink:#fff;--chip:#efeff1;--ok:#15803d;--warn:#b45309;--orange:#ea580c;--bad:#b91c1c;--info:#1d4ed8;--shadow:0 1px 2px rgba(0,0,0,.05)}
 @media (prefers-color-scheme:dark){:root{--bg:#0b0b0d;--surface:#151518;--surface2:#1b1b1f;--ink:#f4f4f5;--muted:#a1a1aa;--line:#26262c;--line2:#36363f;--btn:#f4f4f5;--btn-ink:#111113;--chip:#212127;--ok:#4ade80;--warn:#fbbf24;--orange:#fb923c;--bad:#f87171;--info:#93c5fd;--shadow:none}}
@@ -168,16 +168,10 @@ svg.ic{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-wid
 .booking .row select.status-select.Done,.booking .row select.status-select.Delivered{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 55%,transparent);background:color-mix(in srgb,var(--ok) 10%,var(--surface))}
 .view-loc{min-height:28px;padding:3px 9px;margin-top:5px;font-size:11.5px}
 .settings-wrap{max-width:680px}
-.token-row{display:flex;gap:7px}
-.token-row input{flex:1;min-width:0}
 .tg-status{display:none;border-radius:8px;padding:8px 10px;font-size:12.5px;margin:2px 0 11px}
 .tg-status.show{display:block}
 .tg-status.ok{background:color-mix(in srgb,var(--ok) 10%,transparent);color:var(--ok);border:1px solid color-mix(in srgb,var(--ok) 35%,transparent)}
 .tg-status.err{background:color-mix(in srgb,var(--bad) 10%,transparent);color:var(--bad);border:1px solid color-mix(in srgb,var(--bad) 35%,transparent)}
-.tg-onoff{font-size:12.5px;font-weight:600;color:var(--muted);margin:2px 0 11px;display:flex;align-items:center;gap:7px}
-.tg-onoff::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--bad);flex:none}
-.tg-onoff.on{color:var(--ok)}
-.tg-onoff.on::before{background:var(--ok)}
 .photo-box{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .photo-preview{width:64px;height:64px;border-radius:10px;border:1.5px dashed var(--line2);background:var(--chip);display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;color:var(--muted);overflow:hidden;cursor:pointer;flex:none;text-align:center;font-size:11px;padding:6px;position:relative}
 .photo-preview svg{width:22px;height:22px}
@@ -297,14 +291,14 @@ svg.ic{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-wid
 <div id="loadingScreen" class="loading-wrap">
   <div class="mark"><svg class="ic"><use href="#i-mon"/></svg></div>
   <div class="loading-bar"><i></i></div>
-  <p>Loading PC CARE SIRAJGANJ…</p>
+  <p>Loading CARE IT SIRAJGANJ…</p>
 </div>
 
 <div id="authScreen" class="auth-wrap hidden">
   <div class="auth-card">
     <div class="auth-head">
       <div class="mark"><svg class="ic"><use href="#i-mon"/></svg></div>
-      <h1 id="authTitle">PC CARE SIRAJGANJ</h1>
+      <h1 id="authTitle">CARE IT SIRAJGANJ</h1>
     </div>
     <div class="auth-tabs" role="tablist" aria-label="Login type">
       <button type="button" id="authTabAdmin" data-auth-tab="admin" class="active">Admin</button>
@@ -333,7 +327,7 @@ svg.ic{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-wid
   <aside class="sidebar">
     <div class="brand">
       <div class="mark"><svg class="ic"><use href="#i-mon"/></svg></div>
-      <div class="bt"><b id="brandName">PC CARE SIRAJGANJ</b></div>
+      <div class="bt"><b id="brandName">CARE IT SIRAJGANJ</b></div>
     </div>
     <button class="nav-btn mod-only hidden" data-page="moddashboard"><svg class="ic"><use href="#i-home"/></svg>Dashboard</button>
     <button class="nav-btn active admin-only" data-page="dashboard"><svg class="ic"><use href="#i-home"/></svg>Dashboard</button>
@@ -366,7 +360,7 @@ svg.ic{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-wid
   <main class="main">
     <div class="mobile-top">
       <div class="mark"><svg class="ic"><use href="#i-mon"/></svg></div>
-      <div class="bt"><b id="brandNameM">PC CARE SIRAJGANJ</b></div>
+      <div class="bt"><b id="brandNameM">CARE IT SIRAJGANJ</b></div>
       <span class="conn"><span class="dot" id="connDotM"></span></span>
       <div class="profile-wrap mobile-profile">
         <button type="button" class="profile-chip" data-profile-toggle aria-haspopup="menu" aria-expanded="false" aria-label="Open profile menu">
@@ -529,31 +523,23 @@ svg.ic{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-wid
           </div>
           <div class="panel">
             <h3>Telegram alerts</h3>
-            <p>New orders and bookings are sent instantly by your Cloudflare Worker, even when this panel is closed. The bot token below is only for this browser: while this panel is open here, it updates the Status line in Telegram (🟢 Confirmed, ✅ Done/Delivered) and powers Delete All Telegram Chat.</p>
             <div class="form-grid">
-              <div class="field full"><label for="setTelegramWorker">Instant alerts server (Cloudflare Worker)</label>
-                <input id="setTelegramWorker" type="text" readonly value="https://pc.017x09dev.workers.dev/">
-                <p class="hint">The customer page calls this worker as soon as an order or booking is placed. The worker holds the bot token, sends the Telegram message, and stamps the entry so this panel never sends the same alert twice.</p></div>
-              <div class="field full"><label for="setTelegramToken">Telegram Bot Token</label>
-                <div class="token-row">
-                  <input id="setTelegramToken" type="password" autocomplete="off" spellcheck="false" placeholder="123456789:AAxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx">
-                  <button type="button" class="btn ghost sm" id="telegramTokenToggle">Show</button>
-                </div>
-                <p class="hint">Create a bot with @BotFather, open your bot and send /start first. The token is saved only in this browser — never in Firebase. Instant sending uses the copy inside your Cloudflare Worker.</p></div>
-              <div class="field"><label for="setTelegramChatId">Telegram Chat ID</label>
-                <input id="setTelegramChatId" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. 123456789">
-                <p class="hint">Your numeric Telegram chat ID (not your username).</p></div>
-              <div class="field"><label for="setTelegramBotUsername">Telegram Bot Username</label>
-                <input id="setTelegramBotUsername" type="text" autocomplete="off" spellcheck="false" placeholder="@YourBotName">
-                <p class="hint">Your bot's public username from @BotFather. Moderators tap Connect Telegram in this panel, then Start in the bot — order and booking alerts go only to you and active, paid moderators who connected. No password is ever typed in Telegram.</p></div>
+              <div class="field full"><label for="setTelegramWorker">Cloudflare Worker link</label>
+                <input id="setTelegramWorker" type="text" readonly value="https://pc.017x09dev.workers.dev/"></div>
+              <div class="field full"><label for="setTelegramBotUsername">Telegram Bot Username</label>
+                <input id="setTelegramBotUsername" type="text" autocomplete="off" spellcheck="false" placeholder="@YourBotName"></div>
             </div>
-            <p class="tg-onoff on" id="telegramOnOff" role="status">Telegram instant alerts: ON via Cloudflare Worker — even when this panel is closed.</p>
-            <div class="tg-status" id="telegramStatus" role="status"></div>
-            <div class="btns-row">
-              <button class="btn ghost sm" type="button" id="telegramTestBtn">Send Test Message</button>
-              <button class="btn danger sm" type="button" id="telegramDeleteAllBtn">Delete All Telegram Chat</button>
-              <button class="btn ghost sm hidden" type="button" id="telegramDeleteStopBtn">Stop deleting</button>
-              <button class="btn danger sm" type="button" id="telegramClearBtn">Remove Telegram from this browser</button>
+            <div class="tg-status" id="deleteTelegramStatus" role="status"></div>
+            <div class="btns-row admin-only">
+              <button class="btn danger sm" type="button" id="deleteTelegramBtn">Delete All Telegram Chat</button>
+            </div>
+            <div class="form-grid admin-only" style="margin-top:14px">
+              <div class="field full"><label for="deleteUserChatEmail">Delete a user's Telegram chat by email</label>
+                <input id="deleteUserChatEmail" type="email" autocomplete="off" spellcheck="false" placeholder="Admin or moderator email"></div>
+            </div>
+            <div class="tg-status" id="deleteUserChatStatus" role="status"></div>
+            <div class="btns-row admin-only">
+              <button class="btn danger sm" type="button" id="deleteUserChatBtn">Delete User Chat</button>
             </div>
           </div>
           <div class="panel">
@@ -767,7 +753,7 @@ svg.ic{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-wid
 const firebaseConfig={apiKey:"AIzaSyAPYQ_4g_8mo7MQ5qRxMLidr-BA9AQiXOw",authDomain:"dev-hridoy.firebaseapp.com",databaseURL:"https://dev-hridoy-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"dev-hridoy",storageBucket:"dev-hridoy.firebasestorage.app",messagingSenderId:"1042965427075",appId:"1:1042965427075:web:6425158562ef08df54fcb6",measurementId:"G-SGCC8NWQMF"};
 const ROOT="pcLaptopService",LOAD_TIMEOUT_MS=15000;
 let auth=null,db=null,user=null,settings={},settingsDirty=false;
-const SHOP_NAME="PC CARE SIRAJGANJ"; /* fixed shop name — not customizable */
+const SHOP_NAME="CARE IT SIRAJGANJ"; /* fixed shop name — not customizable */
 let role=null,myModerator=null,myAdmin=null,myProfile=null,modProfileRef=null,profileRef=null; /* role: "admin" | "moderator" */
 const MOD_FEE=100,MOD_MONTH_MS=30*24*60*60*1000;
 const isAdmin=()=>role==="admin";
@@ -785,7 +771,7 @@ const filters={services:"All",products:"All",bookings:"All",orders:"All"};
 let listenerRefs=[],listenerByPath={},loadErrors={},loadTimers={};
 
 const $=id=>document.getElementById(id);
-/* The shop name is fixed: PC CARE SIRAJGANJ on the login screen, in the
+/* The shop name is fixed: CARE IT SIRAJGANJ on the login screen, in the
    panel, and (via the settings save below) on the customer page. There is
    no name-customize option anymore. */
 function customShopName(){return SHOP_NAME;}
@@ -1349,9 +1335,8 @@ function renderRecords(kind){
        change its status later (work finished -> Done/Delivered), but never
        back to New and never on someone else's entry. A transaction checks
        ownership again at write time; confirmedBy/name are preserved.
-       The Telegram Status line is updated by the Cloudflare Worker
-       (notified below) and, as a safety net, by the admin-side listener
-       while the admin panel is open. */
+       The Telegram Status line is updated by the Cloudflare Worker,
+       notified below. */
     if(isModerator()){
       if(!modIsActive(myModerator)||!confirmedByMe(rec)||
          !cfg.statuses.slice(1).includes(sel.value)){
@@ -1384,9 +1369,8 @@ function renderRecords(kind){
       upd.confirmedAt=Date.now();}
     db.ref(`${ROOT}/${kind}/${sel.dataset.statusFor}`).update(upd)
       .then(()=>{toast(`${cfg.label} marked ${sel.value}.`);
-        /* Update the Status line in this entry's Telegram message too
-           (the Firebase listener sync below is the safety net). */
-        if(rec)syncTelegramMessage(kind,{...rec,...upd});
+        /* The Cloudflare Worker updates the Status line in this entry's
+           Telegram message. */
         notifyTelegramWorkerStatus(kind,sel.dataset.statusFor);})
       .catch(e=>{toast("Could not update status: "+errText(e),true);renderRecords(kind);})
       .then(()=>sel.disabled=false);}));
@@ -1397,8 +1381,7 @@ function renderRecords(kind){
       `The ${cfg.label.toLowerCase()} from ${firstStr(rec&&rec.name,rec&&rec.customerName)||"this customer"} will be removed permanently.`,
       "Delete "+cfg.label.toLowerCase(),()=>{
         db.ref(`${ROOT}/${kind}/${btn.dataset.delFor}`).remove()
-          .then(()=>{forgetTelegramMessage(kind,btn.dataset.delFor);
-            toast(cfg.label+" deleted.");})
+          .then(()=>toast(cfg.label+" deleted."))
           .catch(e=>toast("Delete failed: "+errText(e),true));});}));
 }
 const RENDER={services:()=>renderItems("services"),products:()=>renderItems("products"),
@@ -1585,14 +1568,9 @@ function renderSettings(){
     $("setWhatsapp").value=settings.whatsapp||"";
     $("setAddress").value=settings.address||"";
     $("setDeliveryCharge").value=settings.deliveryCharge!=null?settings.deliveryCharge:"";
-    /* Telegram credentials are admin-only: never fill them into the page
-       during a moderator session on a shared browser. */
-    $("setTelegramToken").value=isAdmin()?(telegramToken||""):"";
-    $("setTelegramChatId").value=isAdmin()?(telegramChatId||""):"";
     const botUser=cleanBotUsername(settings.telegramBotUsername);
     $("setTelegramBotUsername").value=botUser?"@"+botUser:"";
   }
-  updateTelegramOnOff();
   safeRender(renderAdmins);
 }
 
@@ -1764,28 +1742,22 @@ Object.entries(EDITORS).forEach(([kind,cfg])=>{
 $("addServiceBtn").addEventListener("click",()=>openEditor("services",null));
 $("addProductBtn").addEventListener("click",()=>openEditor("products",null));
 
-/* Settings save. update() keeps unknown settings fields intact. The Telegram
-   token is a credential: saved only in this browser, never in Firebase
-   (the database is client-readable, so a token there would be exposed to
-   anyone); any copy an older version saved in the database is cleared.
-   Sending while this panel is closed needs a server endpoint holding the
-   token as a secret; entries such a sender stamps with telegramSentAt /
-   telegramMessageId are adopted by checkTelegramAlerts, never resent. */
+/* Settings save. update() keeps unknown settings fields intact. Telegram
+   alerts run entirely through the Cloudflare Worker (the bot token and
+   chat ID live inside it), so Settings only holds the Worker link
+   (read-only, above), the public bot username used by the Connect
+   Telegram button, and the Delete All Telegram Chat button (which
+   asks the Worker to delete). Any token an older version saved in
+   Firebase is
+   cleared: the database is client-readable, so a token there would be
+   exposed to anyone. */
 $("settingsForm").addEventListener("submit",e=>{
   e.preventDefault();
   if(!isAdmin())return;
-  const tokenVal=$("setTelegramToken").value.trim();
-  const chatVal=$("setTelegramChatId").value.trim();
-  if((tokenVal&&!chatVal)||(!tokenVal&&chatVal)){
-    telegramStatus("Add both the Telegram Bot Token and the Chat ID, or clear both fields to turn alerts off.",false);return;}
-  if(tokenVal&&!/^\d+:[A-Za-z0-9_-]+$/.test(tokenVal)){
-    telegramStatus("That does not look like a bot token. Copy the full token from @BotFather (it looks like 123456789:AA...).",false);return;}
   const botUsername=cleanBotUsername($("setTelegramBotUsername").value);
   if(botUsername&&!/^[A-Za-z0-9_]{5,32}$/.test(botUsername)){
-    telegramStatus("That does not look like a Telegram bot username. Copy it from @BotFather — it looks like @YourBotName.",false);return;}
+    toast("That does not look like a Telegram bot username. Copy it from @BotFather — it looks like @YourBotName.",true);return;}
   const btn=$("settingsSave");btn.disabled=true;
-  const setupAt=Date.now(),prevChat=lsGet(TG_IDENTITY_KEY)||telegramChatId,
-    prevToken=telegramToken;
   db.ref(ROOT+"/private/telegram").remove().catch(()=>{});
   db.ref(ROOT+"/settings").update({
     shopName:SHOP_NAME,phone:$("setPhone").value.trim(),
@@ -1795,478 +1767,197 @@ $("settingsForm").addEventListener("submit",e=>{
     telegramBotToken:null,telegramChatId:null,telegramRemovedAt:null,
     updatedAt:Date.now()
   }).then(()=>{
-    const firstSetup=!!(tokenVal&&!getTelegramNotified()&&!lsGet(TG_SETUP_AT_KEY));
-    telegramToken=tokenVal;telegramChatId=chatVal;
-    let saved=true;
-    if(tokenVal){
-      saved=lsSet(TG_TOKEN_KEY,tokenVal)&&saved;
-      saved=lsSet(TG_CHAT_KEY,chatVal)&&saved;
-      if(firstSetup)lsSet(TG_SETUP_AT_KEY,String(setupAt));
-      /* Switched to a different chat: entries already sent to the old chat
-         must not flood the new one. */
-      if(prevChat&&prevChat!==chatVal){
-        const n=getTelegramNotified()||{orders:{},bookings:{}};
-        data.orders.forEach(o=>n.orders[o.id]=1);
-        data.bookings.forEach(b=>n.bookings[b.id]=1);
-        saveTelegramNotified(n);}
-      lsSet(TG_IDENTITY_KEY,chatVal);
-    }else{lsRemove(TG_TOKEN_KEY);lsRemove(TG_CHAT_KEY);lsRemove(TG_IDENTITY_KEY);}
-    /* A pending note prompt belongs to the old bot/chat; drop it on change. */
-    if(tokenVal!==prevToken||chatVal!==prevChat)lsRemove(TG_PENDING_NOTE_KEY);
-    /* Stored Telegram message IDs belong to the old bot/chat: drop them when
-       alerts are turned off, the chat changes, or a different bot is used
-       (a regenerated token for the same bot keeps them). */
-    if(!tokenVal||(prevChat&&chatVal&&prevChat!==chatVal)||
-      (prevToken&&tokenVal&&tgBotId(prevToken)!==tgBotId(tokenVal)))
-      clearTelegramMessages();
-    telegramFailed={};settingsDirty=false;updateTelegramOnOff();
-    if(tokenVal&&!saved)
-      telegramStatus("Telegram is on for now, but this browser blocked saving the token, so you will need to paste it again next time you open the panel.",false);
-    else if(tokenVal)
-      telegramStatus("Telegram alerts ON. New orders and bookings are sent instantly by the Cloudflare Worker, even when this panel is closed; this browser updates the Status line when you confirm or finish.",true);
-    else telegramStatus("No bot token is saved in this browser, so Status line updates from this panel are off. Instant alerts still go through the Cloudflare Worker, even when this panel is closed.",true);
+    settingsDirty=false;
     toast("Settings saved. The customer page is updated.");
-    checkTelegramAlerts();
-    /* Adopting worker-sent alerts above only records their message IDs;
-       sync right away so entries already Confirmed/Done/Delivered get
-       their 🟢/✅ Status line in Telegram without waiting for the next
-       data change or reopening the panel. */
-    syncTelegramStatuses();
   }).catch(err=>toast("Save failed: "+errText(err),true))
     .then(()=>btn.disabled=false);
 });
 
-/* Telegram alerts: instant sending is done by the owner's Cloudflare
-   Worker (the customer page calls it when an order/booking is placed),
-   so alerts arrive even when this panel is closed. The token/chat ID
-   below live ONLY in this browser's localStorage (never in the
-   client-readable database) and are used for Status line edits, test
-   messages and Delete All Telegram Chat; this panel also sends itself
-   as a fallback while open and logged in. Whoever sends stamps the
-   entry with telegramSentAt, telegramMessageId and telegramChatId; this
-   panel adopts those stamps (never resends) and only sends itself as a
-   fallback for entries nobody stamped, deduped by a stored set of
-   notified IDs; an ID is marked only after a successful send. */
+/* Telegram alerts run entirely through the owner's Cloudflare Worker:
+   the customer page calls it when an order/booking is placed, and this
+   panel calls it when a status changes, so alerts and Status line edits
+   (🟢 Confirmed / ✅ Done or Delivered, with Ordered by / Booked by
+   name, mobile and address) happen even when this panel is closed.
+   The bot token and chat ID live only inside the Worker — Settings
+   holds just the Worker link, the public bot username for the
+   Connect Telegram button, and the Delete All Telegram Chat button.
+   Only the entry type and ID are sent here;
+   the Worker reads the entry from Firebase itself. Fire and forget. */
 const TELEGRAM_WORKER_URL="https://pc.017x09dev.workers.dev/";
-/* Tell the Cloudflare Worker an entry's status changed, so it can edit
-   that entry's Telegram message (Status: 🟢 Confirmed / ✅ Done or
-   Delivered, with Ordered by / Booked by name, mobile and address)
-   even when the admin panel is closed and a moderator confirmed it.
-   Only the entry type and ID are sent — no customer details and no bot
-   token; the worker reads the entry from Firebase itself. Fire and
-   forget: a worker that does not support status edits yet simply
-   answers duplicate, and the admin-side sync above remains the
-   safety net while this panel is open with a saved token. */
 function notifyTelegramWorkerStatus(kind,id){
   if(!id)return;
   try{fetch(TELEGRAM_WORKER_URL,{method:"POST",keepalive:true,
     headers:{"Content-Type":"application/json"},
     body:JSON.stringify({type:kind==="orders"?"order":"booking",
       id:String(id),action:"status"})}).catch(()=>{});}catch(e){}}
-const TG_TOKEN_KEY="pcAdminTelegramToken",TG_CHAT_KEY="pcAdminTelegramChatId",
-  TG_NOTIFIED_KEY="pcAdminTelegramNotifiedIds",TG_SETUP_AT_KEY="pcAdminTelegramSetupAt",
-  TG_IDENTITY_KEY="pcAdminTelegramChatIdentity",
-  TG_PENDING_NOTE_KEY="pcAdminTelegramPendingNote",
-  TG_MESSAGES_KEY="pcAdminTelegramMessages",
-  TG_EXTRA_MESSAGES_KEY="pcAdminTelegramExtraMessages",
-  TG_DELETE_RESUME_KEY="pcAdminTelegramDeleteResume",TG_NOTE_MAX=300;
-let telegramToken="",telegramChatId="",telegramSending={},telegramFailed={},
-  telegramCheckRunning=false,telegramCheckQueued=false,telegramRetryTimer=null,
-  telegramNotifiedCache=null,telegramMessagesCache=null,telegramExtraCache=null,
-  telegramSyncChain={},telegramSyncFailed={},telegramDeletingAll=false,
-  telegramDeleteStop=false,telegramGraceTimer=null;
 const lsGet=k=>{try{return localStorage.getItem(k);}catch(e){return null;}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,v);return true;}catch(e){return false;}};
 const lsRemove=k=>{try{localStorage.removeItem(k);}catch(e){}};
-const telegramConfigured=()=>!!(telegramToken&&telegramChatId);
-function getTelegramNotified(){
-  if(telegramNotifiedCache)return telegramNotifiedCache;
-  const raw=lsGet(TG_NOTIFIED_KEY);if(!raw)return null;
-  try{const v=JSON.parse(raw);
-    if(v&&typeof v==="object"){v.orders=v.orders||{};v.bookings=v.bookings||{};
-      telegramNotifiedCache=v;return v;}}catch(e){}
-  return null;}
-function saveTelegramNotified(v){telegramNotifiedCache=v;
-  lsSet(TG_NOTIFIED_KEY,JSON.stringify(v));}
-/* Telegram message ID per entry ({orders:{id:{messageId,chatId,status,note}},
-   bookings:{...}}), saved only in this browser. status/note
-   are the values last known to be shown in that message (null = unknown,
-   e.g. an older alert whose ID was learned from an old button tap), so a
-   status change in this panel can edit the message's Status line exactly
-   once. plain=true means the message is known to already have no buttons
-   and the coloured Status line; older messages without it are edited once
-   to clear their buttons and colour the status, even if nothing else
-   changed. banner=true only on a legacy message still showing the removed
-   WORK DONE / DELIVERED top banner; such a message is edited once to strip
-   it, then banner=false like every newly sent or synced message. Alerts sent before this mapping existed have no entry here and
-   cannot be updated until a tap on one of their old buttons reveals their
-   message ID. */
-function getTelegramMessages(){
-  if(telegramMessagesCache)return telegramMessagesCache;
-  let v=null;
-  try{v=JSON.parse(lsGet(TG_MESSAGES_KEY)||"null");}catch(e){}
-  if(!v||typeof v!=="object")v={};
-  ["orders","bookings"].forEach(kind=>{
-    if(!v[kind]||typeof v[kind]!=="object")v[kind]={};
-    Object.keys(v[kind]).forEach(id=>{
-      if(!v[kind][id]||typeof v[kind][id]!=="object"||!v[kind][id].messageId)
-        delete v[kind][id];});});
-  telegramMessagesCache=v;return v;}
-function saveTelegramMessages(v){telegramMessagesCache=v;
-  lsSet(TG_MESSAGES_KEY,JSON.stringify(v));}
-const tgBotId=token=>String(token||"").split(":")[0];
-function clearTelegramMessages(){
-  telegramMessagesCache={orders:{},bookings:{}};telegramSyncFailed={};
-  lsRemove(TG_MESSAGES_KEY);}
-/* Other messages this panel's bot sent that are not order/booking alerts
-   (test messages, note confirmations): [{messageId,chatId,botId}], kept in
-   this browser so "Delete All Telegram Chat" can delete them too. Older
-   test messages sent before this tracking existed are not known and
-   cannot be deleted by the panel. */
-function getTelegramExtraMessages(){
-  if(telegramExtraCache)return telegramExtraCache;
-  let v=null;
-  try{v=JSON.parse(lsGet(TG_EXTRA_MESSAGES_KEY)||"null");}catch(e){}
-  if(!Array.isArray(v))v=[];
-  telegramExtraCache=v.filter(m=>m&&typeof m==="object"&&m.messageId&&m.chatId);
-  return telegramExtraCache;}
-function saveTelegramExtraMessages(v){telegramExtraCache=v;
-  lsSet(TG_EXTRA_MESSAGES_KEY,JSON.stringify(v));}
-function rememberTelegramExtraMessage(token,chatId,messageId){
-  if(!token||!chatId||!messageId)return;
-  const all=getTelegramExtraMessages(),botId=tgBotId(token);
-  if(all.some(m=>m.messageId===messageId&&
-    String(m.chatId)===String(chatId)&&String(m.botId||"")===botId))return;
-  all.push({messageId,chatId:String(chatId),botId});
-  /* Cap the stored set so it cannot grow forever. */
-  saveTelegramExtraMessages(all.slice(-500));}
-function forgetTelegramMessage(kind,id){
-  const all=getTelegramMessages();
-  if(all[kind]&&all[kind][id]){delete all[kind][id];saveTelegramMessages(all);}
-  delete telegramSyncFailed[kind+":"+id];}
-/* Record an entry's Telegram message ID. With synced=true the message is
-   known to already show entry's status/note (just sent, or just edited);
-   otherwise the shown values are unknown and the next sync will refresh
-   the message. Re-recording the same message keeps its last-synced values. */
-function rememberTelegramMessage(kind,id,messageId,entry,synced){
-  if(!["orders","bookings"].includes(kind)||!id||!messageId)return;
-  const all=getTelegramMessages(),cur=all[kind][id];
-  if(cur&&cur.messageId===messageId&&
-    String(cur.chatId||telegramChatId)===String(telegramChatId)){
-    cur.chatId=String(telegramChatId);
-    if(synced&&entry){cur.status=displayStatus(kind,entry.status);
-      cur.note=entry.adminNote?String(entry.adminNote):"";
-      cur.banner=false;cur.plain=true;}
-    saveTelegramMessages(all);return;}
-  all[kind][id]={messageId,chatId:String(telegramChatId),
-    status:synced&&entry?displayStatus(kind,entry.status):null,
-    note:synced&&entry?(entry.adminNote?String(entry.adminNote):""):null,
-    banner:synced&&entry?false:null,
-    plain:!!(synced&&entry)};
-  saveTelegramMessages(all);}
-/* Drop mappings for entries that no longer exist, so the stored set cannot
-   grow forever. Only once both lists have loaded, never on partial data. */
-function pruneTelegramMessages(){
-  if(!loaded.orders||!loaded.bookings)return;
-  const all=getTelegramMessages();let changed=false;
-  ["orders","bookings"].forEach(kind=>{
-    const live={};data[kind].forEach(x=>live[x.id]=1);
-    Object.keys(all[kind]).forEach(id=>{
-      if(!live[id]){delete all[kind][id];changed=true;
-        delete telegramSyncFailed[kind+":"+id];}});});
-  if(changed)saveTelegramMessages(all);}
-function updateTelegramOnOff(){const el=$("telegramOnOff");if(!el)return;
-  const wf=$("setTelegramWorker");if(wf)wf.value=TELEGRAM_WORKER_URL;
-  /* Instant alerts always run through the worker; the browser token only
-     adds Status line updates from this panel. */
-  el.textContent=telegramConfigured()
-    ?"Telegram instant alerts: ON via Cloudflare Worker — new orders and bookings arrive even when this panel is closed. While this panel is open, this browser also updates the Status line (🟢 Confirmed, ✅ Done/Delivered)."
-    :"Telegram instant alerts: ON via Cloudflare Worker — new orders and bookings arrive even when this panel is closed. Add the bot token and chat ID here and press Save settings for Status line updates (🟢 Confirmed, ✅ Done/Delivered) while this panel is open.";
-  el.className="tg-onoff on";}
-$("telegramTokenToggle").addEventListener("click",function(){
-  const input=$("setTelegramToken"),show=input.type==="password";
-  input.type=show?"text":"password";this.textContent=show?"Hide":"Show";});
-function telegramStatus(msg,ok){const el=$("telegramStatus");
-  el.textContent=msg;el.className="tg-status show "+(ok?"ok":"err");}
-function tgApi(token,method,params){
-  return fetch(`https://api.telegram.org/bot${token}/${method}`,{method:"POST",
-    headers:{"Content-Type":"application/json"},body:JSON.stringify(params)})
-  .then(res=>res.json().catch(()=>({})).then(d=>{
-    if(res.ok&&d.ok)return d.result;
-    const desc=String(d.description||"");let msg;
-    if(res.status===401||/unauthorized/i.test(desc))
-      msg="Wrong bot token. Copy the token again from @BotFather and paste it here.";
-    else if(/chat not found/i.test(desc))
-      msg="Chat not found. Check the Chat ID, and make sure you sent /start to your bot first.";
-    else if(/bot was blocked|bot can't initiate/i.test(desc))
-      msg="The bot cannot message you yet. Open your bot in Telegram and send /start, then try again.";
-    else msg="Telegram refused the message"+(desc?": "+desc:" (HTTP "+res.status+")")+".";
-    const err=new Error(msg);err.friendly=true;err.status=res.status;
-    err.description=desc;
-    err.retryAfter=(d.parameters&&Number(d.parameters.retry_after))||0;
-    throw err;}))
-  .catch(err=>{if(err&&err.friendly)throw err;
-    throw new Error("Could not reach Telegram. Check your internet connection and try again.");});
-}
-function sendTelegramMessage(token,chatId,text){
-  /* No reply_markup: Telegram alert messages have no buttons/keyboard. */
-  return tgApi(token,"sendMessage",{chat_id:chatId,text});
-}
-$("telegramTestBtn").addEventListener("click",function(){
-  if(!isAdmin())return;
-  const token=$("setTelegramToken").value.trim(),chatId=$("setTelegramChatId").value.trim();
-  if(!token||!chatId){
-    telegramStatus("Paste your Telegram Bot Token and Chat ID first, then press Send Test Message.",false);return;}
-  if(!/^\d+:[A-Za-z0-9_-]+$/.test(token)){
-    telegramStatus("That does not look like a bot token. Copy the full token from @BotFather (it looks like 123456789:AA...).",false);return;}
-  const btn=this;btn.disabled=true;btn.textContent="Sending…";
-  sendTelegramMessage(token,chatId,
-    "✅ Test message from PC CARE SIRAJGANJ Moderator Panel.\nTelegram alerts are working. New orders and bookings will arrive here.")
-  .then(sent=>{if(sent&&sent.message_id)
-      rememberTelegramExtraMessage(token,chatId,sent.message_id);
-    telegramStatus(token===telegramToken&&chatId===telegramChatId
-      ?"Test message sent. Check your Telegram — alerts are ON in this browser."
-      :"Test message sent. Check your Telegram — if it arrived, press Save settings to turn alerts on in this browser.",true);
-    toast("Telegram test message sent.");})
-  .catch(err=>telegramStatus(errText(err),false))
-  .then(()=>{btn.disabled=false;btn.textContent="Send Test Message";});
-});
-$("telegramClearBtn").addEventListener("click",()=>{
-  if(!isAdmin())return;
-  if(telegramDeletingAll){
-    telegramStatus("Telegram messages are being deleted. Press Stop deleting first, then remove Telegram.",false);return;}
-  if(!telegramConfigured()&&!$("setTelegramToken").value.trim()&&!$("setTelegramChatId").value.trim()){
-    telegramStatus("No Telegram token is saved in this browser.",false);return;}
-  askConfirm("Remove Telegram from this browser?",
-    "The bot token, chat ID, the list of already-sent orders/bookings and their Telegram message links will be removed from this browser only. Instant alerts will still go through the Cloudflare Worker, but Status line updates from this panel will stop until you set them up again.",
-    "Remove Telegram",()=>{
-      [TG_TOKEN_KEY,TG_CHAT_KEY,TG_NOTIFIED_KEY,TG_SETUP_AT_KEY,TG_IDENTITY_KEY,"pcAdminTelegramUpdateOffset",TG_PENDING_NOTE_KEY,TG_MESSAGES_KEY,TG_EXTRA_MESSAGES_KEY,TG_DELETE_RESUME_KEY].forEach(lsRemove);
-      telegramNotifiedCache=null;telegramMessagesCache=null;telegramExtraCache=null;telegramSyncFailed={};
-      telegramToken="";telegramChatId="";telegramFailed={};
-      $("setTelegramToken").value="";$("setTelegramToken").type="password";
-      $("telegramTokenToggle").textContent="Show";$("setTelegramChatId").value="";
-      updateTelegramOnOff();
-      telegramStatus("Telegram removed from this browser. Instant alerts still go through the Cloudflare Worker; Status line updates from this panel are off.",true);
-      toast("Telegram token removed from this browser.");});
-});
-/* "Delete All Telegram Chat": removes EVERY message the bot sent in the
-   chat, including older ones this panel never tracked. A temporary probe
-   message is sent to learn the highest message_id, then deleteMessage is
-   called for every id from there down to 1, newest first, in small
-   batches with a short delay and 429 retry_after handling. The bot's own
-   messages delete successfully; ids that do not exist, and messages the
-   user sent themselves (a bot cannot delete those), are refused by
-   Telegram and skipped silently. Progress is shown with a Stop button;
-   stopping (or losing the connection) remembers where the scan reached,
-   so the next run continues with the older messages instead of
-   rechecking everything. The probe is deleted too. The message mapping
-   is cleared for everything scanned, but notified IDs are kept, so old
-   orders/bookings are not resent. */
-function collectTelegramDeleteTargets(token,chatId){
-  const seen={},targets=[];
-  const add=(chat,messageId)=>{if(!messageId)return;
-    const c=String(chat||chatId),k=c+":"+messageId;
-    if(seen[k])return;seen[k]=1;targets.push({chatId:c,messageId});};
-  const all=getTelegramMessages();
-  ["orders","bookings"].forEach(kind=>
-    Object.keys(all[kind]||{}).forEach(id=>{
-      const m=all[kind][id];if(m)add(m.chatId,m.messageId);}));
-  const botId=tgBotId(token);let otherBot=0;
-  getTelegramExtraMessages().forEach(m=>{
-    if(m.botId&&String(m.botId)!==botId){otherBot++;return;}
-    add(m.chatId,m.messageId);});
-  const pending=getPendingNote();
-  if(pending&&pending.promptMessageId)add(chatId,pending.promptMessageId);
-  return{targets,otherBot};}
-/* Interruptible wait: resolves false as soon as Stop is pressed. */
-async function tgWait(ms){const end=Date.now()+ms;
-  while(Date.now()<end){if(telegramDeleteStop)return false;
-    await new Promise(r=>setTimeout(r,Math.min(200,end-Date.now())));}
-  return!telegramDeleteStop;}
-/* "ok" = deleted, "gone" = Telegram refused (does not exist, already
-   deleted, sent by the user, or not deletable by the bot), "error" =
-   could not reach Telegram, "stopped" = Stop pressed while waiting out
-   a rate limit. */
-async function deleteTelegramMessage(token,chatId,messageId){
-  for(let attempt=0;;attempt++){
-    try{await tgApi(token,"deleteMessage",
-      {chat_id:chatId,message_id:messageId});return"ok";}
-    catch(e){
-      if(e&&e.status===429&&attempt<6){
-        if(!await tgWait(Math.min(60,(e.retryAfter||3)+1)*1000))
-          return"stopped";
-        continue;}
-      if(e&&e.status===429)return"error";
-      return e&&e.status?"gone":"error";}}}
-function getTelegramDeleteResume(token,chatId){
-  try{const v=JSON.parse(lsGet(TG_DELETE_RESUME_KEY)||"null");
-    if(v&&String(v.chatId)===String(chatId)&&
-      String(v.botId||"")===tgBotId(token)&&Number(v.nextId)>=1)
-      return Number(v.nextId);}catch(e){}
-  return 0;}
-function setTelegramDeleteResume(token,chatId,nextId){
-  if(nextId>=1)lsSet(TG_DELETE_RESUME_KEY,JSON.stringify(
-    {chatId:String(chatId),botId:tgBotId(token),nextId}));
-  else lsRemove(TG_DELETE_RESUME_KEY);}
-$("telegramDeleteStopBtn").addEventListener("click",function(){
-  telegramDeleteStop=true;this.disabled=true;this.textContent="Stopping…";});
-$("telegramDeleteAllBtn").addEventListener("click",function(){
-  if(!isAdmin()||telegramDeletingAll)return;
-  const token=$("setTelegramToken").value.trim()||telegramToken;
-  const chatId=$("setTelegramChatId").value.trim()||telegramChatId;
-  if(!token||!chatId){
-    telegramStatus("Add your Telegram Bot Token and Chat ID first, then press Delete All Telegram Chat.",false);return;}
-  if(!/^\d+:[A-Za-z0-9_-]+$/.test(token)){
-    telegramStatus("That does not look like a bot token. Copy the full token from @BotFather (it looks like 123456789:AA...).",false);return;}
-  askConfirm("Delete all bot messages in the Telegram chat?",
-    "This deletes every message the bot sent in your Telegram chat — order/booking alerts, test messages, and older bot messages too, even ones this panel never tracked. It checks the whole chat from the newest message back to the first, so it may take a while: keep this Moderator Panel open until it finishes. Progress is shown and you can press Stop deleting at any time. Messages you sent yourself cannot be deleted by a bot, so those will stay. Your orders and bookings are not deleted, alerts stay on, and old orders/bookings will not be sent again.",
-    "Delete all bot messages",()=>runTelegramDeleteAll(token,chatId));
-});
-async function runTelegramDeleteAll(token,chatId){
-  const btn=$("telegramDeleteAllBtn"),stopBtn=$("telegramDeleteStopBtn");
-  const resetUi=()=>{telegramDeletingAll=false;telegramDeleteStop=false;
-    btn.disabled=false;btn.textContent="Delete All Telegram Chat";
-    stopBtn.classList.add("hidden");stopBtn.disabled=false;
-    stopBtn.textContent="Stop deleting";};
-  telegramDeletingAll=true;telegramDeleteStop=false;
+/* Older versions kept a bot token, chat ID and message tracking in this
+   browser for test messages and Delete All Telegram Chat. That system
+   is gone (the Worker does everything, including chat deletion below),
+   so clear those leftovers — especially the token — from this browser. */
+["pcAdminTelegramToken","pcAdminTelegramChatId",
+ "pcAdminTelegramNotifiedIds","pcAdminTelegramSetupAt",
+ "pcAdminTelegramChatIdentity","pcAdminTelegramPendingNote",
+ "pcAdminTelegramMessages","pcAdminTelegramExtraMessages",
+ "pcAdminTelegramDeleteResume","pcAdminTelegramUpdateOffset"]
+ .forEach(lsRemove);
+/* Telegram chat deletion (admin only — Settings is not reachable
+   for moderators, the controls are admin-only, and these handlers
+   re-check the role): the panel holds no bot token or chat ID. It
+   asks the Cloudflare Worker (which holds both) to delete a WHOLE
+   chat with the bot — /start, "Please login", old test messages,
+   order/booking messages, everything — proving admin login with the
+   signed-in admin's Firebase ID token (Bearer). The Worker works in
+   batches: POST /delete-telegram-chat, answering
+   {ok,deleted,failed,remaining,cursor,done,retryAfter?}. This loops
+   until done, waiting retryAfter seconds when Telegram rate-limits.
+   "failed" is mostly message IDs that never existed in the scan, so
+   it is never shown as an error; progress is "remaining" going down.
+   Two modes share the loop:
+   - "Delete All Telegram Chat": body {} first, then {cursor} —
+     deletes the main admin's own chat; moderator chats untouched.
+   - "Delete User Chat" (Worker v24): body {email} first, then
+     {email,cursor} on every call — deletes the whole bot chat of
+     the admin/moderator who logged in to Telegram with that email.
+     Their login stays; only the chat is cleared. Replies also carry
+     name/role/chatLabel for progress, and an unknown email answers
+     404 {ok:false,error:"No Telegram login found for this email"},
+     shown as-is. */
+let telegramDeleteRunning=false;
+function makeDeleteStatus(id){return(msg,ok)=>{const el=$(id);
+  el.textContent=msg;el.className="tg-status show "+(ok?"ok":"err");};}
+const setDeleteTelegramStatus=makeDeleteStatus("deleteTelegramStatus");
+const setDeleteUserChatStatus=makeDeleteStatus("deleteUserChatStatus");
+function telegramDeleteReady(setStatus){
+  const currentUser=(auth&&auth.currentUser)||user;
+  if(!currentUser||typeof currentUser.getIdToken!=="function"){
+    setStatus("Please login first, then try again.",false);return false;}
+  return true;}
+/* email=null deletes the main admin chat; otherwise that user's chat.
+   label() names the chat in progress text (the Worker reply's
+   chatLabel/name takes over once known); texts holds the mode's
+   start/done/empty/toast wording. */
+async function runTelegramChatDelete(email,btn,setStatus,label,texts){
+  if(!isAdmin()||telegramDeleteRunning)return;
+  telegramDeleteRunning=true;
+  const emailInput=$("deleteUserChatEmail");
   btn.disabled=true;btn.textContent="Deleting…";
-  stopBtn.classList.remove("hidden");stopBtn.disabled=false;
-  stopBtn.textContent="Stop deleting";
-  const{targets,otherBot}=collectTelegramDeleteTargets(token,chatId);
-  /* Tracked messages in a different chat (same bot) are deleted after the
-     main scan; the scan itself covers everything in this chat. */
-  const otherChatTargets=targets.filter(t=>String(t.chatId)!==String(chatId));
-  telegramStatus("Finding the newest message in the chat…",true);
-  let probeId=0;
+  if(emailInput)emailInput.disabled=true;
+  setStatus(texts.start(label()),true);
+  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+  let totalDeleted=0,failure="",remaining=0,cursor=null,lastCursorKey="__start__";
   try{
-    const probe=await sendTelegramMessage(token,chatId,
-      "Cleaning up old bot messages…");
-    probeId=Number(probe&&probe.message_id)||0;
-  }catch(e){
-    telegramStatus("Could not delete: "+errText(e),false);
-    resetUi();return;}
-  if(!probeId){
-    telegramStatus("Could not delete: Telegram did not return the newest message. Please try again.",false);
-    resetUi();return;}
-  let maxId=probeId;
-  targets.forEach(t=>{if(String(t.chatId)===String(chatId))
-    maxId=Math.max(maxId,Number(t.messageId)||0);});
-  /* If a previous run was stopped, continue where it left off: first the
-     messages newer than that point (including any sent since), then the
-     older ones it never reached. */
-  const resumeId=getTelegramDeleteResume(token,chatId);
-  const ranges=(resumeId>=1&&resumeId<maxId)
-    ?[[maxId,resumeId+1],[resumeId,1]]:[[maxId,1]];
-  const total=ranges.reduce((n,r)=>n+(r[0]-r[1]+1),0);
-  const scan=async(fromConfirm)=>{
-    if(fromConfirm){telegramDeleteStop=false;stopBtn.disabled=false;
-      stopBtn.textContent="Stop deleting";}
-    const BATCH=8;
-    let deleted=0,skipped=0,failed=0,checked=0,lowestScanned=maxId+1,
-      stopped=false,networkAbort=false,emptyErrorBatches=0,highestFailed=0;
-    const showProgress=()=>{
-      telegramStatus(`Deleting bot messages… ${checked} of ${total} checked · ${deleted} deleted. Keep this panel open, or press Stop deleting.`,true);
-      btn.textContent=`Deleting… ${checked}/${total}`;};
-    showProgress();
-    outer:
-    for(let ri=0;ri<ranges.length;ri++){
-      const[hi,lo]=ranges[ri];
-      for(let top=hi;top>=lo;top-=BATCH){
-        if(telegramDeleteStop){stopped=true;break outer;}
-        const bottom=Math.max(lo,top-BATCH+1),ids=[];
-        for(let id=top;id>=bottom;id--)ids.push(id);
-        const results=await Promise.all(ids.map(id=>
-          deleteTelegramMessage(token,chatId,id)));
-        let batchErrors=0;
-        results.forEach((r,i)=>{
-          if(r==="error"||r==="stopped")
-            highestFailed=Math.max(highestFailed,ids[i]);
-          if(r==="ok")deleted++;
-          else if(r==="error"){failed++;batchErrors++;}
-          else if(r==="stopped")stopped=true;
-          else skipped++;});
-        checked+=ids.length;lowestScanned=bottom;
-        showProgress();
-        /* Telegram unreachable for several batches in a row: stop rather
-           than burn through the whole chat failing. */
-        if(batchErrors===ids.length){
-          if(++emptyErrorBatches>=4){networkAbort=true;break outer;}}
-        else emptyErrorBatches=0;
-        if(bottom>lo||ri<ranges.length-1){
-          if(!await tgWait(100)){stopped=true;break outer;}}
-      }
+    for(let call=0;call<5000;call++){
+      if(!isAdmin()){failure="Admin login required";break;}
+      const currentUser=(auth&&auth.currentUser)||user;
+      if(!currentUser||typeof currentUser.getIdToken!=="function"){
+        failure="Please login first, then try again.";break;}
+      const token=await currentUser.getIdToken();
+      const body=email?{email:email}:{};
+      if(cursor!=null)body.cursor=cursor;
+      const res=await fetch(TELEGRAM_WORKER_URL+"delete-telegram-chat",{
+        method:"POST",
+        headers:{"Content-Type":"application/json",
+          Authorization:"Bearer "+token},
+        body:JSON.stringify(body)});
+      let result=null;
+      try{result=await res.json();}catch(e){}
+      if(!res.ok||!result||result.ok!==true){
+        failure=(result&&result.error)||
+          ("Delete failed ("+res.status+"). Please try again.");
+        break;}
+      if(email&&(result.chatLabel||result.name))
+        label=()=>result.chatLabel||
+          (result.name+(result.role?" ("+result.role+")":""));
+      totalDeleted+=num(result.deleted);
+      /* result.failed is ignored on purpose: most of it is
+         message IDs that never existed, not real failures. */
+      remaining=num(result.remaining);
+      if(result.done)break;
+      cursor=(result.cursor===undefined?null:result.cursor);
+      if(cursor==null||JSON.stringify(cursor)===lastCursorKey){
+        failure="Delete stopped before finishing. Press "+texts.button+" again to continue.";
+        break;}
+      lastCursorKey=JSON.stringify(cursor);
+      setStatus(texts.progress(label(),totalDeleted,remaining),true);
+      btn.textContent=`Deleting… (${totalDeleted})`;
+      const retryAfter=num(result.retryAfter);
+      if(retryAfter>0){
+        setStatus(texts.progress(label(),totalDeleted,remaining)+
+          ` Telegram asked to wait ${retryAfter} second${retryAfter===1?"":"s"}, continuing automatically…`,true);
+        await sleep(Math.min(retryAfter,300)*1000);}
+      if(call===4999)
+        failure=`${remaining} message${remaining===1?"":"s"} still left. Press ${texts.button} again to continue.`;
     }
-    /* The probe is the newest id, so it is deleted in the first batch;
-       if Stop was pressed before that, remove it now. */
-    if(checked===0)
-      await deleteTelegramMessage(token,chatId,probeId).catch(()=>{});
-    /* Tracked messages in another chat, same bot. */
-    let otherDeleted=0;const keepOther={};
-    if(!stopped&&!networkAbort){
-      for(const t of otherChatTargets){
-        if(telegramDeleteStop){stopped=true;break;}
-        const r=await deleteTelegramMessage(token,t.chatId,t.messageId);
-        if(r==="ok")otherDeleted++;
-        else if(r==="error"){failed++;keepOther[t.chatId+":"+t.messageId]=1;}
-        else if(r==="stopped"){stopped=true;
-          keepOther[t.chatId+":"+t.messageId]=1;break;}}}
-    const finished=!stopped&&!networkAbort;
-    /* Remember where an unfinished scan reached, so the next run
-       continues with the older messages. */
-    setTelegramDeleteResume(token,chatId,Math.min(maxId,
-      finished?highestFailed:Math.max(lowestScanned-1,highestFailed)));
-    /* Clear the message mapping for everything scanned (notified IDs
-       stay, so nothing is resent). Mappings for messages the scan never
-       reached, or in another chat that could not be reached, are kept. */
-    const all=getTelegramMessages();
-    ["orders","bookings"].forEach(kind=>
-      Object.keys(all[kind]||{}).forEach(id=>{
-        const m=all[kind][id];if(!m)return;
-        if(String(m.chatId||chatId)===String(chatId)){
-          if(Number(m.messageId)>=lowestScanned)delete all[kind][id];}
-        else if(finished&&
-          !keepOther[String(m.chatId)+":"+m.messageId])
-          delete all[kind][id];}));
-    if(Object.keys(all.orders).length||Object.keys(all.bookings).length)
-      saveTelegramMessages(all);
-    else clearTelegramMessages();
-    const botId=tgBotId(token);
-    saveTelegramExtraMessages(getTelegramExtraMessages().filter(m=>{
-      if(m.botId&&String(m.botId)!==botId)return true;
-      if(String(m.chatId)===String(chatId))
-        return Number(m.messageId)<lowestScanned;
-      return!finished||!!keepOther[String(m.chatId)+":"+m.messageId];}));
-    const pending=getPendingNote();
-    if(pending&&pending.promptMessageId&&
-      Number(pending.promptMessageId)>=lowestScanned)clearPendingNote();
-    resetUi();
-    const totalDeleted=deleted+otherDeleted;
-    let msg;
-    if(finished){
-      msg=`Done. Checked ${total} message${total===1?"":"s"} and deleted ${totalDeleted} bot message${totalDeleted===1?"":"s"} — including older ones.`;
-      if(skipped)msg+=` ${skipped} were skipped (already gone, or messages you sent yourself, which a bot cannot delete).`;
-      if(failed)msg+=` ${failed} could not be reached — check your internet and press Delete All Telegram Chat again to retry.`;
-      if(otherBot)msg+=` ${otherBot} tracked message${otherBot===1?" was":"s were"} sent by a different bot and ${otherBot===1?"was":"were"} left alone.`;
-      msg+=" New order/booking alerts will still arrive here.";}
-    else if(networkAbort){
-      msg=`Stopped — Telegram could not be reached. Checked ${checked} of ${total}, deleted ${totalDeleted} bot message${totalDeleted===1?"":"s"} so far. Check your internet and press Delete All Telegram Chat again; it will continue with the older messages.`;}
-    else{
-      msg=`Stopped. Checked ${checked} of ${total}, deleted ${totalDeleted} bot message${totalDeleted===1?"":"s"} so far. Press Delete All Telegram Chat again to continue with the older messages.`;}
-    telegramStatus(msg,finished&&!failed);
-    toast(totalDeleted?`Deleted ${totalDeleted} Telegram bot message${totalDeleted===1?"":"s"}.`
-      :"No Telegram bot messages were deleted.",!totalDeleted);};
-  /* A very long chat history means thousands of checks: say how many
-     and roughly how long before starting. */
-  if(total>3000){
-    const mins=Math.max(1,Math.round(total/8*0.45/60));
-    askConfirm("This chat has a long history",
-      `About ${total.toLocaleString("en-US")} messages need to be checked, which may take roughly ${mins} minute${mins===1?"":"s"}. Keep this Moderator Panel open while it runs — you can press Stop deleting at any time and continue later.`,
-      "Start deleting",()=>scan(true),async()=>{
-        await deleteTelegramMessage(token,chatId,probeId).catch(()=>{});
-        telegramStatus("Delete cancelled. Nothing was deleted.",true);
-        resetUi();});
-  }else scan();
-}
+  }catch(e){failure=errText(e);}
+  telegramDeleteRunning=false;
+  btn.disabled=false;btn.textContent=texts.button;
+  if(emailInput)emailInput.disabled=false;
+  if(failure){
+    /* An email with no Telegram login (404) shows the Worker's
+       message exactly as sent. */
+    setStatus(totalDeleted
+      ?`Deleted ${totalDeleted} message${totalDeleted===1?"":"s"}, then stopped: ${failure}`
+      :(email?failure:`Could not delete Telegram chat: ${failure}`),false);
+    toast(texts.failToast,true);}
+  else if(!totalDeleted){
+    setStatus(texts.empty(label()),true);
+    toast(texts.emptyToast);}
+  else{
+    setStatus(texts.done(label(),totalDeleted),true);
+    toast(texts.doneToast);}}
+$("deleteTelegramBtn").addEventListener("click",()=>{
+  if(!isAdmin()||telegramDeleteRunning)return;
+  if(!telegramDeleteReady(setDeleteTelegramStatus))return;
+  askConfirm("Delete all Telegram chat?",
+    "This will delete your whole admin Telegram chat with the bot — every message, including /start, Please login, old test messages and order/booking messages. Orders and bookings in this panel stay, and moderator chats are not touched. This cannot be undone.",
+    "Continue",()=>{
+      askConfirm("Are you really sure?",
+        "Your whole admin chat will be deleted permanently. New order and booking messages will still arrive afterwards.",
+        "Yes, delete all chat",()=>{
+          runTelegramChatDelete(null,$("deleteTelegramBtn"),
+            setDeleteTelegramStatus,()=>"whole Telegram chat",{
+            button:"Delete All Telegram Chat",
+            start:()=>"Deleting whole Telegram chat…",
+            progress:(l,d,r)=>`Deleting whole Telegram chat… ${d} deleted, ${r} left.`,
+            empty:()=>"Telegram chat is already empty — nothing to delete.",
+            emptyToast:"Telegram chat is already empty.",
+            done:(l,d)=>`Whole Telegram chat deleted (${d} message${d===1?"":"s"} deleted).`,
+            doneToast:"Whole Telegram chat deleted.",
+            failToast:"Could not delete all Telegram chat. Please try again."});});});
+});
+$("deleteUserChatBtn").addEventListener("click",()=>{
+  if(!isAdmin()||telegramDeleteRunning)return;
+  const email=($("deleteUserChatEmail").value||"").trim().toLowerCase();
+  if(!email){
+    setDeleteUserChatStatus("Please type the user's email first.",false);
+    $("deleteUserChatEmail").focus();return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    setDeleteUserChatStatus("Please type a valid email address.",false);
+    $("deleteUserChatEmail").focus();return;}
+  if(!telegramDeleteReady(setDeleteUserChatStatus))return;
+  askConfirm("Delete Telegram chat for "+email+"?",
+    "This will delete the whole bot chat of the user who logged in to Telegram with "+email+" — every message, including /start, Please login, old test messages and order/booking messages. Their Telegram login stays and orders and bookings in this panel stay; only their chat is cleared. This cannot be undone.",
+    "Continue",()=>{
+      askConfirm("Are you really sure?",
+        "The whole Telegram chat for "+email+" will be deleted permanently. New order and booking messages will still arrive afterwards.",
+        "Yes, delete user chat",()=>{
+          runTelegramChatDelete(email,$("deleteUserChatBtn"),
+            setDeleteUserChatStatus,()=>email,{
+            button:"Delete User Chat",
+            start:l=>`Deleting Telegram chat for ${l}…`,
+            progress:(l,d,r)=>`Deleting Telegram chat for ${l}… ${d} deleted, ${r} left.`,
+            empty:l=>`Telegram chat for ${l} is already empty — nothing to delete.`,
+            emptyToast:"That user's Telegram chat is already empty.",
+            done:(l,d)=>`Telegram chat for ${l} deleted (${d} message${d===1?"":"s"} deleted).`,
+            doneToast:"User Telegram chat deleted.",
+            failToast:"Could not delete user Telegram chat. Please try again."});});});
+});
+/* Enter in the email box must not submit the settings form. */
+$("deleteUserChatEmail").addEventListener("keydown",e=>{
+  if(e.key==="Enter"){e.preventDefault();$("deleteUserChatBtn").click();}});
 /* Profile preservation for the two bulk-delete buttons below. The deletes
    themselves only remove their own nodes (services/products, or
    bookings/orders), but the owner saw the profile and profile picture
@@ -2403,27 +2094,9 @@ $("clearAllBtn").addEventListener("click",()=>{
    reachable for moderators, and this handler re-checks the role): deletes
    the whole bookings and orders nodes in Firebase after a double confirm
    showing the live counts. Products, services, settings and moderators
-   are untouched. The local Telegram message mapping (and notified IDs)
-   for the deleted entries is cleared so no stale links remain; the
-   notified set itself is kept (emptied) so new orders/bookings arriving
-   afterwards are still sent to Telegram. */
+   are untouched. */
 function setDeleteHistoryStatus(msg,ok){const el=$("deleteHistoryStatus");
   el.textContent=msg;el.className="tg-status show "+(ok?"ok":"err");}
-function clearTelegramHistoryMapping(kinds){
-  const all=getTelegramMessages();
-  kinds.forEach(kind=>{all[kind]={};});
-  saveTelegramMessages(all);
-  const notified=getTelegramNotified();
-  if(notified){kinds.forEach(kind=>{notified[kind]={};});
-    saveTelegramNotified(notified);}
-  kinds.forEach(kind=>{
-    Object.keys(telegramSyncFailed).forEach(key=>{
-      if(key.startsWith(kind+":"))delete telegramSyncFailed[key];});
-    const prefix=kind==="orders"?"o:":"b:";
-    Object.keys(telegramFailed).forEach(key=>{
-      if(key.startsWith(prefix))delete telegramFailed[key];});});
-  const pending=getPendingNote();
-  if(pending&&kinds.includes(pending.kind))clearPendingNote();}
 $("deleteHistoryBtn").addEventListener("click",()=>{
   if(!isAdmin())return;
   if(!db||!user){
@@ -2454,9 +2127,7 @@ $("deleteHistoryBtn").addEventListener("click",()=>{
               .then(()=>"orders").catch(()=>"!orders")]);
           await restoreProfiles(profileSnap);
           btn.disabled=false;btn.textContent="Delete All Booking and Order History";
-          const done=results.filter(r=>r[0]!=="!");
           const failed=results.filter(r=>r[0]==="!").map(r=>r.slice(1));
-          if(done.length)clearTelegramHistoryMapping(done);
           if(!failed.length){
             setDeleteHistoryStatus(`All booking and order history deleted (${bCount} booking${bCount===1?"":"s"}, ${oCount} order${oCount===1?"":"s"}). Products, services, settings, moderators and your profile picture were not touched.`,true);
             toast("All booking and order history deleted.");}
@@ -2464,258 +2135,6 @@ $("deleteHistoryBtn").addEventListener("click",()=>{
             setDeleteHistoryStatus(`Could not delete ${failed.join(" and ")}. Check your internet connection and try again.`,false);
             toast("Could not delete all history. Please try again.",true);}});});
 });
-const tgLine=(lines,label,val)=>{
-  if(val!=null&&String(val).trim()!=="")lines.push(label+": "+val);};
-/* Telegram order/booking message: who ordered/booked (name, mobile,
-   address) is shown right under the Status line so it is never missing,
-   then the item and money. Status is 🟢 green once Confirmed and
-   ✅ once Done/Delivered. */
-function formatOrderTelegram(o,statusOverride){const m=orderMoney(o),
-  status=statusOverride||displayStatus("orders",o.status),lines=[];
-  lines.push(statusOverride==="Deleted"?"Order deleted":"🛒 New order received");
-  tgLine(lines,"Status",statusWithDot(status));
-  tgLine(lines,"Ordered by",firstStr(o.customerName,o.name,o.fullName));
-  tgLine(lines,"Mobile",firstStr(o.mobile,o.phone,o.customerPhone));
-  tgLine(lines,"Address",firstStr(o.address,o.deliveryAddress));
-  tgLine(lines,"Location",mapsUrlFor(o.location));
-  tgLine(lines,"Product",firstStr(o.productName,o.product,o.title,o.itemName));
-  tgLine(lines,"Quantity",String(m.qty));
-  if(m.unit!=null)tgLine(lines,"Unit price",fmtPrice(m.unit));
-  if(m.delivery!=null)tgLine(lines,"Delivery charge",fmtPrice(m.delivery));
-  if(m.total!=null)tgLine(lines,"Total",fmtPrice(m.total));
-  tgLine(lines,"Confirmed by",confirmedByName(o));
-  tgLine(lines,"Customer note",firstStr(o.note,o.problem));
-  if(tsVal(o.createdAt||o.timestamp))tgLine(lines,"Ordered",fmtWhen(o.createdAt||o.timestamp));
-  tgLine(lines,"Note",o.adminNote);
-  return lines.join("\n");}
-function formatBookingTelegram(b,statusOverride){
-  const status=statusOverride||String(b.status||"New"),lines=[];
-  lines.push(statusOverride==="Deleted"?"Booking deleted":"🔧 New booking received");
-  tgLine(lines,"Status",statusWithDot(status));
-  tgLine(lines,"Booked by",firstStr(b.customerName,b.name,b.fullName));
-  tgLine(lines,"Mobile",firstStr(b.mobile,b.phone,b.customerPhone));
-  tgLine(lines,"Address",firstStr(b.address,b.deliveryAddress));
-  tgLine(lines,"Location",mapsUrlFor(b.location));
-  tgLine(lines,"Service",firstStr(b.serviceName,b.service));
-  if(b.price!=null&&b.price!=="")tgLine(lines,"Price",fmtPrice(b.price));
-  tgLine(lines,"Device",[firstStr(b.device,b.deviceType),firstStr(b.model,b.deviceModel)].filter(Boolean).join(" — "));
-  tgLine(lines,"Problem",firstStr(b.problem,b.note));
-  tgLine(lines,"Confirmed by",confirmedByName(b));
-  if(tsVal(b.createdAt||b.timestamp))tgLine(lines,"Booked",fmtWhen(b.createdAt||b.timestamp));
-  tgLine(lines,"Note",b.adminNote);
-  return lines.join("\n");}
-/* Alert messages have no buttons/keyboard at all. Synced edits pass an
-   empty inline_keyboard so buttons on older messages are cleared too.
-   A note already saved on the entry still shows as a "Note: ..." line at
-   the bottom of the message. */
-/* A note prompt left pending from before the buttons were removed. No new
-   prompts are created and replies are no longer read (the Worker owns the
-   webhook); this only lets stale pending-note state be cleared. */
-function getPendingNote(){try{const v=JSON.parse(lsGet(TG_PENDING_NOTE_KEY)||"null");
-  return v&&["orders","bookings"].includes(v.kind)&&v.id?v:null;}catch(e){return null;}}
-const clearPendingNote=()=>lsRemove(TG_PENDING_NOTE_KEY);
-const tgEditText=(token,chatId,messageId,text,markup)=>tgApi(token,"editMessageText",
-  {chat_id:chatId,message_id:messageId,text,reply_markup:markup}).catch(()=>{});
-function tgDeletedText(kind,entry,msgText){
-  if(entry)return(kind==="orders"?formatOrderTelegram:formatBookingTelegram)(entry,"Deleted");
-  const t=String(msgText||"").replace(/^✅✅ (?:WORK DONE|DELIVERED) ✅✅\n?/,"");
-  return/^Status:.*$/m.test(t)?t.replace(/^Status:.*$/m,"Status: Deleted")
-    :(t?t+"\n":"")+"Status: Deleted";}
-/* Keep an entry's Telegram message in step with the panel: when its status
-   (or admin note) differs from what the message last showed, edit the
-   message text with no buttons (an empty inline_keyboard clears buttons
-   on older messages too), Note line still at the bottom.
-   Edits for one entry run one after another, so rapid status changes end
-   with the latest value and duplicate triggers become no-ops. A failed edit
-   (message deleted, too old, network) is silent: the panel keeps working,
-   the same values are not retried again this session, and a mapping whose
-   message is gone for good is pruned. */
-function syncTelegramMessage(kind,entry,force){
-  if(!isAdmin()||!entry||!entry.id)return Promise.resolve();
-  const key=kind+":"+entry.id,snapshot={...entry};
-  const run=()=>doSyncTelegramMessage(kind,snapshot,!!force);
-  const prev=telegramSyncChain[key]||Promise.resolve();
-  const next=prev.then(run,run);
-  telegramSyncChain[key]=next;
-  next.then(()=>{if(telegramSyncChain[key]===next)delete telegramSyncChain[key];});
-  return next;}
-async function doSyncTelegramMessage(kind,entry,force){
-  if(!user||!telegramConfigured())return;
-  const key=kind+":"+entry.id;
-  let map=getTelegramMessages()[kind][entry.id];
-  if(!map||!map.messageId){
-    /* The alert may have been sent by the Cloudflare Worker and stamped
-       on the entry before this browser adopted it (e.g. the token was
-       only just saved): learn the message ID from the stamp so this
-       status change still reaches Telegram. */
-    const mid=Number(entry.telegramMessageId)||0;
-    if(mid&&(!entry.telegramChatId||
-        String(entry.telegramChatId)===String(telegramChatId))){
-      rememberTelegramMessage(kind,entry.id,mid,null,false);
-      map=getTelegramMessages()[kind][entry.id];}}
-  if(!map||!map.messageId)return;
-  if(map.chatId&&String(map.chatId)!==String(telegramChatId))return;
-  const status=displayStatus(kind,entry.status),
-    note=entry.adminNote?String(entry.adminNote):"",
-    conf=confirmedByName(entry);
-  /* banner/plain checks: a legacy message still showing the removed top
-     banner (map.banner===true), or one sent before the coloured Status
-     line / no-buttons format existed, is edited once to strip the banner
-     and refresh the format, even though its status and note already match. */
-  if(!force&&map.status===status&&(map.note||"")===note&&
-    (map.conf||"")===conf&&
-    map.banner!==true&&map.plain===true)return;
-  const attempted=status+"\u0000"+note+"\u0000"+conf;
-  if(!force&&telegramSyncFailed[key]===attempted)return;
-  const token=telegramToken,chatId=telegramChatId,fmt=
-    kind==="orders"?formatOrderTelegram:formatBookingTelegram;
-  try{
-    await tgApi(token,"editMessageText",{chat_id:chatId,
-      message_id:map.messageId,text:fmt(entry),
-      reply_markup:{inline_keyboard:[]}});
-  }catch(e){
-    const desc=errText(e);
-    if(!/message is not modified/i.test(desc)){
-      telegramSyncFailed[key]=attempted;
-      if(/message to edit not found|message_id_invalid|message can.t be edited/i
-        .test(desc))forgetTelegramMessage(kind,entry.id);
-      return;}
-    /* Already showing exactly this: fall through and mark it synced. */
-  }
-  delete telegramSyncFailed[key];
-  /* Only update the mapping if it is still the same message/chat — settings
-     may have changed (and cleared mappings) while the edit was in flight. */
-  const all=getTelegramMessages(),cur=all[kind][entry.id];
-  if(cur&&cur.messageId===map.messageId&&
-    String(cur.chatId||chatId)===String(chatId)){
-    cur.chatId=String(chatId);cur.status=status;cur.note=note;cur.conf=conf;cur.banner=false;cur.plain=true;
-    saveTelegramMessages(all);}}
-/* Listener safety net: any status/note change seen in Firebase while the
-   panel is open (including one made while it was closed, seen on reopen)
-   refreshes the matching Telegram message. Unchanged entries are skipped
-   without touching Telegram. */
-function syncTelegramStatuses(){
-  if(!isAdmin()||!user||!telegramConfigured()||!loaded.orders||!loaded.bookings)return;
-  pruneTelegramMessages();
-  const all=getTelegramMessages();
-  ["orders","bookings"].forEach(kind=>data[kind].forEach(entry=>{
-    const map=all[kind][entry.id];if(!map||!map.messageId)return;
-    if(map.status!==displayStatus(kind,entry.status)||
-      (map.note||"")!==(entry.adminNote?String(entry.adminNote):"")||
-      (map.conf||"")!==confirmedByName(entry)||
-      map.banner===true||
-      map.plain!==true)
-      syncTelegramMessage(kind,entry);}));}
-/* No getUpdates polling in this panel: the Cloudflare Worker owns the
-   bot webhook (Telegram returns 409 for getUpdates while a webhook is
-   set), and alert messages have no buttons to answer. Sending, Status
-   line edits, test messages and Delete All Telegram Chat below use
-   sendMessage/editMessageText/deleteMessage only and keep working. */
-function scheduleTelegramRetry(){
-  if(telegramRetryTimer||!Object.keys(telegramFailed).length)return;
-  telegramRetryTimer=setTimeout(()=>{telegramRetryTimer=null;
-    telegramFailed={};checkTelegramAlerts();},60000);}
-function checkTelegramAlerts(){
-  if(!isAdmin()||!user||!telegramConfigured()||!loaded.orders||!loaded.bookings)return;
-  if(telegramCheckRunning){telegramCheckQueued=true;return;}
-  let notified=getTelegramNotified();
-  if(!notified){
-    /* First setup: entries that already existed then are marked seen, so old
-       ones do not flood Telegram; anything created after setup is sent. */
-    const setupAt=Number(lsGet(TG_SETUP_AT_KEY))||Date.now();
-    notified={orders:{},bookings:{}};
-    data.orders.forEach(o=>{if(tsVal(o.createdAt||o.timestamp)<=setupAt)notified.orders[o.id]=1;});
-    data.bookings.forEach(b=>{if(tsVal(b.createdAt||b.timestamp)<=setupAt)notified.bookings[b.id]=1;});
-    saveTelegramNotified(notified);lsRemove(TG_SETUP_AT_KEY);
-  }else{
-    /* Prune IDs of deleted entries so the stored set cannot grow forever. */
-    const live={orders:{},bookings:{}};let pruned=false;
-    data.orders.forEach(o=>live.orders[o.id]=1);
-    data.bookings.forEach(b=>live.bookings[b.id]=1);
-    ["orders","bookings"].forEach(kind=>Object.keys(notified[kind]).forEach(id=>{
-      if(!live[kind][id]){delete notified[kind][id];pruned=true;}}));
-    if(pruned)saveTelegramNotified(notified);
-  }
-  pruneTelegramMessages();
-  /* Entries a server sender already sent carry a telegramSentAt /
-     telegramMessageId stamp: adopt them, never resend. The message ID is
-     remembered (values unknown, so the next status sync refreshes the
-     message to the current status/note) when it went to this chat. */
-  let adopted=false;
-  const maps=getTelegramMessages();
-  ["orders","bookings"].forEach(kind=>data[kind].forEach(item=>{
-    if(!item.telegramSentAt&&!item.telegramMessageId)return;
-    if(!notified[kind][item.id]){notified[kind][item.id]=1;adopted=true;}
-    const mid=Number(item.telegramMessageId)||0;
-    if(mid&&(!item.telegramChatId||
-        String(item.telegramChatId)===String(telegramChatId))&&
-      (!maps[kind][item.id]||maps[kind][item.id].messageId!==mid))
-      rememberTelegramMessage(kind,item.id,mid,null,false);}));
-  if(adopted)saveTelegramNotified(notified);
-  const pending=[];
-  [["orders",formatOrderTelegram,"o:"],["bookings",formatBookingTelegram,"b:"]]
-  .forEach(([kind,fmt,prefix])=>data[kind].forEach(item=>{
-    const key=prefix+item.id,
-      ts=tsVal(item.createdAt||item.timestamp);
-    if(notified[kind][item.id]||telegramSending[key]||telegramFailed[key])
-      return;
-    /* Brand-new entries get a short grace period: a server sender may
-       be sending the alert right now and stamps the entry when done, so
-       the panel only steps in if no stamp appears. */
-    if(ts&&Date.now()-ts<15000){
-      if(!telegramGraceTimer)telegramGraceTimer=setTimeout(()=>{
-        telegramGraceTimer=null;checkTelegramAlerts();},16000);
-      return;}
-    pending.push({kind,key,item,fmt,ts});}));
-  if(!pending.length)return;
-  pending.sort((a,b)=>a.ts-b.ts);
-  telegramCheckRunning=true;
-  let chain=Promise.resolve();
-  pending.forEach(p=>{chain=chain.then(()=>{
-    if(!user||!telegramConfigured())return;
-    const fresh=getTelegramNotified();
-    if(fresh&&fresh[p.kind][p.item.id])return;
-    /* Build the text from the latest data, so a status/note changed while
-       this send was queued is already correct in the message. */
-    const snapshot=data[p.kind].find(x=>x.id===p.item.id)||p.item;
-    /* The worker may have stamped this entry while the send was queued:
-       adopt it instead of sending a duplicate. */
-    if(snapshot.telegramSentAt||snapshot.telegramMessageId){
-      const n=getTelegramNotified()||{orders:{},bookings:{}};
-      n[p.kind][p.item.id]=1;saveTelegramNotified(n);
-      const mid=Number(snapshot.telegramMessageId)||0;
-      if(mid&&(!snapshot.telegramChatId||
-          String(snapshot.telegramChatId)===String(telegramChatId)))
-        rememberTelegramMessage(p.kind,p.item.id,mid,null,false);
-      return;}
-    telegramSending[p.key]=true;
-    return sendTelegramMessage(telegramToken,telegramChatId,p.fmt(snapshot)).then(sent=>{
-      const n=getTelegramNotified()||{orders:{},bookings:{}};
-      n[p.kind][p.item.id]=1;saveTelegramNotified(n);
-      /* Stamp the entry on the website too, so other browsers and any
-         server sender know this alert already went out. */
-      if(db)db.ref(ROOT+"/"+p.kind+"/"+p.item.id).update({
-        telegramSentAt:Date.now(),
-        telegramMessageId:(sent&&sent.message_id)||null,
-        telegramChatId:String(telegramChatId)}).catch(()=>{});
-      /* Remember which Telegram message this is, so later status changes
-         in the panel can edit its Status line. */
-      if(sent&&sent.message_id)
-        rememberTelegramMessage(p.kind,p.item.id,sent.message_id,snapshot,true);
-      const latest=data[p.kind].find(x=>x.id===p.item.id);
-      if(latest)syncTelegramMessage(p.kind,latest);
-      else pruneTelegramMessages();
-    }).catch(()=>{telegramFailed[p.key]=true;})
-      .then(()=>delete telegramSending[p.key]);});});
-  chain.then(()=>{telegramCheckRunning=false;scheduleTelegramRetry();
-    if(telegramCheckQueued){telegramCheckQueued=false;checkTelegramAlerts();}});
-}
-telegramToken=lsGet(TG_TOKEN_KEY)||"";
-telegramChatId=lsGet(TG_CHAT_KEY)||"";
-updateTelegramOnOff();
-window.addEventListener("online",()=>{telegramFailed={};telegramSyncFailed={};
-  checkTelegramAlerts();syncTelegramStatuses();});
-
 /* Auth: two tabs on the login screen — Admin (Sign In only; no sign up,
    no Add Admin here — admins are added from Settings after login) and
    Moderator (Sign In / Sign Up).
@@ -2784,8 +2203,7 @@ function enterApp(u){
   $("authScreen").classList.add("hidden");
   $("appScreen").classList.remove("hidden");
   applyRoleUI();renderAll();startListeners();
-  showPage(isModerator()?"moddashboard":"dashboard");
-  if(isAdmin()){telegramFailed={};checkTelegramAlerts();}}
+  showPage(isModerator()?"moddashboard":"dashboard");}
 async function resolveAndEnter(u,attempt){
   const seq=++authSeq;
   if(isCustomerAccount(u)){
@@ -3184,10 +2602,7 @@ function attachListener(path){
         rejectAccess("This admin account has been removed. Please contact the main admin.","admin");
         return;}
       myAdmin={...mine};safeRender(applyRoleUI);}
-    if(path==="bookings"||path==="orders"){
-      safeRender(checkTelegramAlerts);
-      /* Status/note changes seen here refresh the Telegram message too. */
-      safeRender(syncTelegramStatuses);}});}
+    });}
 function startModProfileListener(){
   if(modProfileRef||!user)return;
   modProfileRef=db.ref(`${ROOT}/moderators/${user.uid}`);
